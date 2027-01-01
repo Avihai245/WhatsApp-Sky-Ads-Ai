@@ -68,6 +68,17 @@ export async function POST(
       ? body.scope
       : 'pending';
 
+    const { data: broadcast, error: findError } = await supabase
+      .from('broadcasts')
+      .select('id')
+      .eq('id', id)
+      .eq('account_id', accountId)
+      .maybeSingle();
+    if (findError) throw findError;
+    if (!broadcast) {
+      return NextResponse.json({ error: t('common.notFound') }, { status: 404 });
+    }
+
     // Claim BEFORE planning. Two clicks on Resume, or a click while an
     // earlier pass is still running, would otherwise both build a plan
     // from the same 'pending' rows and message everyone twice — and a
