@@ -94,7 +94,6 @@ export function Step4ScheduleSend({
           value={name}
           onChange={(e) => onNameChange(e.target.value)}
           placeholder={t('scheduleSend.broadcastNamePlaceholder')}
-          className="border-border bg-muted text-foreground placeholder:text-muted-foreground"
         />
       </div>
 
@@ -157,7 +156,6 @@ export function Step4ScheduleSend({
           variant="outline"
           onClick={onBack}
           disabled={isProcessing}
-          className="border-border text-muted-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           {t('back')}
@@ -169,7 +167,7 @@ export function Step4ScheduleSend({
               variant="outline"
               onClick={onSaveDraft}
               disabled={!name.trim() || isProcessing}
-              className="border-border text-muted-foreground hover:bg-muted disabled:opacity-50"
+              className="disabled:opacity-50"
             >
               <Save className="h-4 w-4" />
               {t('scheduleSend.saveDraft')}
@@ -181,7 +179,7 @@ export function Step4ScheduleSend({
             render={
               <Button
                 disabled={!name.trim() || isProcessing}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                className="disabled:opacity-50"
               />
             }
           >
@@ -205,7 +203,6 @@ export function Step4ScheduleSend({
               <Button
                 variant="outline"
                 onClick={() => setShowConfirm(false)}
-                className="border-border text-muted-foreground"
               >
                 {t('cancel')}
               </Button>
@@ -214,8 +211,7 @@ export function Step4ScheduleSend({
                   setShowConfirm(false);
                   onSend();
                 }}
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
-              >
+                >
                 <Send className="h-4 w-4" />
                 {t('scheduleSend.sendNow')}
               </Button>

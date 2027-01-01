@@ -1,17 +1,17 @@
 {
-  "name": "wacrm",
+  "name": "sky-crm",
   "version": "0.8.2",
   "private": true,
-  "description": "Self-hostable CRM template for WhatsApp built on Next.js and Supabase — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations.",
+  "description": "WhatsApp conversations, customers and sales in one place.",
   "license": "MIT",
   "author": "Arnas Donauskas",
-  "homepage": "https://github.com/ArnasDon/wacrm",
+  "homepage": "https://github.com/Avihai245/WhatsApp-Sky-Ads-Ai",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ArnasDon/wacrm.git"
+    "url": "git+https://github.com/Avihai245/WhatsApp-Sky-Ads-Ai.git"
   },
   "bugs": {
-    "url": "https://github.com/ArnasDon/wacrm/issues"
+    "url": "https://github.com/Avihai245/WhatsApp-Sky-Ads-Ai/issues"
   },
   "keywords": [
     "crm",
@@ -47,6 +47,8 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource-variable/heebo": "^6.0.1",
+    "@fontsource-variable/rubik": "^6.0.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@xyflow/react": "^12.12.0",

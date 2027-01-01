@@ -252,7 +252,6 @@ function KeywordsInput({
         }
       }}
       placeholder={t('keywordsPlaceholder')}
-      className="bg-muted"
     />
   );
 }
@@ -291,7 +290,7 @@ function TriggerPanel({
               }))
             }
           >
-            <SelectTrigger className="bg-muted">
+            <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -413,7 +412,7 @@ function NodeCard({
       className={cn(
         'bg-card relative overflow-hidden rounded-xl border transition-shadow duration-500',
         hasError
-          ? 'border-red-500/40'
+          ? 'border-bad/30'
           : isEntry
             ? 'border-primary/50'
             : 'border-border',
@@ -422,13 +421,13 @@ function NodeCard({
     >
       {/* type-colored left rail, ties the list row to the canvas hue */}
       <span
-        className="absolute inset-y-0 left-0 w-[3px]"
+        className="absolute inset-y-0 start-0 w-[3px]"
         style={{ background: c.solid }}
       />
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center gap-3 px-4 py-3 pl-5 text-left"
+        className="flex w-full items-center gap-3 px-4 py-3 ps-5 text-start"
       >
         <NodeIconChip type={node.node_type} size={32} iconSize={16} />
         <div className="min-w-0 flex-1">
@@ -458,7 +457,7 @@ function NodeCard({
           )}
         </div>
         {hasError && (
-          <CircleAlert className="h-3.5 w-3.5 shrink-0 text-red-400" />
+          <CircleAlert className="h-3.5 w-3.5 shrink-0 text-bad" />
         )}
         {expanded ? (
           <ChevronUp className="text-muted-foreground h-4 w-4" />
@@ -487,14 +486,14 @@ function NodeCard({
               variant="ghost"
               size="sm"
               onClick={onRemove}
-              className="text-red-400 hover:bg-red-500/10 hover:text-red-300"
+              className="text-bad hover:bg-bad-soft hover:text-bad"
             >
               <Trash2 className="h-3.5 w-3.5" />
               {t('removeNode')}
             </Button>
           </div>
           {issues.length > 0 && (
-            <div className="mt-3 flex flex-col gap-1 rounded-md bg-red-500/5 p-2">
+            <div className="mt-3 flex flex-col gap-1 rounded-md bg-bad-soft p-2">
               {issues.map((i, ix) => (
                 <IssueLine key={ix} issue={i} />
               ))}
@@ -560,7 +559,7 @@ function NodeConfigWithAdvanced({
                 onChange={(e) =>
                   onUpdate({ node_key: slugify(e.target.value, node.node_key) })
                 }
-                className="bg-muted font-mono text-xs"
+                className="font-mono text-xs"
               />
             </div>
             {hasReplyIds && (

@@ -11,7 +11,7 @@
  */
 
 import { getT } from "@/lib/i18n/translate";
-import { APP_FORMAT_LOCALE } from "@/lib/i18n/format-locale";
+import { formatLocale } from "@/lib/i18n/format-locale";
 
 /** App-wide fallback when no account/deal currency is available. */
 export const DEFAULT_CURRENCY = "USD";
@@ -33,21 +33,21 @@ const t = getT("Currency");
  * list to offer more — nothing else needs to change.
  */
 export const CURRENCIES: CurrencyOption[] = [
-  { code: "USD", label: t("USD"), symbol: "$" },
-  { code: "EUR", label: t("EUR"), symbol: "€" },
-  { code: "GBP", label: t("GBP"), symbol: "£" },
-  { code: "INR", label: t("INR"), symbol: "₹" },
-  { code: "AUD", label: t("AUD"), symbol: "A$" },
-  { code: "CAD", label: t("CAD"), symbol: "C$" },
-  { code: "BRL", label: t("BRL"), symbol: "R$" },
-  { code: "JPY", label: t("JPY"), symbol: "¥" },
-  { code: "CNY", label: t("CNY"), symbol: "¥" },
-  { code: "AED", label: t("AED"), symbol: "د.إ" },
-  { code: "ZAR", label: t("ZAR"), symbol: "R" },
-  { code: "NGN", label: t("NGN"), symbol: "₦" },
-  { code: "SGD", label: t("SGD"), symbol: "S$" },
-  { code: "MXN", label: t("MXN"), symbol: "$" },
-  { code: "COP", label: t("COP"), symbol: "$" },
+  { code: "USD", get label() { return t("USD"); }, symbol: "$" },
+  { code: "EUR", get label() { return t("EUR"); }, symbol: "€" },
+  { code: "GBP", get label() { return t("GBP"); }, symbol: "£" },
+  { code: "INR", get label() { return t("INR"); }, symbol: "₹" },
+  { code: "AUD", get label() { return t("AUD"); }, symbol: "A$" },
+  { code: "CAD", get label() { return t("CAD"); }, symbol: "C$" },
+  { code: "BRL", get label() { return t("BRL"); }, symbol: "R$" },
+  { code: "JPY", get label() { return t("JPY"); }, symbol: "¥" },
+  { code: "CNY", get label() { return t("CNY"); }, symbol: "¥" },
+  { code: "AED", get label() { return t("AED"); }, symbol: "د.إ" },
+  { code: "ZAR", get label() { return t("ZAR"); }, symbol: "R" },
+  { code: "NGN", get label() { return t("NGN"); }, symbol: "₦" },
+  { code: "SGD", get label() { return t("SGD"); }, symbol: "S$" },
+  { code: "MXN", get label() { return t("MXN"); }, symbol: "$" },
+  { code: "COP", get label() { return t("COP"); }, symbol: "$" },
 ];
 
 /**
@@ -70,7 +70,7 @@ export function formatCurrency(
   const code = (currency || DEFAULT_CURRENCY).trim();
   const amount = Number(value) || 0;
   try {
-    return new Intl.NumberFormat(APP_FORMAT_LOCALE, {
+    return new Intl.NumberFormat(formatLocale(), {
       style: "currency",
       currency: code,
       minimumFractionDigits: 0,
@@ -79,7 +79,7 @@ export function formatCurrency(
   } catch {
     // Invalid ISO code — show the raw code + grouped number so the
     // value is still legible instead of throwing.
-    return `${code} ${new Intl.NumberFormat(APP_FORMAT_LOCALE, {
+    return `${code} ${new Intl.NumberFormat(formatLocale(), {
       maximumFractionDigits: 0,
     }).format(amount)}`;
   }

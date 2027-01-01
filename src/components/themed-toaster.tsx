@@ -1,9 +1,11 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useLocale } from "next-intl";
 import { Toaster } from "sonner";
 
 import { useTheme } from "@/hooks/use-theme";
+import { directionOf } from "@/i18n/locales";
 import { DEFAULT_MODE } from "@/lib/themes";
 
 // Returns false during SSR and the first hydration render, true after —
@@ -35,10 +37,12 @@ function useIsClient() {
 export function ThemedToaster() {
   const { mode } = useTheme();
   const isClient = useIsClient();
+  const dir = directionOf(useLocale());
   return (
     <Toaster
       theme={isClient ? mode : DEFAULT_MODE}
-      position="top-right"
+      dir={dir}
+      position={dir === "rtl" ? "top-left" : "top-right"}
       toastOptions={{
         style: {
           background: "var(--popover)",

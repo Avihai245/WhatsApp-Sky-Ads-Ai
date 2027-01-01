@@ -21,7 +21,7 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@app-messages": ["./messages/en.json"]
+      "@app-catalogues": ["./src/i18n/catalogues.ts"]
     }
   },
   "include": [
@@ -32,5 +32,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "mcp-server"]
+  "exclude": ["node_modules"]
 }

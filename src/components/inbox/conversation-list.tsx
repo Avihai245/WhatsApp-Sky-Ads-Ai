@@ -42,11 +42,17 @@ interface ConversationListProps {
   onNewConversation?: () => void;
 }
 
-const STATUS_COLORS: Record<ConversationStatus, string> = {
-  open: "bg-primary",
-  pending: "bg-amber-500",
-  closed: "bg-muted-foreground",
+const STATUS_PILL: Record<ConversationStatus, string> = {
+  open: "bg-sky-soft text-sky-text",
+  pending: "bg-warn-soft text-warn",
+  closed: "bg-ok-soft text-ok",
 };
+
+const STATUS_LABEL = {
+  open: "filterOpen",
+  pending: "filterPending",
+  closed: "filterClosed",
+} as const satisfies Record<ConversationStatus, string>;
 
 
 export function ConversationList({
@@ -233,17 +239,17 @@ export function ConversationList({
     // w-full on mobile so the list occupies the whole viewport when it's
     // the single pane showing; fixed 320px on desktop where it shares the
     // row with the thread + contact sidebar.
-    <div className="flex h-full w-full flex-col border-r border-border bg-card lg:w-80">
+    <div className="flex h-full w-full flex-col lg:w-80">
       {/* Search + Filter */}
       <div className="space-y-2 border-b border-border p-3">
         <div className="flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={handleSearchChange}
               placeholder={t("searchPlaceholder")}
-              className="border-border bg-muted pl-9 text-sm text-foreground placeholder-muted-foreground focus:border-primary/50"
+              className="ps-9 text-sm placeholder-muted-foreground focus:border-primary/50"
             />
           </div>
           {onNewConversation && (
@@ -482,12 +488,12 @@ function ConversationItem({
     <button
       onClick={handleClick}
       className={cn(
-        "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50",
-        isActive && "border-l-2 border-primary bg-muted/70"
+        "flex w-full items-start gap-3 px-3 py-3 text-start transition-colors hover:bg-muted/50",
+        isActive && "bg-popover"
       )}
     >
       {/* Avatar */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-soft text-sm font-semibold text-sky-text">
         {contact?.avatar_url ? (
           <img
             src={contact.avatar_url}
@@ -519,11 +525,12 @@ function ConversationItem({
             )}
             <span
               className={cn(
-                "h-2 w-2 rounded-full",
-                STATUS_COLORS[conversation.status]
+                "rounded-full px-2 py-0.5 text-[11px] font-medium",
+                STATUS_PILL[conversation.status],
               )}
-              title={conversation.status}
-            />
+            >
+              {t(STATUS_LABEL[conversation.status])}
+            </span>
           </div>
         </div>
       </div>

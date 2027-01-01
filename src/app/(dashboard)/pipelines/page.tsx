@@ -351,7 +351,7 @@ export default function PipelinesPage() {
                       : "text-popover-foreground"
                   }
                 >
-                  <GitBranch className="mr-2 h-3.5 w-3.5" />
+                  <GitBranch className="me-2 h-3.5 w-3.5" />
                   {p.name}
                 </DropdownMenuItem>
               ))}
@@ -361,7 +361,7 @@ export default function PipelinesPage() {
                   onClick={() => setSettingsOpen(true)}
                   className="text-popover-foreground"
                 >
-                  <Settings className="mr-2 h-3.5 w-3.5" />
+                  <Settings className="me-2 h-3.5 w-3.5" />
                   {t("managePipelines")}
                 </DropdownMenuItem>
               )}
@@ -377,7 +377,7 @@ export default function PipelinesPage() {
             onClick={() => setNewPipelineOpen(true)}
             className="border-border bg-card text-foreground hover:bg-muted"
           >
-            <Plus className="mr-1 h-4 w-4" />
+            <Plus className="me-1 h-4 w-4" />
             {t("addPipeline")}
           </GatedButton>
           <GatedButton
@@ -385,9 +385,8 @@ export default function PipelinesPage() {
             gateReason={tGate("reasons.createDeals")}
             disabled={!selectedPipelineId || stages.length === 0}
             onClick={() => handleAddDeal()}
-            className="bg-primary text-primary-foreground hover:bg-primary/90"
-          >
-            <Plus className="mr-1 h-4 w-4" />
+            >
+            <Plus className="me-1 h-4 w-4" />
             {t("addDeal")}
           </GatedButton>
         </div>
@@ -407,9 +406,9 @@ export default function PipelinesPage() {
             canAct={canEditSettings}
             gateReason={tGate("reasons.createPipelines")}
             onClick={() => setNewPipelineOpen(true)}
-            className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90"
+            className="mt-4"
           >
-            <Plus className="mr-1 h-4 w-4" />
+            <Plus className="me-1 h-4 w-4" />
             {t("createPipeline")}
           </GatedButton>
         </div>
@@ -438,7 +437,7 @@ export default function PipelinesPage() {
               value={newPipelineName}
               onChange={(e) => setNewPipelineName(e.target.value)}
               placeholder={t("pipelineNamePlaceholder")}
-              className="mt-2 bg-muted border-border text-foreground"
+              className="mt-2"
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleCreatePipeline();
               }}
@@ -451,15 +450,13 @@ export default function PipelinesPage() {
             <Button
               variant="outline"
               onClick={() => setNewPipelineOpen(false)}
-              className="border-border text-muted-foreground hover:bg-muted"
             >
               {t("cancel")}
             </Button>
             <Button
               onClick={handleCreatePipeline}
               disabled={creating || !newPipelineName.trim()}
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
+              >
               {creating ? t("creating") : t("createPipelineBtn")}
             </Button>
           </DialogFooter>

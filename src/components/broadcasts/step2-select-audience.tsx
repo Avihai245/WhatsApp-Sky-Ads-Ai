@@ -264,7 +264,7 @@ export function Step2SelectAudience({
                     option.type === 'csv' ? audience.csvContacts : undefined,
                 })
               }
-              className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
+              className={`flex items-start gap-3 rounded-xl border p-4 text-start transition-all ${
                 isSelected
                   ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
                   : 'border-border bg-card/50 hover:border-border'
@@ -314,7 +314,7 @@ export function Step2SelectAudience({
                     }`}
                   >
                     <span
-                      className="mr-1.5 h-2 w-2 rounded-full"
+                      className="me-1.5 h-2 w-2 rounded-full"
                       style={{ backgroundColor: tag.color }}
                     />
                     {tag.name}
@@ -441,7 +441,7 @@ export function Step2SelectAudience({
       {/* Exclude list — applies regardless of audience type */}
       <div className="rounded-xl border border-border bg-card/50 p-4">
         <div className="mb-3 flex items-center gap-2">
-          <X className="h-4 w-4 text-red-400" />
+          <X className="h-4 w-4 text-bad" />
           <p className="text-sm font-medium text-foreground">
             {t('selectAudience.excludeTags')}
           </p>
@@ -458,12 +458,12 @@ export function Step2SelectAudience({
                   onClick={() => toggleExcludeTag(tag.id)}
                   className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-all ${
                     isExcluded
-                      ? 'border-red-500/30 bg-red-500/10 text-red-300'
+                      ? 'border-bad/25 bg-bad-soft text-bad'
                       : 'border-border bg-muted text-muted-foreground hover:border-border'
                   }`}
                 >
                   <span
-                    className="mr-1.5 h-2 w-2 rounded-full"
+                    className="me-1.5 h-2 w-2 rounded-full"
                     style={{ backgroundColor: tag.color }}
                   />
                   {tag.name}
@@ -501,7 +501,6 @@ export function Step2SelectAudience({
         <Button
           variant="outline"
           onClick={onBack}
-          className="border-border text-muted-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           {t('back')}
@@ -509,7 +508,7 @@ export function Step2SelectAudience({
         <Button
           onClick={onNext}
           disabled={!isValid}
-          className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+          className="disabled:opacity-50"
         >
           {t('next')}
           <ArrowRight className="h-4 w-4" />

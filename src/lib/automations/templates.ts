@@ -42,8 +42,8 @@ function keywords(key: string): string[] {
 export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefinition> = {
   welcome_message: {
     slug: 'welcome_message',
-    name: t('welcome_message.name'),
-    description: t('welcome_message.description'),
+    get name() { return t('welcome_message.name'); },
+    get description() { return t('welcome_message.description'); },
     // first_inbound_message (added in PR #33) catches both brand-new
     // contacts AND manually-added/imported contacts on their first-ever
     // reply, which is what a user setting up a "welcome" automation
@@ -55,7 +55,7 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
       {
         step_type: 'send_message',
         step_config: {
-          text: t('welcome_message.text'),
+          get text() { return t('welcome_message.text'); },
         },
       },
       {
@@ -66,8 +66,8 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
   },
   out_of_office: {
     slug: 'out_of_office',
-    name: t('out_of_office.name'),
-    description: t('out_of_office.description'),
+    get name() { return t('out_of_office.name'); },
+    get description() { return t('out_of_office.description'); },
     trigger_type: 'new_message_received',
     trigger_config: {},
     steps: [
@@ -81,7 +81,7 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
       {
         step_type: 'send_message',
         step_config: {
-          text: t('out_of_office.text'),
+          get text() { return t('out_of_office.text'); },
         },
         parent_index: 0,
         branch: 'yes',
@@ -90,18 +90,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
   },
   lead_qualifier: {
     slug: 'lead_qualifier',
-    name: t('lead_qualifier.name'),
-    description: t('lead_qualifier.description'),
+    get name() { return t('lead_qualifier.name'); },
+    get description() { return t('lead_qualifier.description'); },
     trigger_type: 'keyword_match',
     trigger_config: {
-      keywords: keywords('lead_qualifier.keywords'),
+      get keywords() { return keywords('lead_qualifier.keywords'); },
       match_type: 'contains',
     },
     steps: [
       {
         step_type: 'send_message',
         step_config: {
-          text: t('lead_qualifier.text'),
+          get text() { return t('lead_qualifier.text'); },
         },
       },
       {
@@ -116,8 +116,8 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
   },
   follow_up_reminder: {
     slug: 'follow_up_reminder',
-    name: t('follow_up_reminder.name'),
-    description: t('follow_up_reminder.description'),
+    get name() { return t('follow_up_reminder.name'); },
+    get description() { return t('follow_up_reminder.description'); },
     trigger_type: 'new_message_received',
     trigger_config: {},
     steps: [
@@ -128,7 +128,7 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
       {
         step_type: 'send_message',
         step_config: {
-          text: t('follow_up_reminder.text'),
+          get text() { return t('follow_up_reminder.text'); },
         },
       },
     ],

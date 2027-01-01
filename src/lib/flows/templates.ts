@@ -83,11 +83,11 @@ function keywords(key: string): string[] {
 // ============================================================
 const WELCOME_MENU: FlowTemplate = {
   slug: "welcome_menu",
-  name: t("welcome_menu.name"),
-  description: t("welcome_menu.description"),
+  get name() { return t("welcome_menu.name"); },
+  get description() { return t("welcome_menu.description"); },
   icon: "MessageSquare",
   trigger_type: "keyword",
-  trigger_config: { keywords: keywords("welcome_menu.keywords"), match_type: "contains" },
+  trigger_config: { get keywords() { return keywords("welcome_menu.keywords"); }, match_type: "contains" },
   entry_node_id: "start",
   nodes: [
     {
@@ -99,17 +99,17 @@ const WELCOME_MENU: FlowTemplate = {
       node_key: "welcome",
       node_type: "send_buttons",
       config: {
-        text: t("welcome_menu.text"),
-        footer_text: t("welcome_menu.footer"),
+        get text() { return t("welcome_menu.text"); },
+        get footer_text() { return t("welcome_menu.footer"); },
         buttons: [
           {
             reply_id: "existing",
-            title: t("welcome_menu.existingButton"),
+            get title() { return t("welcome_menu.existingButton"); },
             next_node_key: "existing_handoff",
           },
           {
             reply_id: "new",
-            title: t("welcome_menu.newButton"),
+            get title() { return t("welcome_menu.newButton"); },
             next_node_key: "new_handoff",
           },
         ],
@@ -119,14 +119,14 @@ const WELCOME_MENU: FlowTemplate = {
       node_key: "existing_handoff",
       node_type: "handoff",
       config: {
-        note: t("welcome_menu.existingNote"),
+        get note() { return t("welcome_menu.existingNote"); },
       } as HandoffNodeConfig,
     },
     {
       node_key: "new_handoff",
       node_type: "handoff",
       config: {
-        note: t("welcome_menu.newNote"),
+        get note() { return t("welcome_menu.newNote"); },
       } as HandoffNodeConfig,
     },
   ],
@@ -137,12 +137,12 @@ const WELCOME_MENU: FlowTemplate = {
 // ============================================================
 const FAQ_BOT: FlowTemplate = {
   slug: "faq_bot",
-  name: t("faq_bot.name"),
-  description: t("faq_bot.description"),
+  get name() { return t("faq_bot.name"); },
+  get description() { return t("faq_bot.description"); },
   icon: "HelpCircle",
   trigger_type: "keyword",
   trigger_config: {
-    keywords: keywords("faq_bot.keywords"),
+    get keywords() { return keywords("faq_bot.keywords"); },
     match_type: "contains",
   },
   entry_node_id: "start",
@@ -156,35 +156,35 @@ const FAQ_BOT: FlowTemplate = {
       node_key: "topics",
       node_type: "send_list",
       config: {
-        text: t("faq_bot.text"),
-        button_label: t("faq_bot.buttonLabel"),
+        get text() { return t("faq_bot.text"); },
+        get button_label() { return t("faq_bot.buttonLabel"); },
         sections: [
           {
-            title: t("faq_bot.commonSection"),
+            get title() { return t("faq_bot.commonSection"); },
             rows: [
               {
                 reply_id: "hours",
-                title: t("faq_bot.hoursRow"),
+                get title() { return t("faq_bot.hoursRow"); },
                 next_node_key: "answer_hours",
               },
               {
                 reply_id: "pricing",
-                title: t("faq_bot.pricingRow"),
+                get title() { return t("faq_bot.pricingRow"); },
                 next_node_key: "answer_pricing",
               },
               {
                 reply_id: "refunds",
-                title: t("faq_bot.refundsRow"),
+                get title() { return t("faq_bot.refundsRow"); },
                 next_node_key: "answer_refunds",
               },
             ],
           },
           {
-            title: t("faq_bot.otherSection"),
+            get title() { return t("faq_bot.otherSection"); },
             rows: [
               {
                 reply_id: "human",
-                title: t("faq_bot.humanRow"),
+                get title() { return t("faq_bot.humanRow"); },
                 next_node_key: "human_handoff",
               },
             ],
@@ -196,7 +196,7 @@ const FAQ_BOT: FlowTemplate = {
       node_key: "answer_hours",
       node_type: "send_message",
       config: {
-        text: t("faq_bot.hoursAnswer"),
+        get text() { return t("faq_bot.hoursAnswer"); },
         next_node_key: "end",
       } as SendMessageNodeConfig,
     },
@@ -204,7 +204,7 @@ const FAQ_BOT: FlowTemplate = {
       node_key: "answer_pricing",
       node_type: "send_message",
       config: {
-        text: t("faq_bot.pricingAnswer"),
+        get text() { return t("faq_bot.pricingAnswer"); },
         next_node_key: "end",
       } as SendMessageNodeConfig,
     },
@@ -212,7 +212,7 @@ const FAQ_BOT: FlowTemplate = {
       node_key: "answer_refunds",
       node_type: "send_message",
       config: {
-        text: t("faq_bot.refundsAnswer"),
+        get text() { return t("faq_bot.refundsAnswer"); },
         next_node_key: "end",
       } as SendMessageNodeConfig,
     },
@@ -220,7 +220,7 @@ const FAQ_BOT: FlowTemplate = {
       node_key: "human_handoff",
       node_type: "handoff",
       config: {
-        note: t("faq_bot.humanNote"),
+        get note() { return t("faq_bot.humanNote"); },
       } as HandoffNodeConfig,
     },
     {
@@ -236,8 +236,8 @@ const FAQ_BOT: FlowTemplate = {
 // ============================================================
 const LEAD_CAPTURE: FlowTemplate = {
   slug: "lead_capture",
-  name: t("lead_capture.name"),
-  description: t("lead_capture.description"),
+  get name() { return t("lead_capture.name"); },
+  get description() { return t("lead_capture.description"); },
   icon: "UserPlus",
   trigger_type: "first_inbound_message",
   trigger_config: {},
@@ -252,7 +252,7 @@ const LEAD_CAPTURE: FlowTemplate = {
       node_key: "intro",
       node_type: "send_message",
       config: {
-        text: t("lead_capture.intro"),
+        get text() { return t("lead_capture.intro"); },
         next_node_key: "ask_name",
       } as SendMessageNodeConfig,
     },
@@ -260,7 +260,7 @@ const LEAD_CAPTURE: FlowTemplate = {
       node_key: "ask_name",
       node_type: "collect_input",
       config: {
-        prompt_text: t("lead_capture.askName"),
+        get prompt_text() { return t("lead_capture.askName"); },
         var_key: "name",
         next_node_key: "ask_email",
       } as CollectInputNodeConfig,
@@ -269,7 +269,7 @@ const LEAD_CAPTURE: FlowTemplate = {
       node_key: "ask_email",
       node_type: "collect_input",
       config: {
-        prompt_text: t("lead_capture.askEmail", { name: "{{vars.name}}" }),
+        get prompt_text() { return t("lead_capture.askEmail", { name: "{{vars.name}}" }); },
         var_key: "email",
         next_node_key: "ask_company",
       } as CollectInputNodeConfig,
@@ -278,7 +278,7 @@ const LEAD_CAPTURE: FlowTemplate = {
       node_key: "ask_company",
       node_type: "collect_input",
       config: {
-        prompt_text: t("lead_capture.askCompany"),
+        get prompt_text() { return t("lead_capture.askCompany"); },
         var_key: "company",
         next_node_key: "handoff",
       } as CollectInputNodeConfig,
@@ -287,11 +287,11 @@ const LEAD_CAPTURE: FlowTemplate = {
       node_key: "handoff",
       node_type: "handoff",
       config: {
-        note: t("lead_capture.handoffNote", {
+        get note() { return t("lead_capture.handoffNote", {
           name: "{{vars.name}}",
           email: "{{vars.email}}",
           company: "{{vars.company}}",
-        }),
+        }); },
       } as HandoffNodeConfig,
     },
   ],

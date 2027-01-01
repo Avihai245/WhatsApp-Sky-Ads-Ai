@@ -22,35 +22,35 @@ export const templateStatusConfig: Record<
   TemplateStatusDisplay
 > = {
   DRAFT: {
-    label: t('DRAFT'),
-    classes: 'bg-slate-600/20 text-muted-foreground border-slate-600/30',
+    get label() { return t('DRAFT'); },
+    classes: 'bg-muted text-muted-foreground border-border',
   },
   PENDING: {
-    label: t('PENDING'),
-    classes: 'bg-yellow-600/20 text-yellow-400 border-yellow-600/30',
+    get label() { return t('PENDING'); },
+    classes: 'bg-warn-soft text-warn border-warn/25',
   },
   APPROVED: {
-    label: t('APPROVED'),
+    get label() { return t('APPROVED'); },
     classes: 'bg-primary/20 text-primary border-primary/30',
   },
   REJECTED: {
-    label: t('REJECTED'),
-    classes: 'bg-red-600/20 text-red-400 border-red-600/30',
+    get label() { return t('REJECTED'); },
+    classes: 'bg-bad-soft text-bad border-bad/25',
   },
   PAUSED: {
-    label: t('PAUSED'),
-    classes: 'bg-orange-600/20 text-orange-400 border-orange-600/30',
+    get label() { return t('PAUSED'); },
+    classes: 'bg-warn-soft text-warn border-warn/25',
   },
   DISABLED: {
-    label: t('DISABLED'),
-    classes: 'bg-red-900/30 text-red-500 border-red-900/40',
+    get label() { return t('DISABLED'); },
+    classes: 'bg-bad-soft text-bad border-bad/25',
   },
   IN_APPEAL: {
-    label: t('IN_APPEAL'),
-    classes: 'bg-blue-600/20 text-blue-400 border-blue-600/30',
+    get label() { return t('IN_APPEAL'); },
+    classes: 'bg-sky-soft text-sky-text border-sky/25',
   },
   PENDING_DELETION: {
-    label: t('PENDING_DELETION'),
-    classes: 'bg-slate-700/30 text-muted-foreground border-slate-700/40',
+    get label() { return t('PENDING_DELETION'); },
+    classes: 'bg-muted text-muted-foreground border-border',
   },
 };

@@ -27,7 +27,7 @@ import {
 
 // Remembers the agent's show/hide choice for the desktop contact panel
 // across reloads and sessions (device-scoped, like the theme prefs).
-const CONTACT_PANEL_STORAGE_KEY = "wacrm:inbox:contact-panel-open";
+const CONTACT_PANEL_STORAGE_KEY = "sky-crm:inbox:contact-panel-open";
 
 // The width at which the contact panel fits beside the thread, matching the
 // `lg:` prefix on its wrapper below (Tailwind's `lg` is 64rem). Kept next to
@@ -620,25 +620,25 @@ function InboxPageInner() {
   const hasActiveConv = !!activeConversation;
 
   return (
-    <div className="-m-4 flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden sm:-m-6">
+    <div className="-mx-4 -mb-4 flex h-[calc(100%+1rem)] flex-col overflow-hidden lg:mx-0 lg:mb-0 lg:h-full">
       {/* WhatsApp connection banner — in the flex column, not absolute,
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (
-        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-4 py-2">
-          <WifiOff className="h-4 w-4 text-amber-400" />
-          <p className="text-xs text-amber-400">
+        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-warn/25 bg-warn-soft px-4 py-2">
+          <WifiOff className="h-4 w-4 text-warn" />
+          <p className="text-xs text-warn">
             {t("whatsappNotConnected")}
           </p>
         </div>
       )}
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex min-h-0 flex-1 overflow-hidden lg:gap-3">
         {/* Left panel: Conversation list.
             Hidden on mobile when a conversation is selected so the
             thread can occupy the full width. Always visible on lg+. */}
         <div
           className={cn(
-            "flex h-full min-w-0 flex-1 lg:flex-none",
+            "flex h-full min-w-0 flex-1 overflow-hidden lg:glass lg:flex-none lg:rounded-[22px]",
             hasActiveConv ? "hidden lg:flex" : "flex",
           )}
         >
@@ -665,7 +665,7 @@ function InboxPageInner() {
             on the right. Issue #165. */}
         <div
           className={cn(
-            "flex h-full min-w-0 flex-1 lg:flex",
+            "flex h-full min-w-0 flex-1 overflow-hidden lg:glass lg:flex lg:rounded-[22px]",
             hasActiveConv ? "flex" : "hidden lg:flex",
           )}
         >
@@ -692,7 +692,7 @@ function InboxPageInner() {
             Below `lg` it isn't rendered at all (`panelFits`), so the
             toggle — which is itself desktop-only — never affects it. */}
         {contactPanelOpen && panelFits && (
-          <div className="hidden lg:block">
+          <div className="glass hidden overflow-hidden rounded-[22px] lg:block">
             <ContactSidebar contact={activeContact} />
           </div>
         )}

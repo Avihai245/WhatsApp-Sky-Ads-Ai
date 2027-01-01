@@ -1,24 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { NextIntlClientProvider } from 'next-intl';
+import { LocaleProvider } from '@/i18n/locale-provider';
+import { directionOf } from '@/i18n/locales';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
-import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/hooks/use-theme";
 import { ThemedToaster } from "@/components/themed-toaster";
-import {
-  DEFAULT_MODE,
-  DEFAULT_THEME,
-  MODE_STORAGE_KEY,
-  MODES,
-  STORAGE_KEY,
-  THEME_IDS,
-} from "@/lib/themes";
+import { DEFAULT_MODE, MODE_STORAGE_KEY, MODES } from "@/lib/themes";
+import { AppDirection } from "@/components/layout/app-direction";
+import { BRAND_NAME } from "@/components/brand";
 
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
@@ -30,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const metadata: Metadata = {
   title: {
-    default: "wacrm",
-    template: "%s — wacrm",
+    default: BRAND_NAME,
+    template: `%s · ${BRAND_NAME}`,
   },
   robots: {
     index: false,
@@ -48,39 +39,19 @@ const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
-  colorScheme: "dark light",
+  themeColor: "#eceff3",
+  // The keyboard shrinks the page instead of covering the message box.
+  interactiveWidget: "resizes-content",
 };
 
-// Inline boot script — runs before React hydrates so the user's
-// chosen accent (data-theme) AND mode (data-mode) are on the <html>
-// element before first paint. Without this every page load flashes
-// the server-rendered defaults for a frame before the React tree
-// mounts and applies the picked values.
-//
-// Kept dependency-free (no imports, no JSX) — must be a string the
-// browser can run as a single <script>. Knowledge of valid ids is
-// sourced from the THEME_IDS / MODES constants so adding one doesn't
-// silently break the boot path.
+// Runs before first paint so a saved dark mode never flashes light.
 const THEME_BOOT_SCRIPT = `
 (function(){
   var d = document.documentElement;
   try {
-    var THEME_KEY = ${JSON.stringify(STORAGE_KEY)};
-    var THEME_DEFAULT = ${JSON.stringify(DEFAULT_THEME)};
-    var THEMES = ${JSON.stringify(THEME_IDS)};
-    var savedTheme = localStorage.getItem(THEME_KEY);
-    d.dataset.theme = THEMES.indexOf(savedTheme) !== -1 ? savedTheme : THEME_DEFAULT;
-
-    var MODE_KEY = ${JSON.stringify(MODE_STORAGE_KEY)};
-    var MODE_DEFAULT = ${JSON.stringify(DEFAULT_MODE)};
-    var MODES = ${JSON.stringify(MODES)};
-    var savedMode = localStorage.getItem(MODE_KEY);
-    d.dataset.mode = MODES.indexOf(savedMode) !== -1 ? savedMode : MODE_DEFAULT;
-  } catch (_e) {
-    d.dataset.theme = ${JSON.stringify(DEFAULT_THEME)};
-    d.dataset.mode = ${JSON.stringify(DEFAULT_MODE)};
-  }
+    var saved = localStorage.getItem(${JSON.stringify(MODE_STORAGE_KEY)});
+    if (${JSON.stringify(MODES)}.indexOf(saved) !== -1) d.dataset.mode = saved;
+  } catch (_e) {}
 })();
 `;
 
@@ -95,16 +66,10 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      data-theme={DEFAULT_THEME}
+      dir={directionOf(locale)}
       data-mode={DEFAULT_MODE}
-      className={`${inter.variable} h-full antialiased`}
-      // The `theme-boot` script below rewrites `data-theme` and
-      // `data-mode` on <html> from localStorage before React hydrates,
-      // so for any non-default choice the client DOM intentionally
-      // differs from the server-rendered defaults. suppressHydration-
-      // Warning silences the expected mismatch — it only applies to
-      // this element's own attributes, so genuine mismatches in
-      // children still surface.
+      className={"h-full antialiased"}
+      // The script below may change data-mode before React takes over.
       suppressHydrationWarning
     >
       <head>
@@ -114,13 +79,15 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }}
         />
       </head>
-      <body className="min-h-full bg-background text-foreground font-sans">
-        <NextIntlClientProvider messages={messages} locale={locale}>
-          <ThemeProvider>
-            {children}
-            <ThemedToaster />
-          </ThemeProvider>
-        </NextIntlClientProvider>
+      <body className="min-h-full font-sans">
+        <LocaleProvider messages={messages} locale={locale}>
+          <AppDirection direction={directionOf(locale)}>
+            <ThemeProvider>
+              {children}
+              <ThemedToaster />
+            </ThemeProvider>
+          </AppDirection>
+        </LocaleProvider>
       </body>
     </html>
   );

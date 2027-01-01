@@ -40,7 +40,7 @@ export function PhoneCountrySelect({
     >
       <SelectTrigger
         aria-label={t('label')}
-        className={cn('border-border text-muted-foreground', className)}
+        className={cn("", className)}
       >
         <Globe className="size-4" />
         <SelectValue>{selected ? selected.label : t('allCountries')}</SelectValue>

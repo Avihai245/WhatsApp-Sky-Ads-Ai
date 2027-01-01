@@ -150,11 +150,11 @@ function StatusIcon({
     case "delivered":
       return <CheckCheck className="h-3 w-3 text-muted-foreground" />;
     case "read":
-      return <CheckCheck className="h-3 w-3 text-blue-400" />;
+      return <CheckCheck className="h-3 w-3 text-sky-text" />;
     case "failed":
       return (
         <span className="inline-flex" title={title ?? undefined}>
-          <XCircle className="h-3 w-3 text-red-400" />
+          <XCircle className="h-3 w-3 text-bad" />
         </span>
       );
     default:
@@ -184,7 +184,7 @@ function MessageContent({
     case "text":
       return (
         <p className="whitespace-pre-wrap break-words text-sm">
-          <LinkifyText text={message.content_text ?? ""} isAgent={isAgent} />
+          <LinkifyText text={message.content_text ?? ""} />
         </p>
       );
 
@@ -198,7 +198,7 @@ function MessageContent({
           )}
           {message.content_text && (
             <p className="mt-1 whitespace-pre-wrap break-words text-sm">
-              <LinkifyText text={message.content_text} isAgent={isAgent} />
+              <LinkifyText text={message.content_text} />
             </p>
           )}
         </div>
@@ -214,7 +214,7 @@ function MessageContent({
           )}
           {message.content_text && (
             <p className="mt-1 whitespace-pre-wrap break-words text-sm">
-              <LinkifyText text={message.content_text} isAgent={isAgent} />
+              <LinkifyText text={message.content_text} />
             </p>
           )}
         </div>
@@ -252,7 +252,7 @@ function MessageContent({
             className={cn(
               "mb-1 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium",
               isAgent
-                ? "bg-primary-foreground/20 text-primary-foreground"
+                ? "bg-sky-soft text-sky-text"
                 : "bg-primary/20 text-primary",
             )}
           >
@@ -264,7 +264,7 @@ function MessageContent({
           )}
           {message.content_text ? (
             <p className="mt-1 whitespace-pre-wrap break-words text-sm">
-              <LinkifyText text={message.content_text} isAgent={isAgent} />
+              <LinkifyText text={message.content_text} />
             </p>
           ) : (
             message.template_name && (
@@ -277,7 +277,7 @@ function MessageContent({
             <p
               className={cn(
                 "mt-1 break-words text-[11px]",
-                isAgent ? "text-primary-foreground/70" : "text-muted-foreground",
+                "text-muted-foreground",
               )}
             >
               {view.footer}
@@ -287,7 +287,7 @@ function MessageContent({
             <div
               className={cn(
                 "mt-2 flex flex-col border-t",
-                isAgent ? "border-primary-foreground/20" : "border-border",
+                isAgent ? "border-primary/25" : "border-border",
               )}
             >
               {view.buttons.map((button, i) => {
@@ -298,7 +298,7 @@ function MessageContent({
                     className={cn(
                       "flex items-center justify-center gap-1.5 border-t py-1.5 text-sm font-medium first:border-t-0",
                       isAgent
-                        ? "border-primary-foreground/20 text-primary-foreground"
+                        ? "border-primary/25 text-sky-text"
                         : "border-border text-primary",
                     )}
                   >
@@ -344,7 +344,6 @@ function MessageContent({
             <p className="whitespace-pre-wrap break-words text-sm">
               <LinkifyText
                 text={message.content_text || t("interactiveReply")}
-                isAgent={isAgent}
               />
             </p>
           </div>
@@ -354,7 +353,6 @@ function MessageContent({
         <p className="whitespace-pre-wrap break-words text-sm">
           <LinkifyText
             text={message.content_text || t("interactiveReply")}
-            isAgent={isAgent}
           />
         </p>
       );
@@ -365,7 +363,6 @@ function MessageContent({
         <p className="whitespace-pre-wrap break-words text-sm">
           <LinkifyText
             text={message.content_text || t("unsupported")}
-            isAgent={isAgent}
           />
         </p>
       );
@@ -399,8 +396,8 @@ export function MessageBubble({
         className={cn(
           "relative rounded-2xl px-3 py-2",
           isAgent
-            ? "rounded-br-md bg-primary text-primary-foreground"
-            : "rounded-bl-md bg-muted text-foreground",
+            ? "rounded-ee-md bg-[var(--bubble-out)] text-foreground"
+            : "rounded-es-md bg-[var(--bubble-in)] text-foreground shadow-[0_1px_2px_rgba(10,15,28,.06)]",
         )}
       >
         {reply && (
@@ -429,7 +426,7 @@ export function MessageBubble({
               glance. */}
           {message.ai_generated && (
             <span
-              className="inline-flex items-center gap-0.5 rounded-full bg-primary-foreground/20 px-1.5 py-px text-[9px] font-semibold uppercase leading-none tracking-wide text-primary-foreground"
+              className="inline-flex items-center gap-0.5 rounded-full bg-sky-soft px-1.5 py-px text-[9px] font-semibold uppercase leading-none tracking-wide text-sky-text"
               title={t("aiBadgeTitle")}
             >
               <Sparkles className="h-2.5 w-2.5" />
@@ -443,7 +440,7 @@ export function MessageBubble({
               // timestamp must read against that (not the neutral
               // foreground) — otherwise it goes low-contrast in light
               // mode. Inbound bubbles use the muted surface.
-              isAgent ? "text-primary-foreground/70" : "text-muted-foreground",
+              "text-muted-foreground",
             )}
           >
             {time}

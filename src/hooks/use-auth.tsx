@@ -1,5 +1,7 @@
 "use client";
 
+import { LOCALE_COOKIE } from "@/i18n/locales";
+import { setLocale } from "@/i18n/set-locale";
 import {
   createContext,
   useContext,
@@ -152,6 +154,7 @@ interface ProfileRow {
   beta_features: string[] | null;
   account_id: string | null;
   account_role: string | null;
+  locale: string | null;
 }
 
 /**
@@ -192,7 +195,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const result = await supabase
           .from("profiles")
           .select(
-            "id, full_name, email, avatar_url, role, beta_features, account_id, account_role",
+            "id, full_name, email, avatar_url, role, beta_features, account_id, account_role, locale",
           )
           .eq("user_id", userId)
           .maybeSingle();
@@ -219,6 +222,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         lastFetchedUserIdRef.current = null;
         setStatusDetail(error.message);
+        return;
+      }
+
+      // A device nobody chose a language on yet takes the one saved on the
+      // profile.
+      if (
+        data?.locale &&
+        data.locale !== document.documentElement.lang &&
+        !document.cookie.includes(`${LOCALE_COOKIE}=`)
+      ) {
+        await setLocale(data.locale);
+        window.location.reload();
         return;
       }
 

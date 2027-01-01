@@ -28,14 +28,13 @@ describe("getBroadcastStatus", () => {
     expect(getBroadcastStatus("")).toBe(broadcastStatusConfig.draft);
   });
 
-  it("each variant has the dark-theme class triple", () => {
-    // Accept both fixed-shade Tailwind names (bg-red-500/10) and
-    // token-backed names without a shade number (bg-primary/10) since
-    // the brand-accent statuses now ride the active color theme.
+  it("each variant sets background, text and border from design tokens", () => {
     for (const v of Object.values(broadcastStatusConfig)) {
-      expect(v.classes).toMatch(/bg-[a-z]+(-\d+)?\/10/);
-      expect(v.classes).toMatch(/text-[a-z]+(-\d+)?/);
-      expect(v.classes).toMatch(/border-[a-z]+(-\d+)?\/20/);
+      expect(v.classes).toMatch(/\bbg-[a-z]+/);
+      expect(v.classes).toMatch(/\btext-[a-z]+/);
+      expect(v.classes).toMatch(/\bborder-[a-z]+/);
+      // Fixed palette shades do not follow light and dark.
+      expect(v.classes).not.toMatch(/-\d{3}\b/);
     }
   });
 });

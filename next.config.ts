@@ -63,14 +63,15 @@ const SECURITY_HEADERS = [
   },
 ] as const;
 
-const APP_LOCALE = ["en", "pt", "es", "ko"].includes(process.env.NEXT_PUBLIC_APP_LOCALE ?? "")
-  ? (process.env.NEXT_PUBLIC_APP_LOCALE as string)
-  : "en";
-
 const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
-      "@app-messages": `./messages/${APP_LOCALE}.json`,
+      // The server answers in every language; the browser only needs the one
+      // that came with the page.
+      "@app-catalogues": {
+        browser: "./src/i18n/catalogues.browser.ts",
+        default: "./src/i18n/catalogues.ts",
+      },
     },
   },
   // Emit a self-contained server bundle (.next/standalone) so the
@@ -100,6 +101,7 @@ const nextConfig: NextConfig = {
    * has no effect on a production build.
    */
   allowedDevOrigins: [
+    "127.0.0.1",
     "*.ngrok-free.app",
     "*.ngrok.app",
     "*.ngrok.io",
