@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { authErrorText } from "@/lib/auth/error-text";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,7 +40,7 @@ export default function ForgotPasswordPage() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(authErrorText(error));
       setLoading(false);
       return;
     }
@@ -95,7 +96,7 @@ export default function ForgotPasswordPage() {
         <CardContent>
           <form onSubmit={handleReset} className="flex flex-col gap-4">
             {error && (
-              <div className="rounded-lg border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">
+              <div role="alert" className="rounded-lg border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">
                 {error}
               </div>
             )}

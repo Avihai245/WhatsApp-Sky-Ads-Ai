@@ -2228,7 +2228,8 @@
       "providerOpenAiCompatible": "OpenAI-compatible API",
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL for the OpenAI-compatible API, for example https://api.groq.com/openai/v1. /chat/completions is added automatically unless you include that path yourself.",
-      "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API."
+      "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API.",
+      "showKey": "Show the key"
     },
     "aiKnowledge": {
       "loadFailed": "Failed to load knowledge base",
@@ -2342,7 +2343,7 @@
   },
   "SignupPage": {
     "passwordsMismatch": "Passwords do not match",
-    "passwordTooShort": "Password must be at least 6 characters",
+    "passwordTooShort": "Password must be at least {min} characters",
     "checkEmailTitle": "Check your email",
     "checkEmailDesc": "We've sent a confirmation link to <strong>{email}</strong>. Please check your inbox and click the link to verify your account.",
     "backToSignIn": "Back to sign in",
@@ -2355,7 +2356,7 @@
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "Password",
-    "passwordPlaceholder": "At least 6 characters",
+    "passwordPlaceholder": "At least {min} characters",
     "confirmPasswordLabel": "Confirm password",
     "confirmPasswordPlaceholder": "Repeat your password",
     "creating": "Creating account...",
@@ -2379,13 +2380,13 @@
     "title": "Choose a new password",
     "desc": "Enter a new password for your account.",
     "passwordLabel": "New password",
-    "passwordPlaceholder": "At least 6 characters",
+    "passwordPlaceholder": "At least {min} characters",
     "confirmPasswordLabel": "Confirm new password",
     "confirmPasswordPlaceholder": "Repeat your new password",
     "submit": "Update password",
     "saving": "Updating...",
     "passwordsMismatch": "Passwords do not match",
-    "passwordTooShort": "Password must be at least 6 characters",
+    "passwordTooShort": "Password must be at least {min} characters",
     "checking": "Checking your link...",
     "expiredTitle": "This link is no longer valid",
     "expiredDesc": "Password reset links work once and expire after a short while. Request a new one and open it in the same browser you requested it from.",
@@ -3440,5 +3441,25 @@
     "retry": "Try again",
     "home": "Go to home page",
     "code": "Error code:"
+  },
+  "AuthErrors": {
+    "credentials": "The email or password is not right.",
+    "unconfirmed": "Confirm your email address first. The link is in the email we sent when you signed up.",
+    "exists": "There is already an account with this email. You can sign in or reset the password.",
+    "weakPassword": "This password is easy to guess. Choose a longer one.",
+    "samePassword": "The new password has to differ from the old one.",
+    "email": "This email address is not valid.",
+    "tooMany": "Too many attempts. Try again in a few minutes.",
+    "closed": "Sign-up is closed right now.",
+    "offline": "We could not reach the server. Check your internet connection and try again.",
+    "other": "That did not work. Try again in a few minutes."
+  },
+  "ActionForm": {
+    "failed": "This was not sent. What you wrote is still here, so you can try again."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The address may have changed, or a letter is missing.",
+    "home": "Go to home"
   }
 }

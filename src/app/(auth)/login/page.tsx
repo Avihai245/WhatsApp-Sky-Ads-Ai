@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { authErrorText } from "@/lib/auth/error-text";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -64,7 +65,7 @@ function LoginPageInner() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(authErrorText(error));
       setLoading(false);
       return;
     }
@@ -109,7 +110,7 @@ function LoginPageInner() {
               </div>
             )}
             {error && (
-              <div className="rounded-lg border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">
+              <div role="alert" className="rounded-lg border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">
                 {error}
               </div>
             )}

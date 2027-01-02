@@ -6,6 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { sitePath } from "@/site/paths";
 import type { AppLocale } from "@/i18n/locales";
+import { authErrorText } from "@/lib/auth/error-text";
+import { MIN_PASSWORD } from "@/lib/auth/password";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,8 +60,8 @@ function SignupPageInner() {
       return;
     }
 
-    if (password.length < 6) {
-      setError(t("passwordTooShort"));
+    if (password.length < MIN_PASSWORD) {
+      setError(t("passwordTooShort", { min: MIN_PASSWORD }));
       return;
     }
 
@@ -94,7 +96,7 @@ function SignupPageInner() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(authErrorText(error));
       setLoading(false);
       return;
     }
@@ -163,7 +165,7 @@ function SignupPageInner() {
         <CardContent>
           <form onSubmit={handleSignup} className="flex flex-col gap-4">
             {error && (
-              <div className="rounded-lg border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">
+              <div role="alert" className="rounded-lg border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">
                 {error}
               </div>
             )}
@@ -203,7 +205,7 @@ function SignupPageInner() {
               <Input
                 id="password"
                 type="password"
-                placeholder={t("passwordPlaceholder")}
+                placeholder={t("passwordPlaceholder", { min: MIN_PASSWORD })}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
