@@ -2228,7 +2228,8 @@
       "providerOpenAiCompatible": "API תואם OpenAI",
       "baseUrl": "כתובת בסיס",
       "baseUrlHint": "כתובת הבסיס של השירות, למשל https://api.groq.com/openai/v1. הסיומת /chat/completions נוספת לבד, אלא אם כתבת אותה.",
-      "missingBaseUrl": "צריך למלא את כתובת הבסיס של השירות."
+      "missingBaseUrl": "צריך למלא את כתובת הבסיס של השירות.",
+      "showKey": "הצגת המפתח"
     },
     "aiKnowledge": {
       "loadFailed": "לא הצלחנו לטעון את מאגר הידע",
@@ -2342,7 +2343,7 @@
   },
   "SignupPage": {
     "passwordsMismatch": "הסיסמאות לא זהות",
-    "passwordTooShort": "הסיסמה צריכה להכיל לפחות 6 תווים",
+    "passwordTooShort": "הסיסמה צריכה להכיל לפחות {min} תווים",
     "checkEmailTitle": "נשלח אליך אימייל",
     "checkEmailDesc": "שלחנו קישור אישור אל <strong>{email}</strong>. לחיצה עליו מפעילה את החשבון.",
     "backToSignIn": "חזרה לכניסה",
@@ -2355,7 +2356,7 @@
     "emailLabel": "אימייל",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "סיסמה",
-    "passwordPlaceholder": "לפחות 6 תווים",
+    "passwordPlaceholder": "לפחות {min} תווים",
     "confirmPasswordLabel": "אימות סיסמה",
     "confirmPasswordPlaceholder": "הסיסמה שוב",
     "creating": "החשבון נוצר...",
@@ -2379,13 +2380,13 @@
     "title": "בחירת סיסמה חדשה",
     "desc": "הסיסמה החדשה לחשבון שלך.",
     "passwordLabel": "סיסמה חדשה",
-    "passwordPlaceholder": "לפחות 6 תווים",
+    "passwordPlaceholder": "לפחות {min} תווים",
     "confirmPasswordLabel": "אימות הסיסמה החדשה",
     "confirmPasswordPlaceholder": "הסיסמה החדשה שוב",
     "submit": "עדכון הסיסמה",
     "saving": "מתעדכן...",
     "passwordsMismatch": "הסיסמאות לא זהות",
-    "passwordTooShort": "הסיסמה צריכה להכיל לפחות 6 תווים",
+    "passwordTooShort": "הסיסמה צריכה להכיל לפחות {min} תווים",
     "checking": "הקישור נבדק...",
     "expiredTitle": "הקישור כבר לא בתוקף",
     "expiredDesc": "קישור לאיפוס עובד פעם אחת ולזמן קצר. אפשר לבקש קישור חדש ולפתוח אותו באותו דפדפן.",
@@ -3440,5 +3441,25 @@
     "retry": "לנסות שוב",
     "home": "לעמוד הבית",
     "code": "קוד השגיאה:"
+  },
+  "AuthErrors": {
+    "credentials": "המייל או הסיסמה לא נכונים.",
+    "unconfirmed": "צריך לאשר את כתובת המייל. הקישור נמצא במייל ששלחנו בהרשמה.",
+    "exists": "כבר יש חשבון עם המייל הזה. אפשר להיכנס או לאפס סיסמה.",
+    "weakPassword": "הסיסמה הזו קלה לניחוש. כדאי לבחור סיסמה ארוכה יותר.",
+    "samePassword": "הסיסמה החדשה צריכה להיות שונה מהקודמת.",
+    "email": "כתובת המייל לא תקינה.",
+    "tooMany": "היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד כמה דקות.",
+    "closed": "ההרשמה סגורה כרגע.",
+    "offline": "אין חיבור לשרת. כדאי לבדוק את האינטרנט ולנסות שוב.",
+    "other": "זה לא הצליח. אפשר לנסות שוב בעוד כמה דקות."
+  },
+  "ActionForm": {
+    "failed": "זה לא נשלח. מה שנכתב נשאר כאן, ואפשר לנסות שוב."
+  },
+  "NotFound": {
+    "title": "העמוד לא נמצא",
+    "text": "אולי הכתובת השתנתה, או שחסרה בה אות.",
+    "home": "לעמוד הבית"
   }
 }

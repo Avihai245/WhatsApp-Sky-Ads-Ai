@@ -249,7 +249,7 @@ export function ConversationList({
               value={search}
               onChange={handleSearchChange}
               placeholder={t("searchPlaceholder")}
-              className="ps-9 text-sm placeholder-muted-foreground focus:border-primary/50"
+              className="ps-9 placeholder-muted-foreground focus:border-primary/50"
             />
           </div>
           {onNewConversation && (

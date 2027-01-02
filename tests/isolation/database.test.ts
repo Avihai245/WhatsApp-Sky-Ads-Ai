@@ -163,6 +163,18 @@ describe('functions', () => {
   });
 });
 
+describe('roles', () => {
+  it.each([{ role: 'admin' }, { account_role: 'owner' }])(
+    'nobody changes their own role directly: %o',
+    async (change) => {
+      const { error } = await a.client.from('profiles').update(change).eq('user_id', a.userId);
+      if ('role' in change) expect(error?.code).toBe('42501');
+      const { data } = await admin.from('profiles').select('role, account_role').eq('user_id', a.userId).single();
+      expect(data).toEqual({ role: 'user', account_role: 'owner' });
+    },
+  );
+});
+
 describe('files', () => {
   it('opens its own file but not another business’s', async () => {
     const own = await a.client.storage.from('chat-media').download(a.mediaPath);

@@ -3,6 +3,8 @@
 import { useActionState, useEffect, useRef, type ComponentProps, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { unstable_rethrow } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -21,7 +23,17 @@ export function ActionForm({
   children: ReactNode;
   className?: string;
 }) {
-  const [result, run] = useActionState(action, {});
+  const t = useTranslations('ActionForm');
+  const [result, run] = useActionState(async (state: ActionResult, data: FormData) => {
+    try {
+      return await action(state, data);
+    } catch (error) {
+      // A redirect also travels as an error.
+      unstable_rethrow(error);
+      console.error(error);
+      return { error: t('failed') };
+    }
+  }, {});
   const values = useRef<FormData>(null);
   const form = useRef<HTMLFormElement>(null);
 

@@ -45,7 +45,11 @@ export async function ask(_: ActionResult, form: FormData): Promise<ActionResult
   const { error } = await db
     .from('support_messages')
     .insert({ ticket_id: id, author_id: userId, body });
-  if (error) throw error;
+  if (error) {
+    // No question without its text: the person will send it again.
+    if (!existing) await db.from('support_tickets').delete().eq('id', id);
+    throw error;
+  }
   if (existing) {
     const { error: statusError } = await db
       .from('support_tickets')

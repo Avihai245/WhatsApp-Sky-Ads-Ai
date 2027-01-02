@@ -26,7 +26,7 @@ on:
       - 'supabase/**'
       - '.github/workflows/migrations.yml'
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-2ke56q]
     paths:
       - 'supabase/**'
       - '.github/workflows/migrations.yml'
