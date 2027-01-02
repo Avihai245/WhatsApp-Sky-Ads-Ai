@@ -111,7 +111,7 @@ function SignupPageInner() {
             <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <CheckCircle className="h-6 w-6 text-primary" />
             </div>
-            <CardTitle className="text-xl text-foreground">
+            <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">
               {t("checkEmailTitle")}
             </CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -153,7 +153,7 @@ function SignupPageInner() {
               <UsersRound className="h-6 w-6 text-primary" />
             </div>
           )}
-          <CardTitle className="text-xl text-foreground">
+          <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">
             {inviteToken ? t("titleJoin") : t("title")}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -255,7 +255,7 @@ function SignupPageInner() {
                   ? `/login?invite=${encodeURIComponent(inviteToken)}`
                   : "/login"
               }
-              className="text-primary hover:text-primary/80"
+              className="text-primary underline underline-offset-4 hover:text-primary/80"
             >
               {t("signIn")}
             </Link>

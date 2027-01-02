@@ -1,5 +1,6 @@
 'use client';
 
+import { readable } from '@/lib/tag-style';
 import { planLimitText } from '@/lib/billing/limit-text';
 import { useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -99,7 +100,7 @@ function ImportPreviewTags({
             className="inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[10px] leading-none font-medium"
             style={{
               backgroundColor: `${color}18`,
-              color,
+              color: readable(color),
               border: `1px solid ${color}${isKnown ? '55' : '30'}`,
             }}
             title={isKnown ? name : t('willBeCreated', { name })}

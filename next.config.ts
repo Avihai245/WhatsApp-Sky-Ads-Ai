@@ -4,13 +4,19 @@ import { SITE_SECTIONS } from "./src/site/paths";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// The project's own address, for a local or self-hosted Supabase.
+const SUPABASE = [
+  "https://*.supabase.co wss://*.supabase.co",
+  ...(supabaseUrl ? [new URL(supabaseUrl).origin, new URL(supabaseUrl).origin.replace(/^http/, "ws")] : []),
+].join(" ");
+const EVAL = process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'";
+
 /**
  * Baseline security headers applied to every response.
  *
- * CSP ships as `Content-Security-Policy-Report-Only` so the browser
- * surfaces violations in the console without blocking anything — once
- * we have confidence nothing legit trips it (two deploys, a pass on
- * every route), flip the key to `Content-Security-Policy` to enforce.
+ * The CSP is enforced. `'unsafe-inline'` for scripts stays until the pages
+ * carry a nonce, which would make the cached site pages dynamic.
  *
  * The rest of the headers are straight blocks, safe to enforce today:
  *   - HSTS: only meaningful on HTTPS (no-op on http://localhost).
@@ -37,13 +43,11 @@ const SECURITY_HEADERS = [
     value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()",
   },
   {
-    key: "Content-Security-Policy-Report-Only",
+    key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // Next.js needs 'unsafe-inline' for its inline hydration script
-      // and 'unsafe-eval' in dev + some production optimisations.
-      // Nonce-based CSP is a later project.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://connect.facebook.net",
+      // Next.js writes its data as inline scripts, and evaluates code in dev.
+      `script-src 'self' 'unsafe-inline'${EVAL} https://connect.facebook.net`,
       // Tailwind + inline style attributes on lots of components.
       "style-src 'self' 'unsafe-inline'",
       // Supabase public-bucket avatars, contact avatars (arbitrary
@@ -52,11 +56,11 @@ const SECURITY_HEADERS = [
       "img-src 'self' data: blob: https:",
       // Outbound media previews (blob: from MediaRecorder + file picker)
       // and Supabase public-bucket audio/video the inbox renders.
-      "media-src 'self' blob: https://*.supabase.co",
+      `media-src 'self' blob: ${SUPABASE}`,
       "font-src 'self' data:",
       // Supabase REST + realtime (WSS). facebook.com is Meta's connection
       // window; every call to Meta's API happens on the server.
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.facebook.com",
+      `connect-src 'self' ${SUPABASE} https://www.facebook.com`,
       "frame-src 'self' https://www.facebook.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",

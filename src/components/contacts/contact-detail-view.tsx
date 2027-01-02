@@ -1,5 +1,6 @@
 'use client';
 
+import { readable } from '@/lib/tag-style';
 import { useState, useEffect, useCallback } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { addContactTag, deleteContactTag } from '@/lib/contacts/tag-api';
@@ -562,7 +563,7 @@ export function ContactDetailView({
                             }`}
                             style={{
                               backgroundColor: tag.color + '20',
-                              color: tag.color,
+                              color: readable(tag.color),
                             }}
                           >
                             {selected && <Check className="size-3 me-1" />}
@@ -710,7 +711,7 @@ export function ContactDetailView({
                               className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium"
                               style={{
                                 backgroundColor: `${deal.stage.color}20`,
-                                color: deal.stage.color,
+                                color: readable(deal.stage.color),
                               }}
                             >
                               {deal.stage.name}

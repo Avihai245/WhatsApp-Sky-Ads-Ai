@@ -1,5 +1,6 @@
 'use client';
 
+import { readable } from '@/lib/tag-style';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from 'sonner';
@@ -39,6 +40,7 @@ import {
   Search,
   Plus,
   Upload,
+  Download,
   MoreHorizontal,
   Pencil,
   Trash2,
@@ -56,7 +58,10 @@ import { ImportModal } from '@/components/contacts/import-modal';
 import { CustomFieldsManager } from '@/components/contacts/custom-fields-manager';
 import { PhoneCountrySelect } from '@/components/contacts/phone-country-select';
 import { phoneCountryLikePattern } from '@/lib/contacts/phone-country';
+import { useAuth } from '@/hooks/use-auth';
 import { useCan } from '@/hooks/use-can';
+import { contactsCsv } from '@/lib/contacts/export-contacts';
+import { downloadCsv } from '@/lib/csv';
 import { GatedButton } from '@/components/ui/gated-button';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -78,6 +83,8 @@ export default function ContactsPage() {
   const supabase = createClient();
   const canEdit = useCan('send-messages');
   const canEditSettings = useCan('edit-settings');
+  const { accountId } = useAuth();
+  const [exporting, setExporting] = useState(false);
 
   const [contacts, setContacts] = useState<ContactWithTags[]>([]);
   const [loading, setLoading] = useState(true);
@@ -249,6 +256,20 @@ export default function ContactsPage() {
     fetchContacts();
   }, [fetchContacts]);
 
+  async function handleExport() {
+    if (!accountId) return;
+    setExporting(true);
+    try {
+      const date = new Date().toISOString().slice(0, 10);
+      downloadCsv(`contacts-${date}.csv`, await contactsCsv(supabase, accountId));
+    } catch (err) {
+      console.error('[contacts] export failed:', err);
+      toast.error(t('toastExportFailed'));
+    } finally {
+      setExporting(false);
+    }
+  }
+
   function openAddForm() {
     setEditContact(null);
     setEditContactTags([]);
@@ -395,6 +416,12 @@ export default function ContactsPage() {
             <Upload className="size-4" />
             {t('importBtn')}
           </GatedButton>
+          {canEditSettings && (
+            <Button variant="outline" onClick={handleExport} disabled={exporting || totalCount === 0}>
+              {exporting ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
+              {t('exportBtn')}
+            </Button>
+          )}
           <GatedButton
             canAct={canEdit}
             gateReason={tGate('reasons.addOrImportContacts')}
@@ -508,7 +535,7 @@ export default function ContactsPage() {
                   className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
                   style={{
                     backgroundColor: tag.color + '20',
-                    color: tag.color,
+                    color: readable(tag.color),
                   }}
                 >
                   {tag.name}
@@ -581,7 +608,9 @@ export default function ContactsPage() {
               <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.company')}</TableHead>
               <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
               <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.createdAt')}</TableHead>
-              <TableHead className="text-muted-foreground w-12" />
+              <TableHead className="w-12">
+                <span className="sr-only">{t('tableColumns.actions')}</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -655,7 +684,7 @@ export default function ContactsPage() {
                             className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium"
                             style={{
                               backgroundColor: tag.color + '20',
-                              color: tag.color,
+                              color: readable(tag.color),
                             }}
                           >
                             {tag.name}
@@ -685,6 +714,7 @@ export default function ContactsPage() {
                           <Button
                             variant="ghost"
                             size="icon-sm"
+                            aria-label={t('actionsFor', { name: contact.name || contact.phone })}
                             className="text-muted-foreground hover:text-foreground"
                             onClick={(e) => e.stopPropagation()}
                           />

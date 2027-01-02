@@ -1,5 +1,6 @@
 'use client';
 
+import { readable } from '@/lib/tag-style';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Plus, Tag as TagIcon, X } from 'lucide-react';
@@ -170,7 +171,7 @@ export function TagManager() {
                     className="group inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
                     style={{
                       backgroundColor: `${tag.color}20`,
-                      color: tag.color,
+                      color: readable(tag.color),
                       border: `1px solid ${tag.color}40`,
                     }}
                   >

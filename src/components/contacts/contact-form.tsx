@@ -1,5 +1,6 @@
 'use client';
 
+import { readable } from '@/lib/tag-style';
 import { planLimitText } from '@/lib/billing/limit-text';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -361,7 +362,7 @@ export function ContactForm({
                       }`}
                       style={{
                         backgroundColor: tag.color + '20',
-                        color: tag.color,
+                        color: readable(tag.color),
                         borderColor: tag.color,
                       }}
                     >

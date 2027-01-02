@@ -590,7 +590,7 @@ We work to the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. Acce
 
 ## What is not fully accessible yet {#limits}
 
-- Moving a deal by dragging needs a mouse or touch. The stage can also be changed inside the deal.
+- Moving a deal with the keyboard (Space, arrows, Space) does not tell a screen reader which stage it reached. The stage can also be changed inside the deal.
 - The visual editor of flows is hard to use without a mouse. Flows can also be edited as a list.
 - Photos and recordings that people send in conversations have no description.
 - We have not yet tested the service with people who use assistive technology every day.
@@ -605,7 +605,7 @@ If our answer does not help, you can contact the authority where you live. In th
 
 ## How we checked {#tested}
 
-The last check was on January 2, 2027. The pages of the site were checked with an automated testing tool, in light and in dark, on a computer and at phone size. An automated tool finds only part of the problems.
+The last check was on January 2, 2027. The pages of the site and the main screens of the app were checked with an automated testing tool, in light and in dark, on a computer and at phone size. An automated tool finds only part of the problems.
 `,
   },
 };

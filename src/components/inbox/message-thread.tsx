@@ -967,9 +967,9 @@ export function MessageThread({
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
           <MessageSquare className="h-8 w-8 text-muted-foreground" />
         </div>
-        <h3 className="mt-4 text-sm font-medium text-muted-foreground">
+        <h2 className="mt-4 text-sm font-medium text-muted-foreground">
           {t("selectConversation")}
-        </h3>
+        </h2>
         <p className="mt-1 text-xs text-muted-foreground">
           {t("selectConversationHint")}
         </p>

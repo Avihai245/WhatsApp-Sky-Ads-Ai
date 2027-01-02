@@ -10,6 +10,8 @@ interface DealCardProps {
   stage: PipelineStage | null;
   onEdit: (deal: Deal) => void;
   isOverlay?: boolean;
+  /** What makes the card draggable, from dnd-kit. */
+  drag?: React.HTMLAttributes<HTMLButtonElement>;
 }
 
 function formatDate(dateStr: string, locale: string) {
@@ -26,7 +28,7 @@ function initials(name?: string, fallback?: string) {
   return source.charAt(0).toUpperCase();
 }
 
-export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
+export function DealCard({ deal, stage, onEdit, isOverlay, drag }: DealCardProps) {
   const t = useTranslations("Pipelines.card");
   const locale = useLocale();
   const contactLabel = deal.contact?.name || deal.contact?.phone || t("noContact");
@@ -35,6 +37,7 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
   return (
     <button
       type="button"
+      {...drag}
       onClick={(e) => {
         // `onClick` still fires after a non-drag tap because the PointerSensor
         // requires 5px movement before it counts as a drag.
@@ -42,7 +45,7 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
         e.stopPropagation();
         onEdit(deal);
       }}
-      className={`group relative w-full cursor-pointer rounded-xl border border-border/50 bg-muted/70 ps-4 pe-3 py-3 text-start shadow-sm transition-all ${
+      className={`group relative w-full touch-none cursor-pointer rounded-xl border border-border/50 bg-muted/70 ps-4 pe-3 py-3 text-start shadow-sm transition-all ${
         isOverlay
           ? "shadow-xl"
           : "hover:-translate-y-0.5 hover:border-border hover:bg-muted hover:shadow-lg"
@@ -56,9 +59,9 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
       />
 
       <div className="flex items-start justify-between gap-2">
-        <h4 className="flex-1 text-sm font-semibold leading-snug text-foreground break-words">
+        <h3 className="flex-1 text-sm font-semibold leading-snug text-foreground break-words">
           {deal.title}
-        </h4>
+        </h3>
         {deal.status === "won" && (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-primary">
             <Check className="h-3 w-3" />

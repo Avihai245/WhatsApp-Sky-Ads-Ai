@@ -1,5 +1,6 @@
 "use client";
 
+import { readable } from '@/lib/tag-style';
 import { formatCurrency } from "@/lib/currency";
 import { useState, useEffect, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -286,7 +287,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                     className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
                     style={{
                       backgroundColor: `${tag.color}20`,
-                      color: tag.color,
+                      color: readable(tag.color),
                     }}
                   >
                     <span>{tag.name}</span>
@@ -339,7 +340,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                           className="rounded-full px-1.5 py-0.5 text-[10px]"
                           style={{
                             backgroundColor: `${deal.stage.color}20`,
-                            color: deal.stage.color,
+                            color: readable(deal.stage.color),
                           }}
                         >
                           {deal.stage.name}

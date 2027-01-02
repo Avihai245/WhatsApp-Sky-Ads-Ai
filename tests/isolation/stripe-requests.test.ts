@@ -6,6 +6,7 @@ import type { User } from '@supabase/supabase-js';
 import Stripe from 'stripe';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { portalUrl, runRefills, subscribeUrl, topupUrl } from '@/lib/billing/checkout';
+import { endCustomer } from '@/lib/billing/end-customer';
 import { connectStripe } from '@/lib/billing/stripe-setup';
 import { setPlatformSetting } from '@/lib/platform/settings';
 import { admin, createBusiness, deleteBusiness, type Business } from './business';
@@ -86,5 +87,9 @@ describe.skipIf(!running)('requests to Stripe', () => {
       .update({ balance_micros: 0, auto_refill: true, stripe_payment_method_id: 'pm_card_visa' })
       .eq('account_id', business.accountId);
     expect((await runRefills()).failed).toBe(0);
+  });
+
+  it('removes the customer of a business that leaves', async () => {
+    await expect(endCustomer(business.accountId)).resolves.toBeUndefined();
   });
 });

@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
             <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <CheckCircle className="h-6 w-6 text-primary" />
             </div>
-            <CardTitle className="text-xl text-foreground">
+            <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">
               {t("checkEmailTitle")}
             </CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
     <div className="contents">
       <Card className="w-full max-w-md">
         <CardHeader className="items-center text-center">
-          <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">{t("title")}</CardTitle>
           <CardDescription className="text-muted-foreground">
             {t("desc")}
           </CardDescription>

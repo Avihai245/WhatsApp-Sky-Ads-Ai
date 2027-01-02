@@ -593,7 +593,8 @@
         "email": "Email",
         "company": "Company",
         "tags": "Tags",
-        "createdAt": "Created"
+        "createdAt": "Created",
+        "actions": "Actions"
       },
       "loading": "Loading contacts...",
       "noContactsMatch": "No contacts match your filters.",
@@ -617,7 +618,10 @@
       "toastBulkDeleted": "{count} contacts deleted",
       "filterByTag": "Filter by {name}",
       "removeTagFilter": "Remove {name} filter",
-      "selectContact": "Select {name}"
+      "selectContact": "Select {name}",
+      "exportBtn": "Export",
+      "toastExportFailed": "The export failed",
+      "actionsFor": "Actions for {name}"
     },
     "form": {
       "addTitle": "Add Contact",
@@ -2066,7 +2070,19 @@
     },
     "security": {
       "title": "Login & security",
-      "description": "Change your password and sign out of your devices. These keep your account safe."
+      "description": "Change your password and sign out of your devices. These keep your account safe.",
+      "delete": {
+        "title": "Delete the account",
+        "description": "Deletes the whole business from Sky CRM: conversations, contacts, files and settings. This cannot be undone.",
+        "button": "Delete account",
+        "dialogTitle": "Delete {account} for good?",
+        "dialogDescription": "All conversations, contacts and files are deleted now, for you and for the whole team, and nobody on the team can log in again. The WhatsApp number is disconnected, the plan ends and the rest of the balance is lost (for a refund, write to us first). To keep your contacts, export them first from the Contacts page.",
+        "password": "Your password, to confirm",
+        "cancel": "Cancel",
+        "confirm": "Delete for good",
+        "deleting": "Deleting…",
+        "failed": "The account could not be deleted. Try again."
+      }
     },
     "browserNotifications": {
       "title": "Browser notifications",
@@ -2836,6 +2852,10 @@
       "leave": {
         "ownerCannotLeave": "The account owner cannot leave; transfer ownership first",
         "failed": "Failed to leave the account"
+      },
+      "delete": {
+        "wrongPassword": "The password is wrong",
+        "failed": "The deletion did not finish. You can try again"
       }
     },
     "invitations": {

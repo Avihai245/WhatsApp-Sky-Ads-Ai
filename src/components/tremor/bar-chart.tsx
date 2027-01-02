@@ -125,6 +125,7 @@ const LegendItem = ({
   const hasOnValueChange = !!onClick
   return (
     <li
+      role="listitem"
       className={cx(
         "group inline-flex flex-nowrap items-center gap-1.5 rounded-sm px-2 py-1 whitespace-nowrap transition",
         hasOnValueChange
@@ -327,11 +328,13 @@ const Legend = React.forwardRef<HTMLOListElement, LegendProps>((props, ref) => {
   return (
     <ol
       ref={ref}
+      role="presentation"
       className={cx("relative overflow-hidden", className)}
       {...other}
     >
       <div
         ref={scrollableRef}
+        role="list"
         tabIndex={0}
         className={cx(
           "flex h-full",

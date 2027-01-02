@@ -99,7 +99,7 @@ export default function ResetPasswordPage() {
             <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-warn-soft">
               <MailX className="h-6 w-6 text-warn" />
             </div>
-            <CardTitle className="text-xl text-foreground">
+            <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">
               {t("expiredTitle")}
             </CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -134,7 +134,7 @@ export default function ResetPasswordPage() {
             <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <CheckCircle className="h-6 w-6 text-primary" />
             </div>
-            <CardTitle className="text-xl text-foreground">
+            <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">
               {t("successTitle")}
             </CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -168,7 +168,7 @@ export default function ResetPasswordPage() {
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
             <KeyRound className="h-6 w-6 text-primary" />
           </div>
-          <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">{t("title")}</CardTitle>
           <CardDescription className="text-muted-foreground">
             {t("desc")}
           </CardDescription>

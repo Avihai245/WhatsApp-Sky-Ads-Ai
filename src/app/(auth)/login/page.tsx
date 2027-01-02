@@ -92,7 +92,7 @@ function LoginPageInner() {
               <UsersRound className="h-6 w-6 text-primary" />
             </div>
           )}
-          <CardTitle className="text-xl text-foreground">
+          <CardTitle role="heading" aria-level={1} className="text-xl text-foreground">
             {inviteToken ? t('titleAccept') : t('titleWelcome')}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -166,7 +166,7 @@ function LoginPageInner() {
                   ? `/signup?invite=${encodeURIComponent(inviteToken)}`
                   : "/signup"
               }
-              className="text-primary hover:text-primary/80"
+              className="text-primary underline underline-offset-4 hover:text-primary/80"
             >
               {t('createAccount')}
             </Link>

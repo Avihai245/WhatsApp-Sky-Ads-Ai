@@ -43,6 +43,18 @@ describe('coverage', () => {
   });
 });
 
+describe('functions', () => {
+  it('a visitor may call only the two meant for visitors', async () => {
+    const api = (await fetch(`${SUPABASE_URL}/rest/v1/`, { headers: { apikey: ANON_KEY } }).then((r) =>
+      r.json(),
+    )) as { paths: Record<string, unknown> };
+    expect(Object.keys(api.paths).filter((path) => path.startsWith('/rpc/')).sort()).toEqual([
+      '/rpc/is_account_member',
+      '/rpc/peek_invitation',
+    ]);
+  });
+});
+
 describe.each(tenantTables)('%s', (table) => {
   it('shows a business its own row and nobody else’s', async () => {
     const own = a.rows[table];
