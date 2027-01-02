@@ -24,11 +24,18 @@ interface Step4Props {
   onNameChange: (name: string) => void;
   template: MessageTemplate;
   audience: AudienceConfig;
-  onSend: () => void;
+  onSend: (scheduledAt: Date | null) => void;
   onSaveDraft?: () => void;
   onBack: () => void;
   isProcessing: boolean;
   progress: number;
+}
+
+/** `2027-01-31T09:05`, the local form a datetime-local input takes. */
+function localMinute(date: Date): string {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
+    .toISOString()
+    .slice(0, 16);
 }
 
 export function Step4ScheduleSend({
@@ -45,6 +52,11 @@ export function Step4ScheduleSend({
   const t = useTranslations('Broadcasts.wizard');
   const locale = useLocale();
   const [showConfirm, setShowConfirm] = useState(false);
+  const [when, setWhen] = useState<'now' | 'later'>('now');
+  const [later, setLater] = useState('');
+  const [now] = useState(() => new Date());
+  const scheduledAt = when === 'later' && later ? new Date(later) : null;
+  const timeMissing = when === 'later' && (!scheduledAt || scheduledAt <= now);
   const [estimatedReach, setEstimatedReach] = useState<number>(0);
   const [loadingReach, setLoadingReach] = useState(true);
 
@@ -96,6 +108,40 @@ export function Step4ScheduleSend({
           placeholder={t('scheduleSend.broadcastNamePlaceholder')}
         />
       </div>
+
+      <fieldset>
+        <legend className="mb-1.5 text-sm font-medium text-foreground">
+          {t('scheduleSend.when')}
+        </legend>
+        <div className="flex flex-wrap items-center gap-2">
+          {(['now', 'later'] as const).map((option) => (
+            <label
+              key={option}
+              className="control flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm has-checked:border-primary has-checked:bg-sky-soft has-checked:text-sky-text"
+            >
+              <input
+                type="radio"
+                name="when"
+                value={option}
+                checked={when === option}
+                onChange={() => setWhen(option)}
+                className="accent-primary"
+              />
+              {t(`scheduleSend.${option}`)}
+            </label>
+          ))}
+          {when === 'later' && (
+            <Input
+              type="datetime-local"
+              aria-label={t('scheduleSend.time')}
+              value={later}
+              min={localMinute(now)}
+              onChange={(e) => setLater(e.target.value)}
+              className="w-auto"
+            />
+          )}
+        </div>
+      </fieldset>
 
       {/* Summary Card */}
       <div className="rounded-xl border border-border bg-card/50 p-4 space-y-3">
@@ -178,13 +224,13 @@ export function Step4ScheduleSend({
           <DialogTrigger
             render={
               <Button
-                disabled={!name.trim() || isProcessing}
+                disabled={!name.trim() || isProcessing || timeMissing}
                 className="disabled:opacity-50"
               />
             }
           >
             <Send className="h-4 w-4" />
-            {t('scheduleSend.sendNow')}
+            {when === 'later' ? t('scheduleSend.schedule') : t('scheduleSend.sendNow')}
           </DialogTrigger>
           <DialogContent className="border-border bg-popover sm:max-w-md">
             <DialogHeader>
@@ -196,7 +242,14 @@ export function Step4ScheduleSend({
                   b: (chunks) => (
                     <span className="font-medium text-popover-foreground">{chunks}</span>
                   ),
-                })}
+                })}{' '}
+                {scheduledAt &&
+                  t('scheduleSend.confirmAt', {
+                    time: new Intl.DateTimeFormat(locale, {
+                      dateStyle: 'full',
+                      timeStyle: 'short',
+                    }).format(scheduledAt),
+                  })}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
@@ -209,11 +262,11 @@ export function Step4ScheduleSend({
               <Button
                 onClick={() => {
                   setShowConfirm(false);
-                  onSend();
+                  onSend(scheduledAt);
                 }}
                 >
                 <Send className="h-4 w-4" />
-                {t('scheduleSend.sendNow')}
+                {when === 'later' ? t('scheduleSend.schedule') : t('scheduleSend.sendNow')}
               </Button>
             </DialogFooter>
           </DialogContent>

@@ -190,6 +190,12 @@ export async function createBusiness(label: string): Promise<Business> {
     wamid: `wamid.pending.${marker}`,
     status: 'sent',
   });
+  await add('webhook_events', { raw_body: marker, signature: marker });
+  await add(
+    'rate_limits',
+    { key: marker, hits: 1, reset_at: '2099-01-01T00:00:00Z' },
+    'key',
+  );
   await add('ai_configs', {
     ...made,
     provider: 'anthropic',
@@ -287,6 +293,8 @@ export async function exposedTables(): Promise<string[]> {
 
 export async function deleteBusiness(business: Business): Promise<void> {
   await admin.storage.from('chat-media').remove([business.mediaPath]);
+  await admin.from('webhook_events').delete().eq('raw_body', business.marker);
+  await admin.from('rate_limits').delete().eq('key', business.marker);
   await admin.from('accounts').delete().eq('id', business.accountId);
   await admin.auth.admin.deleteUser(business.userId);
 }

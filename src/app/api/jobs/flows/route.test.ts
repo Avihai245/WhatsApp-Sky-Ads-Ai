@@ -41,12 +41,13 @@ vi.mock('@/lib/flows/admin-client', async () => {
   }
 })
 
-import { GET } from './route'
+import { POST } from './route'
 
 function call() {
-  return GET(
-    new Request('http://localhost/api/flows/cron', {
-      headers: { 'x-cron-secret': 'cron-secret' },
+  return POST(
+    new Request('http://localhost/api/jobs/flows', {
+      method: 'POST',
+      headers: { authorization: 'Bearer cron-secret' },
     }),
   )
 }
@@ -61,7 +62,7 @@ function runs(count: number, ageHours: number, flowId = 'flow-1') {
 }
 
 beforeEach(() => {
-  process.env.AUTOMATION_CRON_SECRET = 'cron-secret'
+  process.env.JOBS_SECRET = 'cron-secret'
   h.rpcCalls = []
   h.rpcError = null
   h.tables = {
@@ -74,7 +75,7 @@ beforeEach(() => {
   }
 })
 
-describe('GET /api/flows/cron', () => {
+describe('POST /api/jobs/flows', () => {
   it('asks the database only for runs already past their timeout', async () => {
     h.tables.flow_runs = [...runs(2, 2), ...runs(1, 2, 'flow-2'), ...runs(1, 30)]
     const res = await call()

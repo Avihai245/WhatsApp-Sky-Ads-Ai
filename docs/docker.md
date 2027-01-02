@@ -57,9 +57,7 @@ is included.
 - `NEXT_PUBLIC_*` variables are **inlined into the client bundle at
   build time**. They are passed as Docker build args by
   `docker-compose.yml`. If you change any of them, rebuild:
-  `docker compose --env-file .env.local up --build -d`. This includes
-  `NEXT_PUBLIC_APP_LOCALE` (`en | ko | pt | es`), so the UI language is
-  fixed per image.
+  `docker compose --env-file .env.local up --build -d`.
 - Everything else (`SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`,
   `META_APP_SECRET`, …) is read at **runtime** from `.env.local` via
   `env_file` and is never baked into the image — safe to change with
@@ -127,9 +125,6 @@ app reads it from a header your proxy sets. Choose that header with
   `SUPABASE_SERVICE_ROLE_KEY` must be set. Don't switch these buckets
   back to public in the Supabase dashboard: anyone with a link could
   then read every customer attachment.
-- Nothing inside the container is scheduled. If you use automation
-  Wait steps or flows, point an external scheduler at
-  `GET /api/automations/cron` and `GET /api/flows/cron` on this
-  deployment, sending the shared secret in the `x-cron-secret` header
-  (`AUTOMATION_CRON_SECRET`, see `.env.example`). Both return
-  503 until that variable is set.
+- Nothing inside the container is scheduled. The database calls the app
+  once a minute, so it must be able to reach it: set `JOBS_SECRET` here and
+  `app_url` and `jobs_secret` in Supabase Vault (see `docs/deploy-aws.md`).

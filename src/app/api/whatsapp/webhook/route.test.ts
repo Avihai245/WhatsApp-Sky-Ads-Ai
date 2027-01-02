@@ -61,6 +61,11 @@ vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     from(table: string) {
       switch (table) {
+        case 'webhook_events':
+          return {
+            insert: () => ({ select: () => ({ single: async () => ({ data: { id: 'event-1' }, error: null }) }) }),
+            delete: () => ({ eq: async () => ({ error: null }) }),
+          }
         case 'whatsapp_config':
           return {
             select: (columns: string) => ({

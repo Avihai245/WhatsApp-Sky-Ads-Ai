@@ -4,11 +4,6 @@
  * Previously `statusConfig` was defined inline in both
  * /broadcasts/page.tsx and /broadcasts/[id]/page.tsx with slight
  * drift risk. One source of truth now.
- *
- * Badge shape: bg-*-500/10 + text-*-400 + border-*-500/20. The
- * translucent fills sit fine on both light and dark surfaces; neutral
- * statuses use text-muted-foreground so the label stays legible in
- * light mode (a solid slate-400 would be too faint on white).
  */
 
 import type { BroadcastStatus, RecipientStatus } from "@/types";
@@ -36,6 +31,10 @@ export const broadcastStatusConfig: Record<BroadcastStatus, StatusDisplay> = {
     label: "sending",
     classes: "bg-warn-soft text-warn border-warn/25",
     pulse: true,
+  },
+  paused: {
+    label: "paused",
+    classes: "bg-warn-soft text-warn border-warn/25",
   },
   sent: {
     label: "sent",

@@ -1,26 +1,12 @@
 /**
- * In-memory per-key rate limiter.
- *
- * Fixed-window counter (not token bucket): every identifier gets a
- * fresh N-request budget each window. Simple, allocation-light, and
- * fine for a single-instance VPS — which is how forkers of this
- * template will usually deploy.
- *
- * Trade-off: a single Node process holds the Map, so horizontal scale
- * (multiple regions, multiple Hostinger nodes, Vercel serverless fan-
- * out) silently defeats the limit. If you scale beyond one instance,
- * swap the `check` implementation for Redis / Upstash / Cloudflare
- * Durable Objects keeping the same return shape. The call sites won't
- * change.
- *
- * Memory: entries are ~50 bytes each. With LIGHT_SWEEP below, expired
- * keys get cleared opportunistically on every ~1 000th call, so a
- * healthy instance stays in the low-MB range even with thousands of
- * distinct users. No background timer — works in serverless edge
- * runtimes that don't keep timers alive across requests.
+ * Fixed-window rate limiter. Counts live in the database (`hit_rate_limit`,
+ * migration 076), because many copies of the app run at once. If the database
+ * does not answer, each copy counts for itself: a request is never refused
+ * because the limiter is down.
  */
 
 import { NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { getT } from '@/lib/i18n/translate';
 
 const t = getT('LibErrors');
@@ -60,7 +46,31 @@ function sweepExpired(now: number) {
   }
 }
 
-export function checkRateLimit(
+export async function checkRateLimit(
+  key: string,
+  options: RateLimitOptions,
+): Promise<RateLimitResult> {
+  const { limit, windowMs } = options;
+  try {
+    const { data, error } = await supabaseAdmin().rpc('hit_rate_limit', {
+      p_key: key,
+      p_window_ms: windowMs,
+    });
+    const row = (data as { hits: number; reset_at: string }[] | null)?.[0];
+    if (error || !row) throw error ?? new Error('no row');
+    return {
+      success: row.hits <= limit,
+      remaining: Math.max(0, limit - row.hits),
+      reset: Date.parse(row.reset_at),
+      limit,
+    };
+  } catch (err) {
+    console.error('[rate-limit] counting in memory:', err instanceof Error ? err.message : err);
+    return countInMemory(key, options);
+  }
+}
+
+function countInMemory(
   key: string,
   { limit, windowMs }: RateLimitOptions,
 ): RateLimitResult {
@@ -151,16 +161,8 @@ export const RATE_LIMITS = {
   /** Individual message send. 60/min per user = one per second
    *  sustained, comfortable for a live human typing. */
   send: { limit: 60, windowMs: 60_000 },
-  /** Broadcast dispatch. NOT one call per campaign: the wizard fans a
-   *  campaign out over `/api/whatsapp/broadcast` in batches of 10
-   *  recipients, roughly one call every 1–2 s, so a 1 000-recipient
-   *  send is ~100 calls over several minutes. This bucket was 5/min on
-   *  the assumption of one call per campaign, which meant everything
-   *  past the first ~50 recipients came back 429 and was recorded as a
-   *  failed recipient (issue #472). 60/min per user carries the wizard's
-   *  pacing with headroom while still bounding a script in a loop;
-   *  Meta's own per-number limits remain the real throughput ceiling. */
-  broadcast: { limit: 60, windowMs: 60_000 },
+  /** Starting, continuing or retrying a broadcast. */
+  broadcast: { limit: 20, windowMs: 60_000 },
   /** Reaction add/swap/remove. More permissive than send — users
    *  fidget with reactions and a single "swap" is actually two calls
    *  (remove + add) under the hood. */
@@ -184,9 +186,7 @@ export const RATE_LIMITS = {
   /** Public REST API (`/api/v1/*`), keyed per API key. 120/min ≈ 2
    *  req/s sustained — comfortable for a polling integration or an
    *  automation firing on inbound events, while bounding a runaway
-   *  script. Like every bucket here it's per-process; a multi-
-   *  instance deploy needs the Redis swap described at the top of
-   *  this file (the per-key call sites don't change). */
+   *  script. */
   publicApi: { limit: 120, windowMs: 60_000 },
   /** AI draft-reply generation, per user. 20/min is generous for an
    *  agent clicking "Draft with AI" while working a thread, and bounds

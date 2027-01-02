@@ -41,8 +41,7 @@ import {
   getBroadcastStatus,
   getRecipientStatus,
 } from '@/lib/broadcast-status';
-import { isBroadcastDeliveryInFlight } from '@/lib/whatsapp/broadcast-delivery-lease';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface StatCardProps {
   label: string;
@@ -152,6 +151,7 @@ export default function BroadcastDetailPage() {
   const router = useRouter();
   const t = useTranslations('Broadcasts.detail');
   const tStatus = useTranslations('Broadcasts.status');
+  const locale = useLocale();
   const broadcastId = params.id as string;
 
   const [broadcast, setBroadcast] = useState<Broadcast | null>(null);
@@ -163,7 +163,6 @@ export default function BroadcastDetailPage() {
   );
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [deliveryInFlight, setDeliveryInFlight] = useState(false);
   const [resumingScope, setResumingScope] = useState<
     'pending' | 'failed' | null
   >(null);
@@ -180,7 +179,6 @@ export default function BroadcastDetailPage() {
 
       if (bcError) throw bcError;
       setBroadcast(bc);
-      setDeliveryInFlight(await isBroadcastDeliveryInFlight(supabase, broadcastId));
 
       const recs = await fetchAllPages<BroadcastRecipient>((from, to) =>
         supabase
@@ -203,6 +201,16 @@ export default function BroadcastDetailPage() {
     fetchData();
   }, [fetchData]);
 
+  // Follows the numbers while the worker sends.
+  const isMoving = broadcast?.status === 'sending' || broadcast?.status === 'scheduled';
+  useEffect(() => {
+    if (!isMoving) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) void fetchData();
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isMoving, fetchData]);
+
   const filteredRecipients = useMemo(
     () =>
       statusFilter === 'all'
@@ -210,6 +218,13 @@ export default function BroadcastDetailPage() {
         : recipients.filter((r) => r.status === statusFilter),
     [recipients, statusFilter],
   );
+
+  /** Our own reasons are stored as codes; anything else is Meta's text. */
+  function errorText(message: string | null | undefined) {
+    if (message === 'sky:interrupted') return t('interrupted');
+    if (message === 'sky:no_phone') return t('noPhone');
+    return message;
+  }
 
   function handleExport() {
     if (!broadcast) return;
@@ -229,28 +244,20 @@ export default function BroadcastDetailPage() {
       r.sent_at ?? '',
       r.delivered_at ?? '',
       r.read_at ?? '',
-      r.error_message ?? '',
+      errorText(r.error_message) ?? '',
     ]);
     const csv = toCsv([header, ...rows]);
     const safeName = broadcast.name.replace(/[^a-z0-9-_]+/gi, '-').toLowerCase();
     downloadBlob(`broadcast-${safeName}-${broadcastId.slice(0, 8)}.csv`, csv);
   }
 
-  /**
-   * Hand the leftovers to the server (issue #472).
-   *
-   * The wizard's send loop lives in the tab that started the campaign,
-   * so navigating away strands the rest as 'pending' with the broadcast
-   * stuck 'sending'. This is the recovery, and the same call retries
-   * failed recipients.
-   */
   async function handleResume(scope: 'pending' | 'failed') {
     setResumingScope(scope);
     try {
-      const res = await fetch(`/api/whatsapp/broadcast/${broadcastId}/resume`, {
+      const res = await fetch(`/api/whatsapp/broadcast/${broadcastId}/start`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ scope }),
+        body: JSON.stringify({ retry_failed: scope === 'failed' }),
       });
       const payload = await res.json().catch(() => ({}));
 
@@ -263,16 +270,7 @@ export default function BroadcastDetailPage() {
         return;
       }
 
-      toast.success(
-        payload.remaining > 0
-          ? t('toastResumeStartedCapped', {
-              count: payload.resuming,
-              remaining: payload.remaining,
-            })
-          : t('toastResumeStarted', { count: payload.resuming }),
-      );
-      // Delivery runs server-side after the 202, so the counts here are
-      // a snapshot — reload to pick up the first of it.
+      toast.success(t('toastResumeStarted', { count: payload.waiting }));
       await fetchData();
     } catch (err) {
       toast.error(
@@ -328,10 +326,8 @@ export default function BroadcastDetailPage() {
 
   const pendingCount = recipients.filter((r) => r.status === 'pending').length;
   const retryableCount = recipients.filter((r) => r.status === 'failed').length;
-  // A campaign whose tab went away sits in 'sending' with recipients
-  // still pending and nothing left to move them. Name that state rather
-  // than leaving a permanently pulsing "sending" badge.
-  const isStalled = broadcast.status === 'sending' && pendingCount > 0;
+  const isPaused = broadcast.status === 'paused';
+  const isRunning = broadcast.status === 'sending';
 
   const funnelSteps: FunnelStep[] = [
     { label: t('stats.sent'), value: broadcast.sent_count, color: 'bg-primary' },
@@ -415,22 +411,40 @@ export default function BroadcastDetailPage() {
         )}
       </div>
 
-      {/* Resume / retry (issue #472). Only rendered when there is
-          actually something outstanding. */}
-      {!deliveryInFlight && (pendingCount > 0 || retryableCount > 0) && (
+      {broadcast.status === 'scheduled' && broadcast.scheduled_at && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm">
+          <p className="font-medium text-foreground">
+            {t('scheduledFor', {
+              time: new Date(broadcast.scheduled_at).toLocaleString(locale, {
+                dateStyle: 'full',
+                timeStyle: 'short',
+              }),
+            })}
+          </p>
+          <Button size="sm" onClick={() => handleResume('pending')} disabled={resumingScope !== null}>
+            <PlayCircle className="h-3.5 w-3.5" />
+            {t('sendNow')}
+          </Button>
+        </div>
+      )}
+
+      {((isPaused && pendingCount > 0) ||
+        (!isRunning && broadcast.status !== 'scheduled' && retryableCount > 0)) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
           <div className="text-sm">
             <p className="font-medium text-foreground">
-              {isStalled ? t('resumeStalledTitle') : t('resumeTitle')}
+              {isPaused ? t('pausedTitle') : t('resumeTitle')}
             </p>
             <p className="mt-0.5 text-muted-foreground">
-              {isStalled
-                ? t('resumeStalledHint', { count: pendingCount })
+              {isPaused
+                ? t(broadcast.pause_reason === 'balance' ? 'pausedBalance' : 'pausedConnection', {
+                    count: pendingCount,
+                  })
                 : t('resumeHint', { count: retryableCount })}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {pendingCount > 0 && (
+            {isPaused && pendingCount > 0 && (
               <Button
                 size="sm"
                 onClick={() => handleResume('pending')}
@@ -628,7 +642,7 @@ export default function BroadcastDetailPage() {
                           : '-'}
                       </TableCell>
                       <TableCell className="max-w-xs truncate text-xs text-bad">
-                        {recipient.error_message ?? '-'}
+                        {errorText(recipient.error_message) ?? '-'}
                       </TableCell>
                     </TableRow>
                   );

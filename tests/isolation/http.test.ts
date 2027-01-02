@@ -124,7 +124,7 @@ const cases: Case[] = [
     control: false,
   }),
   id('whatsapp/templates/[id]', 'message_templates', 'DELETE', { control: false }),
-  id('whatsapp/broadcast/[id]/resume', 'broadcasts', 'POST', { control: false }),
+  id('whatsapp/broadcast/[id]/start', 'broadcasts', 'POST', { control: false }),
   id('account/api-keys/[id]', 'api_keys', 'DELETE', { control: false }),
   id('account/invitations/[id]', 'account_invitations', 'DELETE', { control: false }),
   id('account/members/[userId]', 'profiles', 'PATCH', {

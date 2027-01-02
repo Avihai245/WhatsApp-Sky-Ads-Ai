@@ -414,7 +414,7 @@ export interface Deal {
   assignee?: Profile;
 }
 
-export type BroadcastStatus = 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed';
+export type BroadcastStatus = 'draft' | 'scheduled' | 'sending' | 'paused' | 'sent' | 'failed';
 export type RecipientStatus = 'pending' | 'sent' | 'delivered' | 'read' | 'replied' | 'failed';
 
 export interface Broadcast {
@@ -433,13 +433,9 @@ export interface Broadcast {
   read_count: number;
   replied_count: number;
   failed_count: number;
-  /**
-   * Set while a server-side delivery pass is fanning out, NULL when
-   * idle. Claimed with a conditional UPDATE so two resumes can't both
-   * send. Added in migration 038.
-   */
-  delivery_locked_at?: string | null;
-  delivery_lease_until?: string | null;
+  header_media_url?: string | null;
+  /** Why delivery stopped, while `status` is `paused`. */
+  pause_reason?: 'connection' | 'balance' | null;
   created_at: string;
 }
 

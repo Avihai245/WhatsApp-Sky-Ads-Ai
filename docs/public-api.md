@@ -303,7 +303,8 @@ counted as `duplicates`. Response (202):
 ### `GET /api/v1/broadcasts/{id}`
 
 Broadcast status + counts. Scope: `broadcasts:send`. `status` moves
-`sending` → `sent`; `delivered_count` / `read_count` keep climbing as
+`sending` → `sent` (`failed` when nobody could be reached, `paused` when
+WhatsApp refused the connection; continue it from the dashboard); `delivered_count` / `read_count` keep climbing as
 Meta delivery webhooks arrive. `404` for another account's broadcast.
 
 ## Pagination

@@ -6,4 +6,6 @@ export const NOT_CUSTOMER_DATA: string[] = [];
 export const SERVER_ONLY: string[] = [
   'automation_pending_executions',
   'pending_message_statuses',
+  'rate_limits',
+  'webhook_events',
 ];

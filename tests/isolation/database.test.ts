@@ -123,11 +123,6 @@ describe.each(tenantTables)('%s', (table) => {
 
 describe('functions', () => {
   const calls: Array<[string, () => Record<string, unknown>]> = [
-    ['acquire_broadcast_delivery_lease', () => ({ p_broadcast_id: b.rows.broadcasts.value })],
-    [
-      'renew_broadcast_delivery_lease',
-      () => ({ p_broadcast_id: b.rows.broadcasts.value, p_held: new Date().toISOString() }),
-    ],
     ['remove_account_member', () => ({ p_user_id: b.userId })],
     ['set_member_role', () => ({ p_user_id: b.userId, p_new_role: 'viewer' })],
     ['transfer_account_ownership', () => ({ p_new_owner_user_id: b.userId })],

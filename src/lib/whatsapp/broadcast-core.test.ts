@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   createBroadcast,
-  finalizeBroadcastStatus,
   BroadcastError,
 } from './broadcast-core';
 
@@ -254,42 +253,3 @@ function statusDb(
     },
   } as unknown as SupabaseClient;
 }
-
-describe('finalizeBroadcastStatus', () => {
-  it('leaves a capped pass in "sending" while recipients are still pending', async () => {
-    const writes: { update?: Record<string, unknown> } = {};
-    await finalizeBroadcastStatus(statusDb({ pending: 25 }, 1025, writes), 'b-1');
-    // No write at all — the UI keeps offering Resume.
-    expect(writes.update).toBeUndefined();
-  });
-
-  it('marks a fully-failed broadcast failed', async () => {
-    const writes: { update?: Record<string, unknown> } = {};
-    await finalizeBroadcastStatus(
-      statusDb({ pending: 0, failed: 10 }, 10, writes),
-      'b-1',
-    );
-    expect(writes.update?.status).toBe('failed');
-  });
-
-  it('marks a partially-failed broadcast sent', async () => {
-    const writes: { update?: Record<string, unknown> } = {};
-    await finalizeBroadcastStatus(
-      statusDb({ pending: 0, failed: 3 }, 10, writes),
-      'b-1',
-    );
-    // 7 people got the message; failed_count carries the other 3.
-    expect(writes.update?.status).toBe('sent');
-  });
-
-  it('does not condemn a campaign whose resume pass sent nothing new', async () => {
-    const writes: { update?: Record<string, unknown> } = {};
-    // 800 delivered on the original pass, the 200-recipient resume all
-    // failed. Pre-fix this wrote 'failed' off a pass-local counter.
-    await finalizeBroadcastStatus(
-      statusDb({ pending: 0, failed: 200 }, 1000, writes),
-      'b-1',
-    );
-    expect(writes.update?.status).toBe('sent');
-  });
-});

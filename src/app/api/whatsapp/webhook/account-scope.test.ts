@@ -36,8 +36,11 @@ function makeQuery(table: string) {
     },
     insert: (row: Row) => {
       rows.push(row)
-      return Promise.resolve({ error: null })
+      return Object.assign(Promise.resolve({ error: null }), {
+        select: () => ({ single: async () => ({ data: { id: 'row-1' }, error: null }) }),
+      })
     },
+    delete: () => query,
     eq: (column: string, value: unknown) =>
       addFilter(column, (row) => readColumn(row, column) === value),
     is: (column: string, value: unknown) =>

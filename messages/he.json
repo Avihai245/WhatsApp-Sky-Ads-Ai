@@ -943,7 +943,8 @@
       "delivered": "נמסר",
       "read": "נקרא",
       "replied": "ענה",
-      "unknown": "לא ידוע"
+      "unknown": "לא ידוע",
+      "paused": "נעצר"
     },
     "detail": {
       "backToBroadcasts": "חזרה לדיוורים",
@@ -983,17 +984,21 @@
       },
       "toastFailedDelete": "המחיקה נכשלה: {error}",
       "toastDeleted": "הדיוור נמחק",
-      "resumeTitle": "חלק מהנמענים צריכים ניסיון נוסף",
-      "resumeStalledTitle": "הדיוור נעצר באמצע",
-      "resumeHint": "ל-{count} נמענים השליחה נכשלה. אפשר לשלוח להם שוב.",
-      "resumeStalledHint": "ל-{count} נמענים עוד לא נשלח. אפשר להמשיך מאיפה שנעצר.",
+      "resumeTitle": "חלק מההודעות לא נשלחו",
+      "resumeHint": "ל-{count} נמענים השליחה נכשלה. אפשר לנסות שוב.",
       "resumePending": "המשך השליחה ({count})",
       "retryFailed": "ניסיון נוסף לנכשלים ({count})",
-      "toastResumeStarted": "שולחים ל-{count} נמענים ברקע.",
-      "toastResumeStartedCapped": "שולחים ל-{count} נמענים ברקע. לעוד {remaining} יידרש סבב נוסף.",
+      "toastResumeStarted": "שולחים ל-{count} נמענים.",
       "toastResumeFailed": "לא הצלחנו להמשיך: {error}",
       "unknownError": "שגיאה לא ידועה",
-      "unknownContact": "לא ידוע"
+      "unknownContact": "לא ידוע",
+      "scheduledFor": "יישלח ב{time}",
+      "sendNow": "שליחה עכשיו",
+      "pausedTitle": "הדיוור נעצר",
+      "pausedConnection": "WhatsApp דחה את החיבור. עוד {count} נמענים מחכים. כדאי לבדוק את החיבור בהגדרות ואז להמשיך.",
+      "pausedBalance": "היתרה להודעות נגמרה. עוד {count} נמענים מחכים. אפשר להוסיף יתרה ואז להמשיך.",
+      "interrupted": "השליחה נקטעה. ייתכן שההודעה הגיעה וייתכן שלא.",
+      "noPhone": "אין מספר טלפון תקין"
     },
     "new": {
       "title": "דיוור חדש",
@@ -1009,9 +1014,7 @@
       "toastNotLinked": "הפרופיל שלך לא משויך לחשבון.",
       "toastFailedDraft": "לא הצלחנו לשמור את הטיוטה: {error}",
       "toastDraftSaved": "הטיוטה נשמרה",
-      "broadcastFailed": "הדיוור נכשל",
-      "toastSendTakenOver": "השליחה ממשיכה ממקום אחר, ולכן נעצרה כאן. אפשר לעקוב במסך הדיוור.",
-      "toastSendInterrupted": "השליחה נעצרה כי החיבור לשרת נותק. במסך הדיוור יופיע תוך 5 דקות כפתור \"המשך השליחה\"."
+      "broadcastFailed": "הדיוור נכשל"
     },
     "wizard": {
       "next": "הבא",
@@ -1126,7 +1129,13 @@
         "estimatedReach": "נמענים משוערים",
         "language": "שפה",
         "confirmTitle": "אישור הדיוור",
-        "confirmDesc": "הדיוור יישלח אל <b>{count, number}</b> {count, plural, =1 {איש קשר} other {אנשי קשר}} בתבנית <b>{template}</b>. אי אפשר לבטל אחרי השליחה."
+        "confirmDesc": "הדיוור יישלח אל <b>{count, number}</b> {count, plural, =1 {איש קשר} other {אנשי קשר}} בתבנית <b>{template}</b>. אי אפשר לבטל אחרי השליחה.",
+        "when": "מתי לשלוח",
+        "now": "עכשיו",
+        "later": "בזמן אחר",
+        "time": "תאריך ושעה",
+        "schedule": "תזמון",
+        "confirmAt": "השליחה תתחיל ב{time}."
       }
     },
     "sending": {
@@ -1138,10 +1147,7 @@
       "createBroadcastFailed": "יצירת הדיוור נכשלה: {error}",
       "unknownErrorLower": "שגיאה לא ידועה",
       "insertRecipientBatchFailed": "הוספת קבוצת נמענים {batch} נכשלה: {error}",
-      "fetchRecipientsFailed": "לא הצלחנו לטעון את הנמענים",
-      "apiRequestFailed": "השליחה נכשלה",
-      "noPhoneOnContact": "לאיש הקשר אין מספר טלפון",
-      "unknownError": "שגיאה לא ידועה"
+      "apiRequestFailed": "השליחה נכשלה"
     }
   },
   "Automations": {
@@ -2938,11 +2944,7 @@
       "titleRequired": "חסר שם"
     },
     "broadcast": {
-      "alreadyRunning": "הדיוור כבר בשליחה. אפשר להמשיך אחרי שהסבב הזה יסתיים.",
-      "recipientsRequired": "רשימת הנמענים ריקה",
-      "templateNameRequired": "חסר שם תבנית",
-      "templateMalformed": "התבנית לא תקינה אצלנו. \"סנכרון מ-Meta\" בהגדרות יתקן אותה לפני הדיוור.",
-      "invalidPhoneFormat": "מספר הטלפון לא תקין"
+      "nothingToSend": "אין בדיוור הזה למי לשלוח."
     },
     "whatsappConfig": {
       "fetchFailed": "Failed to fetch configuration",
