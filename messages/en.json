@@ -2274,7 +2274,8 @@
     "creating": "Creating account...",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "terms": "By creating an account you accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Check your email",

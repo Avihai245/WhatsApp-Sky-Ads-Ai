@@ -1,7 +1,19 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { SITE_HEADER, siteLocale } from './site/paths'
 
 export async function middleware(request: NextRequest) {
+  // The website is the same for everybody: its language comes from the
+  // address, and nobody has to be looked up. The header is ours alone.
+  const headers = new Headers(request.headers)
+  headers.delete(SITE_HEADER)
+  const site = siteLocale(request.nextUrl.pathname)
+  if (site) {
+    headers.set(SITE_HEADER, site)
+    return NextResponse.next({ request: { headers } })
+  }
+  request.headers.delete(SITE_HEADER)
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

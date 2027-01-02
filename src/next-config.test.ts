@@ -13,12 +13,19 @@ async function cacheControlFor(pathname: string) {
 }
 
 describe("next.config Cache-Control", () => {
-  it.each(["/", "/login", "/signup", "/dashboard", "/inbox/123", "/settings/team", "/join/abc"])(
+  it.each(["/login", "/english", "/pricing-tool", "/signup", "/dashboard", "/inbox/123", "/settings/team", "/join/abc"])(
     "keeps %s out of shared caches",
     async (pathname) => {
       const value = await cacheControlFor(pathname);
       expect(value).toBe("private, no-store");
       expect(value).not.toMatch(/public|s-maxage|stale-while-revalidate/);
+    },
+  );
+
+  it.each(["/", "/en", "/en/pricing", "/pricing", "/blog/whatsapp-consent", "/privacy"])(
+    "lets a CDN keep the website page %s for a few minutes",
+    async (pathname) => {
+      expect(await cacheControlFor(pathname)).toMatch(/^public, max-age=0, s-maxage=300/);
     },
   );
 

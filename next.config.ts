@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { SITE_SECTIONS } from "./src/site/paths";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -157,6 +158,17 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "private, no-store",
+          },
+        ],
+      },
+      {
+        // The website is the same for everybody, so a CDN may keep it for a
+        // few minutes. Later rules win over earlier ones.
+        source: `/:path(|en|en/.*|(?:${SITE_SECTIONS.join("|")})(?:/.*)?)`,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
           },
         ],
       },

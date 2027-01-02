@@ -1000,7 +1000,7 @@ export function MessageThread({
     <div className={cn("flex min-w-0 flex-1 flex-col")}>
       {/* Header — solid card surface sits on top of the doodle so the
           name/avatar/dropdowns stay legible. */}
-      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-3 sm:px-4">
+      <div className="@container flex items-center justify-between gap-2 border-b border-border px-3 py-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Back-to-list button — mobile only. Hidden on lg+ where the
               conversation list is always visible next to the thread. */}
@@ -1028,7 +1028,7 @@ export function MessageThread({
           <Badge
             variant="outline"
             className={cn(
-              "ms-1 hidden gap-1 border-border text-[10px] sm:inline-flex sm:ms-2",
+              "ms-1 hidden shrink-0 gap-1 border-border text-[10px] sm:inline-flex sm:ms-2",
               sessionInfo.expired ? "text-bad" : "text-primary"
             )}
           >
@@ -1078,7 +1078,7 @@ export function MessageThread({
               aria-label={t("refreshConversation")}
               title={t("refresh")}
               className={cn(
-                "inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60",
+                "hidden h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60 max-sm:inline-flex @lg:inline-flex",
               )}
             >
               <RefreshCw
@@ -1121,7 +1121,7 @@ export function MessageThread({
               )}
             >
               <UserPlus className="h-3 w-3" />
-              <span className="hidden sm:inline">{assignLabel}</span>
+              <span className="hidden max-w-32 truncate @lg:inline">{assignLabel}</span>
               <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
             <DropdownMenuContent

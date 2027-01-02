@@ -138,3 +138,27 @@ describe("middleware — every dashboard route requires a session", () => {
     expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
   });
 });
+
+describe("middleware — the website", () => {
+  const visit = async (path: string, headers?: Record<string, string>) =>
+    (await middleware(new NextRequest(`https://app.test${path}`, { headers }))).headers;
+
+  it.each([
+    ["/", "he"],
+    ["/pricing", "he"],
+    ["/blog/whatsapp-consent", "he"],
+    ["/en", "en"],
+    ["/en/privacy", "en"],
+  ])("serves %s in the language of its address, without a session", async (path, locale) => {
+    refreshedCookies = [ROTATED];
+    const headers = await visit(path);
+    expect(headers.get("x-middleware-request-x-sky-site")).toBe(locale);
+    expect(headers.get("set-cookie")).toBeNull();
+  });
+
+  it("does not take the header from a visitor", async () => {
+    mockUser = { id: "user-1" };
+    const headers = await visit("/dashboard", { "x-sky-site": "en" });
+    expect(headers.get("x-middleware-request-x-sky-site")).toBeNull();
+  });
+});

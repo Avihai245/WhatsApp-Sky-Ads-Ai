@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { LocaleProvider } from '@/i18n/locale-provider';
 import { directionOf } from '@/i18n/locales';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
+import { headers } from "next/headers";
+import { SITE_HEADER } from "@/site/paths";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/hooks/use-theme";
@@ -12,6 +14,8 @@ import { BRAND_NAME } from "@/components/brand";
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  // The website describes each of its pages itself.
+  if ((await headers()).has(SITE_HEADER)) return metadata;
   const t = await getTranslations("Metadata");
   return {
     ...metadata,
@@ -30,6 +34,7 @@ const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: "/icon" }],
+    apple: [{ url: "/apple-icon" }],
   },
   formatDetection: {
     email: false,

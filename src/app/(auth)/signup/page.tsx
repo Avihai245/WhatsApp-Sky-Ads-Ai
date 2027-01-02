@@ -4,6 +4,8 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { sitePath } from "@/site/paths";
+import type { AppLocale } from "@/i18n/locales";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +38,7 @@ function SignupPageInner() {
   // redeem step instead of being dropped on /dashboard.
   const inviteToken = searchParams.get("invite");
   const t = useTranslations("SignupPage");
-  const locale = useLocale();
+  const locale = useLocale() as AppLocale;
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -229,6 +231,20 @@ function SignupPageInner() {
             >
               {loading ? t("creating") : t("submit")}
             </Button>
+            <p className="text-center text-xs text-muted-foreground">
+              {t.rich("terms", {
+                terms: (text) => (
+                  <a href={sitePath(locale, "terms")} target="_blank" className="underline underline-offset-4">
+                    {text}
+                  </a>
+                ),
+                privacy: (text) => (
+                  <a href={sitePath(locale, "privacy")} target="_blank" className="underline underline-offset-4">
+                    {text}
+                  </a>
+                ),
+              })}
+            </p>
           </form>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">

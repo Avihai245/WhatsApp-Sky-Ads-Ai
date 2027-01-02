@@ -31,7 +31,7 @@ the future domain first, and correct it if the domain is not connected yet.
 
 ## 2. The database
 
-1. Apply `supabase/migrations` in order (`supabase db push`).
+1. Apply `supabase/migrations` in order: the Supabase project is connected to this repository on GitHub, and every push runs the ones that did not run yet.
 2. In the SQL editor, tell the database where the app is:
 
    ```sql

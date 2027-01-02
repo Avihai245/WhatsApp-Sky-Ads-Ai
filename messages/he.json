@@ -2274,7 +2274,8 @@
     "creating": "החשבון נוצר...",
     "submit": "פתיחת חשבון",
     "haveAccount": "כבר יש לך חשבון?",
-    "signIn": "כניסה"
+    "signIn": "כניסה",
+    "terms": "ביצירת חשבון מאשרים את <terms>תנאי השימוש</terms> ואת <privacy>מדיניות הפרטיות</privacy>."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "נשלח אליך אימייל",
