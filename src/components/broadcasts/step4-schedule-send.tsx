@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { countAudience, type AudienceConfig } from '@/lib/broadcast-audience';
+import { CostEstimate } from '@/components/broadcasts/cost-estimate';
+import { audiencePhones, type AudienceConfig } from '@/lib/broadcast-audience';
 import { phoneCountryOptions } from '@/lib/contacts/phone-country';
 import { createClient } from '@/lib/supabase/client';
 import { MessageTemplate } from '@/types';
@@ -57,16 +58,17 @@ export function Step4ScheduleSend({
   const [now] = useState(() => new Date());
   const scheduledAt = when === 'later' && later ? new Date(later) : null;
   const timeMissing = when === 'later' && (!scheduledAt || scheduledAt <= now);
-  const [estimatedReach, setEstimatedReach] = useState<number>(0);
+  const [phones, setPhones] = useState<string[]>([]);
+  const estimatedReach = phones.length;
   const [loadingReach, setLoadingReach] = useState(true);
 
   useEffect(() => {
     async function calculateReach() {
       setLoadingReach(true);
       try {
-        setEstimatedReach((await countAudience(createClient(), audience)) ?? 0);
+        setPhones(await audiencePhones(createClient(), audience));
       } catch {
-        setEstimatedReach(0);
+        setPhones([]);
       } finally {
         setLoadingReach(false);
       }
@@ -177,6 +179,10 @@ export function Step4ScheduleSend({
           </div>
         </div>
       </div>
+
+      {!loadingReach && estimatedReach > 0 && (
+        <CostEstimate phones={phones} category={template.category} />
+      )}
 
       {/* Processing overlay */}
       {isProcessing && (

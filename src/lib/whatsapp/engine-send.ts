@@ -8,6 +8,8 @@ import {
   type WaSendTarget,
 } from '@/lib/whatsapp/wa-identity';
 import { assertConversationInAccount } from '@/lib/whatsapp/conversation-scope';
+import { assertCanSend, recordSent } from '@/lib/billing/messages';
+import type { MessageKind } from '@/lib/billing/plans';
 import { getT } from '@/lib/i18n/translate';
 
 const t = getT('LibErrors');
@@ -59,12 +61,16 @@ export async function resolveEngineRecipient(
 
 /**
  * Try each phone variant until one lands; saves the variant that worked.
+ * Checks first that the business may send, and records the fee after.
  */
 export async function sendWithPhoneVariants(
   db: SupabaseClient,
+  accountId: string,
+  kind: MessageKind,
   { contact, sendTarget }: EngineRecipient,
   attempt: (phone: string) => Promise<string>
 ): Promise<string> {
+  await assertCanSend(accountId);
   const sanitized = sendTarget.target;
 
   // Sandbox and trunk-0 numbers need variant retries; a BSUID has one form.
@@ -85,6 +91,7 @@ export async function sendWithPhoneVariants(
     }
   }
   if (lastError) throw lastError;
+  await recordSent(accountId, waMessageId, kind);
 
   if (sendTarget.isPhone && workingPhone !== sanitized) {
     await db

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireRole, toErrorResponse } from '@/lib/auth/account';
+import { assertCanSend, CannotSendError } from '@/lib/billing/messages';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { getT } from '@/lib/i18n/translate';
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
@@ -20,6 +21,7 @@ export async function POST(
     if (!limit.success) return rateLimitResponse(limit);
 
     const { id } = await params;
+    await assertCanSend(accountId);
     const body = await request.json().catch(() => ({}));
     const { data: waiting, error } = await supabaseAdmin().rpc('start_broadcast', {
       p_broadcast_id: id,
@@ -35,6 +37,9 @@ export async function POST(
     }
     return NextResponse.json({ waiting }, { status: 202 });
   } catch (error) {
+    if (error instanceof CannotSendError) {
+      return NextResponse.json({ error: error.message }, { status: 402 });
+    }
     return toErrorResponse(error);
   }
 }

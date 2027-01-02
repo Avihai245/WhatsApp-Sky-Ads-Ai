@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
+import { planIncludes } from '@/lib/billing/messages'
 import { loadAiConfig } from '@/lib/ai/config'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
 import { generateReply } from '@/lib/ai/generate'
@@ -56,6 +57,9 @@ export async function POST(request: Request) {
       )
     }
 
+    if (!(await planIncludes(accountId, 'ai'))) {
+      return NextResponse.json({ error: t('ai.notInPlan'), code: 'plan' }, { status: 402 })
+    }
     const config = await loadAiConfig(accountId, {
       requireActive: false,
     }).catch((err) => {

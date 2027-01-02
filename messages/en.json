@@ -314,6 +314,11 @@
             "title": "Invite a teammate",
             "description": "Share the inbox and assign conversations.",
             "action": "Invite"
+          },
+          "plan": {
+            "title": "Choose a plan",
+            "description": "The trial is free and needs no card. Choose a plan before it ends.",
+            "action": "See plans"
           }
         },
         "previewTitle": "Your numbers will show up here",
@@ -998,7 +1003,8 @@
       "pausedConnection": "WhatsApp refused the connection. {count} people are still waiting. Check the connection in Settings, then continue.",
       "pausedBalance": "The message balance ran out. {count} people are still waiting. Add balance, then continue.",
       "interrupted": "Sending was cut off. The message may or may not have arrived.",
-      "noPhone": "No valid phone number"
+      "noPhone": "No valid phone number",
+      "pausedPlan": "The plan of your business is not active. {count} people are still waiting. Choose a plan in Settings, then continue."
     },
     "new": {
       "title": "New Broadcast",
@@ -1985,7 +1991,8 @@
       "deals": "Deals & currency",
       "inbox": "Inbox",
       "members": "Team members",
-      "api": "API keys"
+      "api": "API keys",
+      "billing": "Plan and balance"
     },
     "groups": {
       "account": "Account",
@@ -2829,7 +2836,8 @@
     },
     "invitations": {
       "redeemFailed": "Failed to redeem invitation",
-      "missingToken": "Missing invitation token"
+      "missingToken": "Missing invitation token",
+      "full": "This team is full. Ask whoever invited you to move to a bigger plan."
     },
     "ai": {
       "pausedRequired": "paused (boolean) is required",
@@ -2875,7 +2883,8 @@
         "savedIndexFailed": "Saved, but semantic indexing failed ({message}). Lexical search still works; use Reindex to retry.",
         "savedNotIndexed": "Saved, but indexing failed ({message}). The document is not searchable yet; use Reindex to retry.",
         "savedKeywordOnly": "Saved with keyword search only — your embeddings key could not be decrypted (check ENCRYPTION_KEY, then re-enter the key)."
-      }
+      },
+      "notInPlan": "The AI bot is part of the Pro and Business plans."
     },
     "automations": {
       "copyName": "{name} (Copy)",
@@ -2973,5 +2982,158 @@
   },
   "LanguageSwitch": {
     "switchTo": "Switch to"
+  },
+  "Billing": {
+    "title": "Plan and balance",
+    "description": "The plan of your business, and the balance your messages are paid from.",
+    "loading": "Loading",
+    "saved": "Saved.",
+    "thanks": "Payment received. Thank you!",
+    "back": "Back",
+    "perMonth": "a month",
+    "choose": "Choose plan",
+    "switchTo": "Switch to this plan",
+    "currentPlan": "Your plan",
+    "portal": "Card and invoices",
+    "cancel": "Cancel plan",
+    "resume": "Keep the plan",
+    "trialUntil": "Your free trial runs until {date}. No card is needed until then.",
+    "renewsOn": "Renews on {date}.",
+    "endsOn": "The plan ends on {date}, and is not renewed.",
+    "states": {
+      "trial": "Free trial",
+      "active": "Active",
+      "grace": "Payment failed",
+      "locked": "Not active",
+      "suspended": "Suspended"
+    },
+    "stateText": {
+      "trial": "",
+      "active": "The plan is active.",
+      "grace": "Your last payment did not go through. Replace the card to keep sending.",
+      "locked": "Messages that arrive are still saved. Choose a plan to send again.",
+      "suspended": "Sending was stopped by Sky CRM. Write to office@skyadsai.com."
+    },
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "for": "For a small business that is starting out."
+      },
+      "pro": {
+        "name": "Pro",
+        "for": "For a team that sells and serves on WhatsApp."
+      },
+      "business": {
+        "name": "Business",
+        "for": "For a bigger team that connects its own systems."
+      }
+    },
+    "features": {
+      "members": "{count, plural, one {# team member} other {# team members}}",
+      "contacts": "{count, number} contacts",
+      "someAutomations": "Broadcasts, and up to {count} active automations",
+      "automations": "Broadcasts and automations without a limit",
+      "flows": "Conversation flows with buttons",
+      "ai": "AI bot that answers customers",
+      "api": "API and webhooks"
+    },
+    "things": {
+      "members": "Team members",
+      "contacts": "Contacts",
+      "automations": "Active automations",
+      "flows": "Active flows"
+    },
+    "changeTitle": "Switch to {plan}?",
+    "upgradeText": "The plan changes now. The difference for the rest of this month is charged to your card.",
+    "downgradeText": "The plan changes now. What you already paid for is taken off your next bill.",
+    "changeConfirm": "Switch plan",
+    "cancelTitle": "Cancel the plan?",
+    "cancelText": "Everything keeps working until {date}. After that you can read your conversations, and customers' messages are still saved, but nothing can be sent.",
+    "cancelConfirm": "Cancel plan",
+    "balance": {
+      "title": "Message balance",
+      "text": "Every message that is delivered is paid from here. Messages from customers are free.",
+      "held": "{amount} is set aside for messages on their way.",
+      "add": "Add to the balance",
+      "pay": "Add {amount}",
+      "saveCard": "Save my card, and add {amount} by itself whenever the balance goes under {below}. You can turn this off at any time.",
+      "auto": "Automatic top-up",
+      "autoText": "Add <amount></amount> when the balance is under <below></below>",
+      "autoAmount": "Amount to add",
+      "autoBelow": "When the balance is under",
+      "card": "Card:"
+    },
+    "fees": {
+      "title": "Our fee for a delivered message",
+      "kind": "Message",
+      "each": "Each",
+      "month": "This month",
+      "meta": "Meta charges you its own price for messages separately, to the card you gave Meta. We show both before every broadcast."
+    },
+    "kinds": {
+      "marketing": "Marketing template",
+      "utility": "Utility template",
+      "authentication": "Authentication template",
+      "reply": "Reply in a conversation"
+    },
+    "history": {
+      "title": "Payments",
+      "topup": "Added to the balance",
+      "subscription": "{plan} plan",
+      "welcome": "Welcome gift",
+      "refund": "Returned to your card",
+      "adjustment": "Correction by Sky CRM",
+      "returned": "({amount} returned)",
+      "document": "Invoice"
+    },
+    "errors": {
+      "failed": "Something went wrong. Nothing was charged. Try again.",
+      "badRequest": "That request is not valid.",
+      "not_open": "Payments are not open yet. Until then everything in your trial keeps working.",
+      "already_subscribed": "Your business already has a plan. Switch it instead.",
+      "not_subscribed": "Your business has no paid plan yet.",
+      "over_limit": "You have more than this plan allows: {over}.",
+      "card_refused": "The card was refused, and the plan did not change. Replace the card under Card and invoices."
+    },
+    "limits": {
+      "members": "Your plan has no room for another team member. Move to a bigger plan under Settings, Plan and balance.",
+      "contacts": "Your plan has no room for more contacts. Move to a bigger plan under Settings, Plan and balance.",
+      "automations": "Your plan allows a few active automations only. Turn one off, or move to a bigger plan.",
+      "flows": "Flows are part of the Pro and Business plans.",
+      "api": "API keys are part of the Business plan."
+    },
+    "cannotSend": {
+      "plan": "Your plan is not active, so nothing can be sent. Choose a plan under Settings, Plan and balance.",
+      "balance": "The message balance is empty. Add to it under Settings, Plan and balance.",
+      "suspended": "Sending was stopped for this business. Write to office@skyadsai.com."
+    },
+    "banner": {
+      "trial": "{days, plural, one {# day is left} other {# days are left}} in your free trial.",
+      "ended": "Your plan is not active. Messages still arrive, but nothing can be sent.",
+      "unpaid": "Your plan stopped because the payment did not go through.",
+      "pastDue": "Your last payment did not go through. Replace the card, or sending stops soon.",
+      "noBalance": "The message balance is empty, so nothing can be sent.",
+      "lowBalance": "The message balance is almost empty.",
+      "refillFailed": "The automatic top-up was refused by your card.",
+      "suspended": "Sending was stopped for this business. Write to office@skyadsai.com.",
+      "askAdmin": "Tell an administrator of your business.",
+      "toPlans": "See plans",
+      "toBalance": "Add to the balance"
+    },
+    "notIncluded": {
+      "flows": "Flows are part of the Pro and Business plans. You can look around and prepare one.",
+      "ai": "The AI bot is part of the Pro and Business plans.",
+      "api": "The API is part of the Business plan.",
+      "action": "See plans"
+    },
+    "cost": {
+      "title": "What it costs",
+      "ours": "Sky CRM fee, from your balance",
+      "meta": "Meta's price, charged by Meta (estimate)",
+      "total": "Total",
+      "note": "For messages that are delivered. Messages that do not arrive are free.",
+      "short": "Your balance is {amount}. When it runs out the broadcast pauses, and continues after you add to it.",
+      "add": "Add to the balance"
+    }
   }
 }

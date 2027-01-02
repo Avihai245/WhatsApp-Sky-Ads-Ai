@@ -17,6 +17,7 @@
 // guard makes brute-force retries pointless past a few attempts.
 // ============================================================
 
+import { planLimitText } from '@/lib/billing/limit-text';
 import { NextResponse } from "next/server";
 import type { PostgrestError } from "@supabase/supabase-js";
 
@@ -33,6 +34,9 @@ import { getT } from "@/lib/i18n/translate";
 const t = getT("Api");
 
 function rpcErrorToResponse(err: PostgrestError): NextResponse {
+  if (planLimitText(err)) {
+    return NextResponse.json({ error: t('invitations.full') }, { status: 402 });
+  }
   if (err.code === "42501") {
     return NextResponse.json({ error: err.message }, { status: 401 });
   }

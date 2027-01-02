@@ -11,6 +11,7 @@ import { normalizeKey } from '@/lib/contacts/dedupe';
 import { contactVariableValue } from '@/lib/broadcast-variables';
 import { fetchAllInChunks } from '@/lib/supabase/paged-query';
 import { Contact, MessageTemplate } from '@/types';
+import { planLimitText } from '@/lib/billing/limit-text';
 import { getT } from '@/lib/i18n/translate';
 
 export type {
@@ -221,7 +222,10 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         .insert(chunk)
         .select();
       if (insertErr) {
-        throw new Error(t('createCsvContactsFailed', { error: insertErr.message }));
+        throw new Error(
+          planLimitText(insertErr) ??
+            t('createCsvContactsFailed', { error: insertErr.message }),
+        );
       }
       for (const c of (inserted ?? []) as Contact[]) {
         const key = normalizeKey(c.phone ?? '');

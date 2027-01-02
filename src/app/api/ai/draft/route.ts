@@ -1,6 +1,7 @@
 import { NextResponse, after } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
+import { planIncludes } from '@/lib/billing/messages'
 import { loadAiConfig } from '@/lib/ai/config'
 import { buildConversationContext } from '@/lib/ai/context'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
@@ -61,6 +62,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: t('common.conversationNotFound') }, { status: 404 })
     }
 
+    if (!(await planIncludes(accountId, 'ai'))) {
+      return NextResponse.json({ error: t('ai.notInPlan'), code: 'plan' }, { status: 402 })
+    }
     const config = await loadAiConfig(accountId).catch((err) => {
       // Decrypt failure — surface distinctly from "not configured".
       console.error('[ai/draft] loadAiConfig error:', err)

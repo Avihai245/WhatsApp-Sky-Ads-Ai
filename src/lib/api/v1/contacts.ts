@@ -7,6 +7,7 @@
 // webhook and send path use), and one tag-sync routine.
 // ============================================================
 
+import { hasContactRoom } from '@/lib/billing/messages';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe';
@@ -132,6 +133,10 @@ export async function findOrCreateContact(
 
   const existing = await findExistingContact(db, accountId, sanitized);
   if (existing) return { id: existing.id, created: false };
+
+  if (!(await hasContactRoom(accountId))) {
+    throw new ContactError('The plan\'s contact limit is reached', 402);
+  }
 
   const { data: created, error } = await db
     .from('contacts')

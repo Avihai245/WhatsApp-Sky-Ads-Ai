@@ -136,7 +136,9 @@ describe('setup', () => {
       ['contacts', false],
       ['template', false],
       ['teammate', false],
+      ['plan', false],
     ])
+    expect(setupSteps(base, true).at(-1)?.done).toBe(true)
   })
 
   it('shows setup only until the first conversation exists', () => {

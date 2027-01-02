@@ -18,6 +18,7 @@
 // them to the WhatsApp config owner — a stable account-level default.
 // ============================================================
 
+import { hasContactRoom } from '@/lib/billing/messages';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe';
@@ -96,6 +97,13 @@ export async function resolveConversationByPhone(
   if (existing) {
     contactId = existing.id;
   } else {
+    if (!(await hasContactRoom(accountId))) {
+      throw new SendMessageError(
+        'contact_limit',
+        "The plan's contact limit is reached",
+        402
+      );
+    }
     const { data: created, error: createErr } = await db
       .from('contacts')
       .insert({

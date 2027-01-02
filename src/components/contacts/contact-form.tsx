@@ -1,5 +1,6 @@
 'use client';
 
+import { planLimitText } from '@/lib/billing/limit-text';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -226,7 +227,8 @@ export function ContactForm({
         }
         return;
       }
-      const message = err instanceof Error ? err.message : t('toastError');
+      const message =
+        planLimitText(err) ?? (err instanceof Error ? err.message : t('toastError'));
       toast.error(message);
     } finally {
       setSaving(false);

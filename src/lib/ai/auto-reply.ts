@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './admin-client'
+import { planIncludes, sendBlock } from '@/lib/billing/messages'
 import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
@@ -63,6 +64,7 @@ export async function dispatchInboundToAiReply(
 
     const config = await loadAiConfig(accountId)
     if (!config || !config.autoReplyEnabled) return
+    if (!(await planIncludes(accountId, 'ai')) || (await sendBlock(accountId))) return
 
     // Deterministic, user-configured responders win over the LLM — the
     // caller already excludes messages a Flow consumed. Message-level

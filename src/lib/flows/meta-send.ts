@@ -73,6 +73,8 @@ async function engineSendBase(
 
   const waMessageId = await sendWithPhoneVariants(
     db,
+    args.accountId,
+    'reply',
     recipient,
     async (phone) => {
       const r = await send(creds, phone)

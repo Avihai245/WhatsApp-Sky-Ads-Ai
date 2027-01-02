@@ -17,6 +17,7 @@
 // as invite links. If the admin loses it, they revoke and re-issue.
 // ============================================================
 
+import { planLimitText } from '@/lib/billing/limit-text';
 import { NextResponse } from 'next/server';
 
 import {
@@ -140,6 +141,8 @@ export async function POST(request: Request) {
       .select(SAFE_COLUMNS)
       .single();
 
+    const limited = planLimitText(error);
+    if (limited) return NextResponse.json({ error: limited }, { status: 402 });
     if (error || !data) {
       console.error('[POST /api/account/api-keys] insert error:', error);
       return NextResponse.json(

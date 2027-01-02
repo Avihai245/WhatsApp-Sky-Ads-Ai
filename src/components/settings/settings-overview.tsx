@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
+import { useBilling } from '@/hooks/use-billing';
+import { usd } from '@/lib/billing/plans';
 import { useTheme } from '@/hooks/use-theme';
 import { CURRENCIES } from '@/lib/currency';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -38,6 +40,8 @@ export function SettingsOverview({
   const { user, profile, accountId, accountRole, defaultCurrency, canManageMembers } =
     useAuth();
   const { mode } = useTheme();
+  const { billing } = useBilling();
+  const tBilling = useTranslations('Billing');
   const t = useTranslations('Settings.overview');
   const tRoles = useTranslations('Settings.roles');
   const tSections = useTranslations('Settings.sections');
@@ -150,6 +154,16 @@ export function SettingsOverview({
     loading: boolean;
     subtitle: ReactNode;
   }[] = [
+    {
+      section: 'billing',
+      loading: !billing,
+      subtitle: billing ? (
+        <>
+          {tBilling(`plans.${billing.plan}.name`)} · {tBilling(`states.${billing.state}`)} ·{' '}
+          <bdi dir="ltr">{usd(billing.availableMicros)}</bdi>
+        </>
+      ) : null,
+    },
     {
       section: 'whatsapp',
       loading: whatsappLoading,

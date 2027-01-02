@@ -42,6 +42,8 @@ import {
 } from '@/lib/whatsapp/phone-utils';
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity';
 import { applyPendingMessageStatuses } from '@/lib/whatsapp/message-status-sync';
+import { assertCanSend, CannotSendError, recordSent } from '@/lib/billing/messages';
+import { templateKind } from '@/lib/billing/plans';
 import type { MessageTemplate } from '@/types';
 import {
   resolveTemplateRow,
@@ -273,6 +275,15 @@ export async function sendMessageToConversation(
     );
   }
 
+  try {
+    await assertCanSend(accountId);
+  } catch (err) {
+    if (err instanceof CannotSendError) {
+      throw new SendMessageError(`${err.reason}_blocked`, err.message, 402);
+    }
+    throw err;
+  }
+
   const accessToken = decrypt(config.access_token);
 
   // Self-heal legacy CBC ciphertexts. Fire-and-forget; idempotent.
@@ -447,6 +458,12 @@ export async function sendMessageToConversation(
     console.error('[send-message] Meta send failed for all variants:', message);
     throw new SendMessageError('meta_error', `Meta API error: ${message}`, 502);
   }
+
+  await recordSent(
+    accountId,
+    waMessageId,
+    messageType === 'template' ? templateKind(templateRow?.category) : 'reply'
+  );
 
   if (hasValidPhone && workingPhone !== sanitizedPhone) {
     console.log(

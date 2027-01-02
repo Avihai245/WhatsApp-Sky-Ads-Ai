@@ -1,5 +1,6 @@
 'use client';
 
+import { PlanNotice } from '@/components/billing/plan-notice';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Sparkles, Settings2, BarChart3 } from 'lucide-react';
@@ -40,6 +41,7 @@ export default function AgentsPage() {
 
   return (
     <div>
+      <PlanNotice feature="ai" />
       <p className="mt-1 text-sm text-muted-foreground">
         {t('description')}
       </p>

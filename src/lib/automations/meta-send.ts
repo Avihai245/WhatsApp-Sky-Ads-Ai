@@ -15,6 +15,7 @@ import {
   templateContentText,
   templateHeaderMediaUrl,
 } from '@/lib/whatsapp/template-body'
+import { templateKind } from '@/lib/billing/plans'
 import { supabaseAdmin } from './admin-client'
 import { getT } from '@/lib/i18n/translate'
 
@@ -165,7 +166,13 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
     return r.messageId
   }
 
-  const waMessageId = await sendWithPhoneVariants(db, recipient, attempt)
+  const waMessageId = await sendWithPhoneVariants(
+    db,
+    input.accountId,
+    input.kind === 'template' ? templateKind(templateRow?.category) : 'reply',
+    recipient,
+    attempt,
+  )
 
   const content_type = input.kind === 'template' ? 'template' : 'text'
   // Templates persist the substituted body, same as the manual and

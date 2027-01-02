@@ -22,6 +22,7 @@ import { randomUUID } from 'node:crypto';
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { planIncludes } from '@/lib/billing/messages';
 import { decrypt } from '@/lib/whatsapp/encryption';
 import { buildSignatureHeader } from '@/lib/webhooks/sign';
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf';
@@ -59,6 +60,7 @@ export async function dispatchWebhookEvent(
       .contains('events', [event]);
 
     if (error || !rows || rows.length === 0) return;
+    if (!(await planIncludes(accountId, 'api'))) return;
 
     // Sign the exact bytes we send so a receiver can recompute the
     // HMAC over the raw request body. `id` is a per-delivery uuid the

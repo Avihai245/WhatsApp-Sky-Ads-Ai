@@ -200,6 +200,15 @@ export async function resolveAudienceContacts(
   return fetchContactsByIds(db, wanted);
 }
 
+/** The numbers a broadcast would go to, without saving anything. */
+export async function audiencePhones(
+  db: SupabaseClient,
+  audience: AudienceConfig,
+): Promise<string[]> {
+  const contacts = await resolveAudienceContacts(db, audience, async (rows) => rows as Contact[]);
+  return contacts.map((contact) => contact.phone ?? '');
+}
+
 export async function countAudience(
   db: SupabaseClient,
   audience: AudienceConfig,

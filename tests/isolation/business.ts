@@ -90,6 +90,37 @@ export async function createBusiness(label: string): Promise<Business> {
   const made = { account_id: accountId, created_by: userId };
   const phone = `1555${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`;
 
+  // Made by the database together with the account. On Business, so that
+  // everything below is allowed.
+  const plan = await admin
+    .from('subscriptions')
+    .update({ plan: 'business', status: 'active', stripe_customer_id: `cus_${marker}` })
+    .eq('account_id', accountId);
+  if (plan.error) throw plan.error;
+  await admin.from('wallets').update({ card_label: marker }).eq('account_id', accountId);
+  rows.subscriptions = { column: 'account_id', value: accountId };
+  rows.wallets = { column: 'account_id', value: accountId };
+  await add('wallet_entries', {
+    account_id: accountId,
+    kind: 'adjustment',
+    amount_micros: 0,
+    ref: marker,
+  });
+  await add(
+    'message_charges',
+    { account_id: accountId, wamid: `wamid.charge.${marker}`, kind: 'reply' },
+    'wamid',
+  );
+  await add('payments', {
+    id: `pi_${marker}`,
+    account_id: accountId,
+    kind: 'topup',
+    amount_cents: 1000,
+    live: false,
+    paid_at: new Date().toISOString(),
+  });
+  await add('platform_settings', { key: marker, value: marker }, 'key');
+
   const contact = await add('contacts', { ...owned, phone, name: marker });
   const conversation = await add('conversations', {
     ...owned,
@@ -295,6 +326,8 @@ export async function deleteBusiness(business: Business): Promise<void> {
   await admin.storage.from('chat-media').remove([business.mediaPath]);
   await admin.from('webhook_events').delete().eq('raw_body', business.marker);
   await admin.from('rate_limits').delete().eq('key', business.marker);
+  await admin.from('platform_settings').delete().eq('key', business.marker);
+  await admin.from('payments').delete().eq('id', `pi_${business.marker}`);
   await admin.from('accounts').delete().eq('id', business.accountId);
   await admin.auth.admin.deleteUser(business.userId);
 }

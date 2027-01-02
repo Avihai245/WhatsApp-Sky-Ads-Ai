@@ -11,7 +11,7 @@ const required = [
   'ENCRYPTION_KEY',
   'JOBS_SECRET',
 ];
-const optional = ['ENCRYPTION_KEYS', 'META_APP_ID', 'META_APP_SECRET', 'META_SIGNUP_CONFIG_ID', 'META_WEBHOOK_VERIFY_TOKEN', 'META_API_VERSION'];
+const optional = ['ADMIN_EMAILS', 'ENCRYPTION_KEYS', 'META_APP_ID', 'META_APP_SECRET', 'META_SIGNUP_CONFIG_ID', 'META_WEBHOOK_VERIFY_TOKEN', 'META_API_VERSION'];
 
 const missing = required.filter((name) => !process.env[name]);
 if (missing.length) {

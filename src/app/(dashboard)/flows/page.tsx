@@ -1,5 +1,6 @@
 "use client";
 
+import { PlanNotice } from '@/components/billing/plan-notice';
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -202,6 +203,7 @@ export default function FlowsPage() {
 
   return (
     <div className="space-y-6">
+      <PlanNotice feature="flows" />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="mt-1 text-sm text-muted-foreground">

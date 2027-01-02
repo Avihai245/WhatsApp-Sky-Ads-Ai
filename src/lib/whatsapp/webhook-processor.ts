@@ -1,3 +1,4 @@
+import { recordOutcome } from '@/lib/billing/messages'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { markRegisteredFromInbound } from '@/lib/whatsapp/registration-from-inbound'
@@ -428,6 +429,8 @@ async function handleStatusUpdate(
   }
 
   if (!accountId) return
+
+  await recordOutcome(accountId, status.id, status.status)
 
   const advancedMessages = await applyMessageStatus(supabaseAdmin(), accountId, {
     wamid: status.id,

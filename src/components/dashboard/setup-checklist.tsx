@@ -7,11 +7,13 @@ import { useTranslations } from 'next-intl'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { setupSteps, type OverviewSetup } from '@/lib/dashboard/overview'
+import { useBilling } from '@/hooks/use-billing'
 import { cn } from '@/lib/utils'
 
 export function SetupChecklist({ setup }: { setup: OverviewSetup }) {
   const t = useTranslations('Dashboard.overview.setup')
-  const steps = setupSteps(setup)
+  const { billing } = useBilling()
+  const steps = setupSteps(setup, billing?.state === 'active' || billing?.state === 'grace')
   const done = steps.filter((s) => s.done).length
   const nextId = steps.find((s) => !s.done)?.id
 

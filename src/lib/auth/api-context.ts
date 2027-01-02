@@ -29,6 +29,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { planIncludes } from '@/lib/billing/messages';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { findActiveKeyByHash, touchLastUsed } from '@/lib/api-keys/store';
 import { hashApiKey, looksLikeApiKey } from '@/lib/api-keys/keys';
@@ -97,6 +98,10 @@ export async function requireApiKey(
   const limit = await checkRateLimit(`apikey:${row.id}`, RATE_LIMITS.publicApi);
   if (!limit.success) {
     throw rateLimited(limit);
+  }
+
+  if (!(await planIncludes(row.account_id, 'api'))) {
+    throw forbidden('The API is part of the Business plan. Open Settings > Plan and balance');
   }
 
   if (scope && !hasScope(row.scopes, scope)) {

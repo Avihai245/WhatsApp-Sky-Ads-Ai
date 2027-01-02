@@ -14,6 +14,9 @@ const tablesWithoutDomainData = new Set([
   "account_invitations",
   "member_presence",
   "pending_message_statuses",
+  // Made with every account. Money shows up in payments.
+  "wallets",
+  "wallet_entries",
 ]);
 
 function accountScopedTables(): Set<string> {

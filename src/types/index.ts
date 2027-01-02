@@ -430,7 +430,7 @@ export interface Broadcast {
   failed_count: number;
   header_media_url?: string | null;
   /** Why delivery stopped, while `status` is `paused`. */
-  pause_reason?: 'connection' | 'balance' | null;
+  pause_reason?: 'connection' | 'balance' | 'plan' | null;
   created_at: string;
 }
 

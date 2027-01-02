@@ -51,6 +51,12 @@ interface StatCardProps {
   color: string;
 }
 
+const PAUSED_TEXT = {
+  connection: 'pausedConnection',
+  balance: 'pausedBalance',
+  plan: 'pausedPlan',
+} as const;
+
 function StatCard({ label, value, total, icon, color }: StatCardProps) {
   const pct = total > 0 ? Math.round((value / total) * 100) : 0;
   return (
@@ -437,7 +443,7 @@ export default function BroadcastDetailPage() {
             </p>
             <p className="mt-0.5 text-muted-foreground">
               {isPaused
-                ? t(broadcast.pause_reason === 'balance' ? 'pausedBalance' : 'pausedConnection', {
+                ? t(PAUSED_TEXT[broadcast.pause_reason ?? 'connection'], {
                     count: pendingCount,
                   })
                 : t('resumeHint', { count: retryableCount })}

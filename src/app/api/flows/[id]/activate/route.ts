@@ -1,3 +1,4 @@
+import { planLimitText } from '@/lib/billing/limit-text';
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
@@ -119,7 +120,11 @@ export async function POST(
     .select()
     .maybeSingle()
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    const limited = planLimitText(error)
+    return NextResponse.json(
+      { error: limited ?? error.message },
+      { status: limited ? 402 : 500 },
+    )
   }
 
   if (status !== 'active') {

@@ -15,6 +15,7 @@
 // bug (same lesson as the invite-link flow).
 // ============================================================
 
+import { PlanNotice } from '@/components/billing/plan-notice';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Copy, KeyRound, Loader2, Plus, Trash2 } from 'lucide-react';
@@ -136,6 +137,7 @@ export function ApiKeysSettings() {
 
   return (
     <section className="animate-in fade-in-50 space-y-6 duration-200">
+      <PlanNotice feature="api" />
       <SettingsPanelHead
         title={t('title')}
         description={

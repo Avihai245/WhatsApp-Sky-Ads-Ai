@@ -40,9 +40,16 @@ afterAll(async () => {
   await Promise.all([deleteBusiness(b), deleteBusiness(other)]);
 });
 
-beforeEach(() => {
+const setBalance = (micros: number) =>
+  admin
+    .from('wallets')
+    .update({ balance_micros: micros, held_micros: 0 })
+    .eq('account_id', b.accountId);
+
+beforeEach(async () => {
   sentTo = [];
   answer = ok;
+  await setBalance(100_000_000);
 });
 
 let serial = 0;
@@ -95,6 +102,20 @@ async function state(id: string) {
 }
 
 describe('delivery', () => {
+  it('pauses when the balance runs out, and continues after a top-up', async () => {
+    const id = await makeBroadcast(30);
+    await setBalance(250_000); // 12 marketing messages and a half
+    expect(await deliverBroadcast(admin, id)).toEqual({ status: 'paused', reason: 'balance' });
+    // Checked before every ten.
+    expect(await state(id)).toMatchObject({
+      status: 'paused', pause_reason: 'balance', sent: 20, pending: 10, failed: 0,
+    });
+    await setBalance(100_000_000);
+    await admin.rpc('start_broadcast', { p_broadcast_id: id, p_account_id: b.accountId });
+    await deliverBroadcast(admin, id);
+    expect(sentTo).toHaveLength(30);
+  });
+
   it('messages everyone once when several workers run together', async () => {
     const id = await makeBroadcast(130);
     await Promise.all([1, 2, 3, 4].map(() => deliverBroadcast(admin, id)));

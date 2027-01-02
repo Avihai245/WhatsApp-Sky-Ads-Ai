@@ -1,5 +1,6 @@
 'use client';
 
+import { planLimitText } from '@/lib/billing/limit-text';
 import { useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -279,6 +280,8 @@ export function ImportModal({
       //    unique index is the backstop: a 23505 (race, or a format
       //    that normalizes equal) counts as skipped, not failed.
       const chunkSize = 50;
+      // Once the plan is full, nothing else is tried.
+      let planFull: string | null = null;
 
       for (let i = 0; i < toInsert.length; i += chunkSize) {
         const chunk = toInsert.slice(i, i + chunkSize);
@@ -291,16 +294,20 @@ export function ImportModal({
           company: row.company || null,
         }));
 
-        const { data, error } = await supabase
-          .from('contacts')
-          .insert(rows)
-          .select('id');
+        const { data, error } = planFull
+          ? { data: null, error: true }
+          : await supabase.from('contacts').insert(rows).select('id');
 
         if (error) {
           // Retry individually so one bad/duplicate row doesn't sink
           // the whole chunk.
           for (let j = 0; j < rows.length; j++) {
             const row = rows[j];
+            if (planFull) {
+              failed++;
+              failedDetails.push({ phone: row.phone, name: row.name ?? undefined, reason: planFull });
+              continue;
+            }
             const source = chunk[j];
             const { data: singleData, error: singleErr } = await supabase
               .from('contacts')
@@ -320,6 +327,7 @@ export function ImportModal({
               skipped++;
             } else {
               failed++;
+              planFull = planLimitText(singleErr);
               // Keep the actual DB error instead of discarding it —
               // "N contacts failed" with no reason attached left no
               // way to tell an RLS/constraint failure from a fluke,
@@ -333,6 +341,7 @@ export function ImportModal({
                 phone: row.phone,
                 name: row.name ?? undefined,
                 reason:
+                  planFull ||
                   (singleErr as { message?: string } | null)?.message ||
                   t('unknownReason'),
               });

@@ -1,3 +1,4 @@
+import { planLimitText } from '@/lib/billing/limit-text';
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
@@ -123,6 +124,8 @@ export async function POST(request: Request) {
     .single()
 
   if (insertErr || !automation) {
+    const limited = planLimitText(insertErr)
+    if (limited) return NextResponse.json({ error: limited }, { status: 402 })
     return NextResponse.json(
       { error: insertErr?.message ?? t('common.insertFailed') },
       { status: 500 },

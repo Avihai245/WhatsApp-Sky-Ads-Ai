@@ -4,6 +4,8 @@
 // database by exactly one of them.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { recordSent, sendBlock } from '@/lib/billing/messages';
+import { templateKind } from '@/lib/billing/plans';
 import { JOB_BUDGET_MS } from '@/lib/jobs/authorize';
 import { decrypt } from '@/lib/whatsapp/encryption';
 import { MetaApiError, sendTemplateMessage } from '@/lib/whatsapp/meta-api';
@@ -27,7 +29,7 @@ const CONNECTION_CODES = new Set([10, 190, 200, 131031, 131042, 133010]);
 
 export type DeliveryResult =
   | { status: 'not_running' }
-  | { status: 'paused'; reason: 'connection' }
+  | { status: 'paused'; reason: PauseReason }
   | { status: 'more' | 'finished'; sent: number; failed: number };
 
 interface Claimed {
@@ -36,7 +38,8 @@ interface Claimed {
   params: unknown;
 }
 
-type Stop = 'slow_down' | 'connection';
+type PauseReason = 'connection' | 'balance' | 'plan';
+type Stop = 'slow_down' | PauseReason;
 
 export async function deliverBroadcast(
   db: SupabaseClient,
@@ -63,8 +66,9 @@ export async function deliverBroadcast(
     broadcast.template_name,
     broadcast.template_language,
   );
-  if (!config || template.malformed) return pause(db, broadcastId);
+  if (!config || template.malformed) return pause(db, broadcastId, 'connection');
 
+  const kind = templateKind(template.row?.category);
   const accessToken = decrypt(config.access_token);
   const headerMediaUrl = broadcast.header_media_url || undefined;
   let sent = 0;
@@ -96,6 +100,7 @@ export async function deliverBroadcast(
           messageParams: headerMediaUrl ? { headerMediaUrl } : undefined,
         });
         sent++;
+        await recordSent(accountId, messageId, kind);
         return mark(db, recipient.recipient_id, {
           status: 'sent',
           sent_at: new Date().toISOString(),
@@ -116,6 +121,8 @@ export async function deliverBroadcast(
   };
 
   while (!stop && Date.now() < deadline) {
+    stop = await blocked(accountId);
+    if (stop) break;
     const { data, error: claimError } = await db.rpc('claim_broadcast_recipients', {
       p_broadcast_id: broadcastId,
       p_limit: CLAIM_SIZE,
@@ -129,11 +136,14 @@ export async function deliverBroadcast(
         await release(db, claimed.slice(i).map((r) => r.recipient_id));
         break;
       }
+      // The balance can run out in the middle. Whoever is left is given back.
+      if (i > 0) stop ??= await blocked(accountId);
       await Promise.all(claimed.slice(i, i + CONCURRENCY).map(deliver));
     }
   }
 
-  if ((stop as Stop | null) === 'connection') return pause(db, broadcastId);
+  const reason = stop as Stop | null;
+  if (reason && reason !== 'slow_down') return pause(db, broadcastId, reason);
   const { data: status, error: finishError } = await db.rpc('finish_broadcast', {
     p_broadcast_id: broadcastId,
   });
@@ -148,14 +158,23 @@ function stopReason(err: unknown): Stop | null {
   return null;
 }
 
-async function pause(db: SupabaseClient, id: string): Promise<DeliveryResult> {
+async function blocked(accountId: string): Promise<PauseReason | null> {
+  const reason = await sendBlock(accountId);
+  return reason === 'suspended' ? 'plan' : reason;
+}
+
+async function pause(
+  db: SupabaseClient,
+  id: string,
+  reason: PauseReason,
+): Promise<DeliveryResult> {
   const { error } = await db
     .from('broadcasts')
-    .update({ status: 'paused', pause_reason: 'connection' })
+    .update({ status: 'paused', pause_reason: reason })
     .eq('id', id)
     .eq('status', 'sending');
   if (error) throw error;
-  return { status: 'paused', reason: 'connection' };
+  return { status: 'paused', reason };
 }
 
 async function release(db: SupabaseClient, ids: string[]) {
