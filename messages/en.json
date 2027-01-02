@@ -6,15 +6,11 @@
     "descWelcome": "Sign in to your account",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
-    "passwordLabel": "Password",
-    "forgotPassword": "Forgot password?",
-    "passwordPlaceholder": "Enter your password",
-    "signingIn": "Signing in...",
-    "signIn": "Sign in",
     "noAccount": "Don't have an account?",
     "createAccount": "Create account",
-    "linkExpired": "That link has expired. For a password reset, use “Forgot password?” to request a new one; if you were confirming your email, sign up again.",
-    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
+    "linkExpired": "That link has expired. Sign in here, and ask for a new one in the settings.",
+    "linkInvalid": "That link did not work, or was already used. You can sign in here.",
+    "googleFailed": "Signing in with Google did not work. Try again, or use a code by email."
   },
   "Sidebar": {
     "title": "Sky CRM",
@@ -2048,21 +2044,8 @@
       "profileSaved": "Profile saved",
       "emailChangeFailed": "Email change failed: {message}",
       "profileSavedEmailCheck": "Profile saved — check your email to confirm the address change",
-      "passwordTitle": "Password",
-      "passwordDesc": "Use at least {min} characters. You will stay signed in on this device after changing it.",
-      "currentPassword": "Current password",
-      "newPassword": "New password",
-      "confirmPassword": "Confirm new password",
-      "updating": "Updating…",
-      "updatePassword": "Update password",
-      "cannotChangeNoEmail": "Cannot change password without a current email",
-      "passwordTooShort": "Password must be at least {min} characters",
-      "passwordMismatch": "New password and confirmation do not match",
-      "currentPasswordIncorrect": "Current password is incorrect",
-      "passwordUpdateFailed": "Password update failed: {message}",
-      "passwordUpdated": "Password updated",
       "sessionsTitle": "Active sessions",
-      "sessionsDesc": "Sign out of every device where you're logged in — including this one. Useful if you lost a laptop or shared your password.",
+      "sessionsDesc": "Sign out of every device where you're logged in, including this one. Useful if you lost a laptop or a phone.",
       "signOutAll": "Sign out of all devices",
       "signOutConfirmTitle": "Sign out everywhere?",
       "signOutConfirmDesc": "Every device logged into this account will be signed out and will need to log in again. You will be redirected to the login page.",
@@ -2085,18 +2068,20 @@
     },
     "security": {
       "title": "Login & security",
-      "description": "Change your password and sign out of your devices. These keep your account safe.",
+      "description": "Your signed-in devices, and deleting the account.",
       "delete": {
         "title": "Delete the account",
         "description": "Deletes the whole business from Sky CRM: conversations, contacts, files and settings. This cannot be undone.",
         "button": "Delete account",
         "dialogTitle": "Delete {account} for good?",
         "dialogDescription": "All conversations, contacts and files are deleted now, for you and for the whole team, and nobody on the team can log in again. The WhatsApp number is disconnected, the plan ends and the rest of the balance is lost (for a refund, write to us first). To keep your contacts, export them first from the Contacts page.",
-        "password": "Your password, to confirm",
         "cancel": "Cancel",
         "confirm": "Delete for good",
         "deleting": "Deleting…",
-        "failed": "The account could not be deleted. Try again."
+        "failed": "The account could not be deleted. Try again.",
+        "codeFirst": "To make sure this is really you, we first send a code to <bdi>{email}</bdi>.",
+        "sendCode": "Send the code",
+        "code": "Code from the email, to confirm"
       }
     },
     "browserNotifications": {
@@ -2344,59 +2329,31 @@
     }
   },
   "SignupPage": {
-    "passwordsMismatch": "Passwords do not match",
-    "passwordTooShort": "Password must be at least {min} characters",
-    "checkEmailTitle": "Check your email",
-    "checkEmailDesc": "We've sent a confirmation link to <strong>{email}</strong>. Please check your inbox and click the link to verify your account.",
-    "backToSignIn": "Back to sign in",
     "titleJoin": "Create account & join",
     "title": "Create account",
-    "descJoin": "Verify your email, then accept the invitation to join your team.",
-    "desc": "Get started with CRM Template for WhatsApp",
+    "descJoin": "Sign in, then accept the invitation to join your team.",
+    "desc": "Get started with Sky CRM",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "John Doe",
-    "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
-    "passwordLabel": "Password",
-    "passwordPlaceholder": "At least {min} characters",
-    "confirmPasswordLabel": "Confirm password",
-    "confirmPasswordPlaceholder": "Repeat your password",
-    "creating": "Creating account...",
-    "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "terms": "By creating an account you accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>."
+    "signIn": "Sign in"
   },
-  "ForgotPasswordPage": {
-    "checkEmailTitle": "Check your email",
-    "checkEmailDesc": "We've sent a password reset link to <strong>{email}</strong>. Please check your inbox.",
-    "backToSignIn": "Back to sign in",
-    "title": "Reset password",
-    "desc": "Enter your email and we'll send you a reset link",
-    "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
-    "sending": "Sending...",
-    "sendLink": "Send reset link"
-  },
-  "ResetPasswordPage": {
-    "title": "Choose a new password",
-    "desc": "Enter a new password for your account.",
-    "passwordLabel": "New password",
-    "passwordPlaceholder": "At least {min} characters",
-    "confirmPasswordLabel": "Confirm new password",
-    "confirmPasswordPlaceholder": "Repeat your new password",
-    "submit": "Update password",
-    "saving": "Updating...",
-    "passwordsMismatch": "Passwords do not match",
-    "passwordTooShort": "Password must be at least {min} characters",
-    "checking": "Checking your link...",
-    "expiredTitle": "This link is no longer valid",
-    "expiredDesc": "Password reset links work once and expire after a short while. Request a new one and open it in the same browser you requested it from.",
-    "requestNewLink": "Request a new link",
-    "backToSignIn": "Back to sign in",
-    "successTitle": "Password updated",
-    "successDesc": "You’re signed in with your new password.",
-    "continueToDashboard": "Continue to dashboard"
+  "SignInWays": {
+    "google": "Continue with Google",
+    "or": "or",
+    "sendCode": "Email me a code",
+    "sending": "Sending the code...",
+    "codeTitle": "We sent you a code",
+    "codeSent": "The code went to <strong>{email}</strong>. If it does not arrive, check the spam folder too.",
+    "codeLabel": "Code from the email",
+    "enter": "Sign in",
+    "checking": "Checking...",
+    "changeEmail": "Another address",
+    "resend": "Send a new code",
+    "resendIn": "New code in {seconds} seconds",
+    "resent": "We sent a new code. The previous one no longer works.",
+    "entering": "Signing in...",
+    "terms": "By signing in or creating an account you accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>."
   },
   "JoinPage": {
     "fail": {
@@ -2929,8 +2886,8 @@
         "failed": "Failed to leave the account"
       },
       "delete": {
-        "wrongPassword": "The password is wrong",
-        "failed": "The deletion did not finish. You can try again"
+        "failed": "The deletion did not finish. You can try again",
+        "confirmAgain": "Confirm again with a new code from the email"
       }
     },
     "invitations": {
@@ -3486,16 +3443,12 @@
     "code": "Error code:"
   },
   "AuthErrors": {
-    "credentials": "The email or password is not right.",
-    "unconfirmed": "Confirm your email address first. The link is in the email we sent when you signed up.",
-    "exists": "There is already an account with this email. You can sign in or reset the password.",
-    "weakPassword": "This password is easy to guess. Choose a longer one.",
-    "samePassword": "The new password has to differ from the old one.",
     "email": "This email address is not valid.",
     "tooMany": "Too many attempts. Try again in a few minutes.",
     "closed": "Sign-up is closed right now.",
     "offline": "We could not reach the server. Check your internet connection and try again.",
-    "other": "That did not work. Try again in a few minutes."
+    "other": "That did not work. Try again in a few minutes.",
+    "code": "The code is wrong or has expired."
   },
   "ActionForm": {
     "failed": "This was not sent. What you wrote is still here, so you can try again."

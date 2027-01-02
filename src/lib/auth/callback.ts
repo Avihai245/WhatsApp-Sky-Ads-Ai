@@ -1,7 +1,6 @@
 // ============================================================
 // Helpers for /auth/callback — the landing route for every link
-// Supabase emails on the app's behalf (email confirmation, password
-// reset, invite, magic link).
+// Supabase emails on the app's behalf (a changed email address).
 //
 // Pure functions, kept out of the route file so they can be unit
 // tested without Next request plumbing (vitest runs `environment:

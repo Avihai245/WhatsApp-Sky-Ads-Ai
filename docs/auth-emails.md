@@ -1,52 +1,42 @@
-# Auth emails: confirmation and password-reset links
+# Signing in, and the emails about it
 
-Sky CRM uses Supabase Auth for sign-up, sign-in and password reset. Two
-of those flows send an email with a link, and the link has to come back
-to **your** deployment. This page explains how the app asks for that,
-what Supabase needs to be told for it to comply, and what the symptoms
-look like when it isn't.
+People sign in with a code by email or with Google. There are no passwords.
 
 ## Setting it up
 
-Supabase sends them: confirming an address, a new password, a changed address, and the code for the admin area. The texts are in `supabase/templates`, in Hebrew and English.
+Supabase sends three emails: a code for somebody new ("Confirm signup"), a code for somebody who has an account, also for the admin area ("Magic Link"), and a link that confirms a changed address. The texts are in `supabase/templates`, in Hebrew and English.
 
 In the Supabase dashboard of the hosted project:
 
 1. **Authentication → Emails → SMTP Settings**: turn on custom SMTP. Without it Supabase sends only to the members of the Supabase organization, and a few emails an hour.
-2. **Authentication → Emails → Templates**: for each file in `supabase/templates`, paste its content and the subject from `supabase/config.toml` (Confirm signup, Reset password, Change email address, Magic Link).
+2. **Authentication → Emails → Templates**: for each file in `supabase/templates`, paste its content and the subject from `supabase/config.toml` (Confirm signup, Change email address, Magic Link).
 3. **Authentication → URL Configuration**: set Site URL to the address of the site, and add `<address>/**` under Redirect URLs.
 4. **Authentication → Providers → Email**: keep "Confirm email" on.
 
-To check: open `/admin`, ask for a code and use it.
+To check: ask for a code on `/login` and use it.
 
-## What the app does
+## Signing in with Google
 
-Every emailed link is asked to return to the app's own origin at
-`/auth/callback`, which exchanges the link for a session and then
-forwards to the page the flow needs:
+The button goes to Google's own page and comes back to `/auth/google` with an ID token, which Supabase checks (`src/lib/auth/google.ts`). No client secret is needed anywhere. The button is hidden while there is no client ID.
 
-| Flow | Started from | Link returns to |
-|---|---|---|
-| Email confirmation after sign-up | `/signup` | `/auth/callback?next=/dashboard` (or `/join/<token>` when signing up from an invite) |
-| Password reset | `/forgot-password` | `/auth/callback?next=/reset-password` |
+1. **Google Cloud → Google Auth Platform → Clients**: a client of type Web application. Authorized redirect URIs: `https://<address>/auth/google` (and `http://localhost:3000/auth/google` for development).
+2. **Supabase → Authentication → Sign In / Providers → Google**: turn it on and put the client ID under Client IDs. Leave the secret empty and "Skip nonce checks" off.
+3. Put the client ID in `SKY_CRM_CLIENT_ID` in `src/lib/auth/google.ts`, or in `NEXT_PUBLIC_GOOGLE_CLIENT_ID` at build time. It is not a secret.
 
-"The app's own origin" is the origin the browser loaded the page from
-(`window.location.origin`) — `https://crm.example.com` in production,
-`http://localhost:3000` in local dev. No environment variable is
-involved.
+Supabase joins a Google login to an account that already has the same confirmed email.
 
-`/auth/callback` accepts both link shapes Supabase can produce — the
-default `?code=` (PKCE) and `?token_hash=&type=` from a customised
-template — validates `next` so it can only point at a same-origin path,
-and redirects with a *relative* `Location`, so it works unchanged
-behind Cloudflare Tunnel, nginx, Hostinger, Vercel or any other proxy.
+## The link that confirms a changed address
+
+It returns to the app's own origin at `/auth/callback`, which exchanges it
+for a session and forwards to `next`, only within the site. The link works
+in the browser that asked for it: Supabase keeps half of the secret there.
 
 ## What Supabase needs
 
 Supabase only honours a requested redirect when it matches its
 **Redirect URLs** allow-list. Otherwise it **silently falls back to the
 Site URL**, whose default is `http://localhost:3000`. That fallback is
-the whole story behind "the confirmation link points at localhost".
+the whole story behind "the link points at localhost".
 
 ### Hosted Supabase (supabase.com)
 
@@ -95,44 +85,6 @@ stack, add:
 site_url = "http://localhost:3000"
 additional_redirect_urls = ["http://localhost:3000/**"]
 ```
-
-## Opening the link on another device
-
-The default flow is PKCE: the browser that *requested* the email holds
-a one-time code verifier in a cookie, and `/auth/callback` needs it to
-complete the exchange. Open the link on a different device or browser
-and the callback lands on `/login` with a message saying the link
-couldn't be used. Two things to know:
-
-- **Email confirmation still succeeded.** Supabase verified the address
-  before redirecting; the user can simply sign in.
-- **Password reset must be finished in the same browser** it was
-  requested from — or request a new link there.
-
-To make links device-independent, switch the Supabase email templates
-(**Authentication → Email Templates**) to the token-hash form, which
-`/auth/callback` also accepts:
-
-```html
-<!-- Confirm signup -->
-<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/dashboard">Confirm your email</a>
-
-<!-- Reset password -->
-<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password">Reset your password</a>
-```
-
-These links are built from the **Site URL**, so that setting must be
-your production origin.
-
-## Symptoms → causes
-
-| You see | Likely cause |
-|---|---|
-| Link in the email is `http://localhost:3000…` in production | Site URL still at its default and/or your origin missing from Redirect URLs (see above). On self-hosted: `SITE_URL` in the Docker `.env`. |
-| Link points at the right domain but a 404 | You're on a build older than the one that added `/auth/callback` and `/reset-password`. Update your fork. |
-| `/login` says the link expired | Links are single-use and time-limited (Supabase default: 1 hour for recovery). Request a new one. |
-| `/login` says the link couldn't be used | Opened in a different browser than the one that requested it (PKCE), or already used. See the section above. |
-| Link works on localhost but not through a tunnel/proxy | Should not happen — the callback redirects with a relative `Location`. Check that your proxy forwards the `/auth/callback` path and its query string untouched. |
 
 ## Related
 

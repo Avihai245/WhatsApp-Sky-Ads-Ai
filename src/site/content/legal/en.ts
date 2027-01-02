@@ -17,7 +17,7 @@ These documents are part of the terms: the [Acceptable Use Policy](/en/acceptabl
 ## Your account {#account}
 
 - You must be at least 18 years old, able to enter into a contract, and give correct details.
-- Keep your mailbox, password, sign-in links and API keys safe. You are responsible for what is done through your account, except for what happens after you told us that someone else got in, or because of our own fault.
+- Keep your mailbox, your Google account if you sign in with it, sign-in codes and API keys safe. You are responsible for what is done through your account, except for what happens after you told us that someone else got in, or because of our own fault.
 - The account’s owner and administrators decide who on the team may view, edit, send and pay. They control the account’s conversations and contacts, including those a team member created. If people disagree about who controls an account, we may wait for an agreement between them or a court order.
 - Each sign-in belongs to one person and may not be shared. Someone whose account we closed for a breach may not open another one without our consent.
 - You may not use the service if you are in a country or on a list with which United States law forbids us to deal, or for a purpose that United States export or sanctions law forbids. You also confirm that no such person owns or controls you, and that you will not use the service to write to one. You will follow anti-corruption laws.
@@ -194,11 +194,11 @@ For conversations and contacts, the business that uses Sky CRM decides. We hold 
 
 ## What we collect and why {#what}
 
-We receive information from you, from the account that invited you or wrote to you, from Meta when messages arrive, from our payment provider, and from your device when you use the service.
+We receive information from you, from the account that invited you or wrote to you, from Meta when messages arrive, from Google if you choose to sign in with it, from our payment provider, and from your device when you use the service.
 
 | Information | Why | Basis |
 | --- | --- | --- |
-| Account details: name, email, business name, role and language. The password is stored only as a fingerprint (hash) | To open and run the account | Contract; if you act for a business, our legitimate interest in serving it |
+| Account details: name, email, business name, role and language. With Google sign-in, Google gives us your name, email, picture and the ID of your Google account, and nothing else from it. There are no passwords | To open and run the account | Contract; if you act for a business, our legitimate interest in serving it |
 | WhatsApp connection: the numbers and account IDs at Meta, and an access key, which we store encrypted | To send and receive messages for the business | Contract |
 | Conversations: messages, photos, recordings and files, with times and delivery status | To show them to the business’s team and keep them for it | We act for the business, on its instructions |
 | Contacts: phone number, WhatsApp name, and what the business adds, such as email, tags, notes and deals. If the person came from an ad, which ad | To keep the business’s customer records | We act for the business, on its instructions |
@@ -230,6 +230,7 @@ An AI agent runs only if the business turned it on, with its own key from a prov
 - **The business and its team,** for conversations and contacts, according to the permissions it gave.
 - **Meta,** to deliver messages on WhatsApp. It handles them under its own terms and privacy policy. If the business turned on reporting the results of ads, it also receives what is described in [Information from Meta](/en/privacy#meta).
 - **Providers that run the service for us,** by category: servers and storage, database, email delivery, network security and creating pictures with AI. For security reasons we do not publish their names. Write to office@skyadsai.com and we will tell you which of them received your information.
+- **Google,** if you choose to sign in with it. It learns that you signed in to Sky CRM, and handles this under its own privacy policy.
 - **Stripe,** for card payments. It also uses information under its own privacy policy.
 - **Systems the business connects,** such as an AI provider, an API key or a webhook: they receive what the business set up for them.
 - **Authorities and courts,** if a law or a valid order requires it, or if it is needed to protect rights, safety or property. We check that a request is lawful, disclose only what is required, and tell the business concerned unless the law forbids it.
@@ -412,7 +413,7 @@ Where the Protection of Privacy Regulations (Data Security), 2017, apply, we pro
 ## Annex II: security measures {#security}
 
 - **Encryption:** traffic to and from the service is encrypted (HTTPS). Files and the database are encrypted at rest by our hosting providers. Access keys for WhatsApp, AI and connected systems are encrypted once more before they are stored.
-- **Sign-in:** by email and password. Passwords are stored only as fingerprints (hashes). Our administration area also needs a one-time code sent by email.
+- **Sign-in:** with a one-time code sent by email or with Google. There are no passwords. Our administration area also needs another one-time code sent by email.
 - **Access control:** roles for each team member, and API keys with limited permissions that can be revoked. API keys are stored only as fingerprints.
 - **Separation:** each row belongs to one business, and the database itself refuses access by another. Automatic tests check this.
 - **Files:** kept in private storage and opened only after checking that the person belongs to the business.
@@ -565,6 +566,7 @@ If you only read this site, without signing in or changing the language, we stor
 ## Windows of other companies {#others}
 
 - **Meta:** when you choose to connect a WhatsApp number, a window from Meta opens and Meta uses its own cookies there. This happens only on that screen, and only for people with an account.
+- **Google:** if you choose to sign in with Google, you do it on a page of Google, which uses its own cookies. Nothing of Google’s loads before you press the button.
 - **Stripe:** card payments take place on a page of Stripe, which uses its own cookies to prevent fraud.
 
 ## Your choice {#change}
