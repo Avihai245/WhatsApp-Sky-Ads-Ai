@@ -42,7 +42,8 @@
     "menuProfile": "Profile",
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
-    "support": "Support"
+    "support": "Support",
+    "studio": "Image studio"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -62,7 +63,8 @@
     "menuSignOut": "Sign out",
     "flows": "Flows",
     "aiAgents": "AI agent",
-    "support": "Support"
+    "support": "Support",
+    "studio": "Image studio"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -3182,7 +3184,8 @@
       "refund": "Returned to your card",
       "adjustment": "Correction by Sky CRM",
       "returned": "({amount} returned)",
-      "document": "Invoice"
+      "document": "Invoice",
+      "credits": "Image credits"
     },
     "errors": {
       "failed": "Something went wrong. Nothing was charged. Try again.",
@@ -3272,7 +3275,8 @@
       "customers": "Customers",
       "payments": "Payments",
       "support": "Questions",
-      "security": "Security"
+      "security": "Security",
+      "studio": "Studio"
     },
     "overview": {
       "title": "Overview",
@@ -3361,10 +3365,16 @@
       "entry": {
         "welcome": "Welcome gift",
         "refund": "Returned to the card",
-        "adjustment": "Manual change"
+        "adjustment": "Manual change",
+        "credits": "Image credits"
       },
       "test": "(test)",
-      "log": "What was done here"
+      "log": "What was done here",
+      "credits": "Image credits",
+      "creditsAmount": "Credits",
+      "changeCredits": "Change the credits",
+      "badCredits": "Write a whole number, up to 10,000, added or taken off.",
+      "fewCredits": "The business does not have that many credits to take off."
     },
     "payments": {
       "title": "Payments",
@@ -3431,7 +3441,40 @@
         "ticket_answered": "A question was answered",
         "ticket_closed": "A question was closed",
         "stripe_connected": "Stripe was connected",
-        "stripe_disconnected": "Stripe was disconnected"
+        "stripe_disconnected": "Stripe was disconnected",
+        "credits": "The credits were changed",
+        "openai_connected": "OpenAI was connected",
+        "openai_disconnected": "OpenAI was disconnected"
+      }
+    },
+    "studio": {
+      "title": "Image studio",
+      "images": "Pictures in 30 days",
+      "cost": "Our cost at OpenAI",
+      "costEach": "About {amount} a picture, by OpenAI's price list",
+      "sold": "Credits sold in 30 days",
+      "unused": "Credits not used yet",
+      "openai": "OpenAI connection",
+      "openaiText": "One key for every business. They pay with credits, and the use is billed to this OpenAI account. Without a key the studio is closed.",
+      "connected": "Connected",
+      "since": "Since {date}",
+      "disconnect": "Disconnect",
+      "replace": "Replace the key",
+      "key": "OpenAI API key",
+      "connect": "Connect",
+      "help": {
+        "make": "At platform.openai.com: API keys, then Create new secret key. If you choose Restricted, allow models and images.",
+        "verify": "OpenAI may ask you to verify the organization first, under Settings, Organization, General.",
+        "limit": "Set a monthly budget there, under Limits.",
+        "model": "The model:"
+      },
+      "failed": "Pictures that were not made in 30 days",
+      "problems": {
+        "not_a_key": "This does not look like an OpenAI key. It should start with sk-.",
+        "key_wrong": "OpenAI does not accept this key.",
+        "no_permission": "The key has no permission to read models.",
+        "no_model": "This account has no access to the model. The organization may need to be verified at OpenAI.",
+        "failed": "OpenAI did not answer as expected. Try again."
       }
     }
   },
@@ -3461,5 +3504,106 @@
     "title": "Page not found",
     "text": "The address may have changed, or a letter is missing.",
     "home": "Go to home"
+  },
+  "Studio": {
+    "loading": "Loading",
+    "gallery": "Pictures of the business",
+    "credits": "{count, plural, one {# credit} other {# credits}}",
+    "prompt": "What is in the picture?",
+    "promptChange": "What should change?",
+    "placeholder": "For example: a cup of coffee on a wooden table by a window, soft morning light, empty space for text at the top",
+    "placeholderChange": "For example: change the background to a beach at sunset, and keep the product as it is",
+    "ideas": {
+      "label": "Ideas to start from",
+      "product": {
+        "name": "Product photo",
+        "text": "A professional photo of [the product] on a light marble surface, soft studio light, a gentle shadow, a clean background."
+      },
+      "sale": {
+        "name": "Sale banner",
+        "text": "A sale banner for [business name]. A large, clear headline: “20% off this week”. Lively colors, a clean design, plenty of space around the text."
+      },
+      "holiday": {
+        "name": "Holiday greeting",
+        "text": "A holiday greeting card for the customers of [business name], warm and festive, with the words: “Happy holidays”."
+      },
+      "place": {
+        "name": "Atmosphere",
+        "text": "An inviting [kind of business] in natural light, wide angle, a warm feeling, no people."
+      }
+    },
+    "source": {
+      "add": "Start from a picture (+{count} credit)",
+      "text": "The new picture will be based on this one.",
+      "alt": "The picture to start from",
+      "remove": "Remove the picture"
+    },
+    "shape": "Shape",
+    "shapes": {
+      "square": "Square",
+      "tall": "Tall",
+      "wide": "Wide"
+    },
+    "quality": "Quality",
+    "qualities": {
+      "fast": "Fast",
+      "standard": "Standard",
+      "best": "Best"
+    },
+    "create": "{count, plural, one {Create for # credit} other {Create for # credits}}",
+    "needCredits": "More credits needed",
+    "note": "Pictures are made with GPT Image 2.6 by OpenAI. Your description and the picture you upload are sent there. If a picture is not made, the credits return.",
+    "viewer": "As a viewer you can see and download pictures, but not create them.",
+    "working": "Being made, up to a minute",
+    "empty": {
+      "title": "Your pictures will appear here",
+      "text": "Describe what you want to see, and the picture is ready within a minute. Good for broadcasts, statuses and ads."
+    },
+    "again": "Try again",
+    "more": "More pictures",
+    "usePrompt": "Use the description again",
+    "dismiss": "Remove",
+    "picture": "Picture",
+    "download": "Download",
+    "change": "Change the picture",
+    "delete": "Delete",
+    "deleteSure": "Delete for good?",
+    "buy": {
+      "open": "Buy credits",
+      "title": "Buy credits",
+      "text": "The price comes off the balance of the business. Credits do not expire while the account is open.",
+      "askAdmin": "Only an owner or an admin can buy credits. You can ask them.",
+      "each": "{price} per credit",
+      "label": "{count} credits for {price}",
+      "balance": "Balance now:",
+      "addToBalance": "Add to the balance",
+      "done": "{count, plural, one {# credit was added.} other {# credits were added.}}"
+    },
+    "problems": {
+      "refused": "OpenAI does not make a picture from this description, under its usage rules. The credits were returned. Try other words.",
+      "slow": "It took too long. The credits were returned. Try again, or choose the fast quality.",
+      "busy": "Many pictures are being made right now. The credits were returned. Try again in a minute.",
+      "setup": "Pictures cannot be made at the moment. The credits were returned, and it is for us to fix.",
+      "failed": "The picture was not made. The credits were returned. Try again."
+    },
+    "errors": {
+      "failed": "Something went wrong. Try again.",
+      "badRequest": "The request is not valid.",
+      "empty": "Describe what you want to see.",
+      "not_open": "The studio is not open yet. It will work here as soon as it is connected.",
+      "source": "A picture to start from has to be JPG, PNG or WebP.",
+      "tooBig": "The picture is too large. The limit is 5 MB.",
+      "upload": "The picture was not uploaded. Try again.",
+      "plan": "The plan is not active. Choose one under Settings, Plan and balance.",
+      "suspended": "This business is suspended. Write to office@skyadsai.com.",
+      "credits": "There are not enough credits for this picture.",
+      "balance": "There is not enough in the balance. Add to it under Settings, Plan and balance.",
+      "busy": "Three pictures are already being made. Go on when one of them is done.",
+      "repeated": "This picture is already being made.",
+      "load": "The pictures did not load.",
+      "delete": "The picture was not deleted. Try again.",
+      "download": "The picture was not downloaded. Try again.",
+      "notFound": "The picture was not found."
+    }
   }
 }

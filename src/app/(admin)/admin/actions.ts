@@ -9,6 +9,7 @@ import { logAdmin } from '@/lib/admin/log';
 import { accountBilling } from '@/lib/billing/checkout';
 import { isPlanId, MICROS, overLimit } from '@/lib/billing/plans';
 import { connectStripe, disconnectStripe, StripeSetupError } from '@/lib/billing/stripe-setup';
+import { connectOpenAi, disconnectOpenAi } from '@/lib/studio/openai';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
 import { getT } from '@/lib/i18n/translate';
 
@@ -76,6 +77,24 @@ export async function changeAccount(_: Result, form: FormData): Promise<Result> 
         p_kind: 'adjustment',
         p_micros: Math.round(dollars * MICROS),
         // Sent twice, the same form counts once.
+        p_ref: `admin:${text(form, 'ref')}`,
+        p_note: note,
+      }));
+      break;
+    }
+    case 'credits': {
+      const amount = Number(text(form, 'amount'));
+      const note = text(form, 'note').slice(0, 300);
+      if (!Number.isInteger(amount) || amount === 0 || Math.abs(amount) > 10_000) {
+        return { error: t('customer.badCredits') };
+      }
+      if (billing.credits + amount < 0) return { error: t('customer.fewCredits') };
+      if (note.length < 3) return { error: t('customer.noReason') };
+      details = { credits: amount, note };
+      ({ error } = await db.rpc('change_credits', {
+        p_account_id: id,
+        p_kind: 'adjustment',
+        p_amount: amount,
         p_ref: `admin:${text(form, 'ref')}`,
         p_note: note,
       }));
@@ -168,5 +187,19 @@ export async function saveStripe(_: Result, form: FormData): Promise<Result> {
   }
   await logAdmin(email, disconnect ? 'stripe_disconnected' : 'stripe_connected');
   revalidatePath('/admin/payments');
+  return { ok: t('saved') };
+}
+
+export async function saveOpenAi(_: Result, form: FormData): Promise<Result> {
+  const { email } = await requireAdmin();
+  const disconnect = form.get('disconnect') === 'true';
+  if (disconnect) {
+    await disconnectOpenAi();
+  } else {
+    const problem = await connectOpenAi(text(form, 'key'));
+    if (problem) return { error: t(`studio.problems.${problem}`) };
+  }
+  await logAdmin(email, disconnect ? 'openai_disconnected' : 'openai_connected');
+  revalidatePath('/admin/studio');
   return { ok: t('saved') };
 }
