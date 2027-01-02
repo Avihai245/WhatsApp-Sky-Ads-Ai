@@ -21,6 +21,8 @@ export async function setLocale(locale: string): Promise<void> {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return;
+  // The emails about the login read it from the user itself.
+  await supabase.auth.updateUser({ data: { locale } });
   const { error } = await supabase.from('profiles').update({ locale }).eq('user_id', user.id);
   if (error) console.error('[setLocale] saving to the profile failed:', error.message);
 }

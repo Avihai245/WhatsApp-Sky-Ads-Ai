@@ -7,6 +7,10 @@ export function notificationText(
   names: { actor?: string | null; contact?: string | null },
   t: Translate
 ): { title: string; body: string | undefined } {
+  if (notification.type === 'support_answered') {
+    // The body is the subject the person gave their question.
+    return { title: t('supportTitle'), body: notification.body };
+  }
   if (notification.type !== 'conversation_assigned') {
     return { title: notification.title, body: notification.body };
   }

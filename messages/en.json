@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "support": "Support"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -60,7 +61,8 @@
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
     "flows": "Flows",
-    "aiAgents": "AI agent"
+    "aiAgents": "AI agent",
+    "support": "Support"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -2353,7 +2355,8 @@
     "retry": "Retry",
     "emptyTitle": "No notifications yet",
     "emptyDesc": "You'll see an alert here when someone assigns you a conversation.",
-    "unread": "Unread"
+    "unread": "Unread",
+    "supportTitle": "We answered your question"
   },
   "Agents": {
     "title": "AI Agents",
@@ -3134,6 +3137,207 @@
       "note": "For messages that are delivered. Messages that do not arrive are free.",
       "short": "Your balance is {amount}. When it runs out the broadcast pauses, and continues after you add to it.",
       "add": "Add to the balance"
+    }
+  },
+  "Support": {
+    "title": "How can we help?",
+    "text": "Write here. The answer appears on this page and in your notifications.",
+    "subject": "Subject",
+    "body": "What happened, or what would you like to know?",
+    "send": "Send",
+    "more": "Add a message",
+    "sent": "Your message was sent.",
+    "empty": "Write a message first.",
+    "noSubject": "Add a subject.",
+    "tooMany": "You sent many messages. Try again in an hour.",
+    "failed": "That question was not found.",
+    "customer": "The business",
+    "waiting": "Waiting for an answer",
+    "answered": "Answered",
+    "closed": "Closed"
+  },
+  "Admin": {
+    "saved": "Saved.",
+    "notFound": "Not found. Try reloading the page.",
+    "unlock": {
+      "title": "Open the admin area",
+      "text": "A code is sent to <email></email>. The area opens in this browser only, and closes after 30 minutes without activity.",
+      "send": "Send a code",
+      "code": "Code from the email",
+      "open": "Open",
+      "sent": "The code was sent.",
+      "notSent": "The code was not sent. If you asked for one a moment ago, wait a minute. Otherwise check the email settings in Supabase.",
+      "wrong": "The code is wrong or has expired."
+    },
+    "nav": {
+      "label": "Admin area",
+      "badge": "Admin",
+      "lock": "Lock",
+      "overview": "Overview",
+      "customers": "Customers",
+      "payments": "Payments",
+      "support": "Questions",
+      "security": "Security"
+    },
+    "overview": {
+      "title": "Overview",
+      "accounts": "Businesses",
+      "newAccounts": "{now} new in 30 days, {before} in the 30 before",
+      "paying": "Paying businesses",
+      "trials": "and {count} on a trial",
+      "monthly": "Monthly income from plans",
+      "monthlyNote": "From the plans active now",
+      "fees": "Message fees, 30 days",
+      "feesNote": "From {count, number} messages",
+      "messages": "Charged messages",
+      "messagesText": "Per day, in the last 30 days.",
+      "money": "Money",
+      "incomePlans": "Received for plans, 30 days",
+      "incomeTopups": "Received for balances, 30 days",
+      "balances": "Balances not used yet",
+      "onPlan": "Paying for {plan}",
+      "locked": "Inactive businesses",
+      "health": {
+        "title": "Health",
+        "good": "Fine",
+        "bad": "Needs a look",
+        "lastJob": "Scheduled jobs ran {at}",
+        "noJob": "Scheduled jobs have not run yet",
+        "failedCalls": "Scheduled calls that failed in the last hour: {count}",
+        "waitingEvents": "Events from Meta waiting over 5 minutes: {count}",
+        "lostEvents": "Events from Meta we could not process: {count}",
+        "numbers": "Numbers with a connection problem: {broken} of {all}",
+        "refills": "Automatic top-ups the card refused: {count}",
+        "broadcasts": "Broadcasts being sent: {sending}. Paused: {paused}."
+      }
+    },
+    "customers": {
+      "title": "Customers",
+      "search": "Business name, email or number",
+      "find": "Search",
+      "all": "All",
+      "none": "No businesses found.",
+      "messages": "{count, plural, one {# message} other {# messages}} in 30 days",
+      "pages": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "customer": {
+      "back": "All customers",
+      "about": "Details",
+      "privacy": "The content of this business's conversations is not shown here.",
+      "since": "Joined",
+      "plan": "Plan",
+      "planPaid": "{plan}, paid",
+      "planFree": "{plan}, not paid",
+      "trialEnds": "Trial ends",
+      "periodEnd": "Paid until",
+      "balance": "Balance",
+      "messages": "Messages in 30 days",
+      "contacts": "Contacts",
+      "phone": "WhatsApp number",
+      "noPhone": "Not connected",
+      "phoneProblem": "Connection problem",
+      "lastMessage": "Last message",
+      "never": "None yet",
+      "actions": "Actions",
+      "amount": "Amount in USD",
+      "note": "Reason",
+      "credit": "Change the balance",
+      "badAmount": "The amount can be up to $1,000, added or taken off.",
+      "noReason": "Write a reason.",
+      "trialText": "Adds 14 days to the end of the trial, or to today if it is over.",
+      "trial": "Extend the trial",
+      "planText": "Give a plan without payment, with no end date:",
+      "givePlan": "Give the plan",
+      "paysAlready": "This business pays through Stripe. Change its plan there or in its settings.",
+      "overLimit": "This business uses more than that plan includes.",
+      "suspendText": "Suspending stops sending. Incoming messages are still kept, and the Stripe subscription goes on.",
+      "suspend": "Suspend the business",
+      "unsuspend": "Lift the suspension",
+      "people": "Team",
+      "money": "Payments and balance",
+      "noMoney": "Nothing yet.",
+      "payment": {
+        "subscription": "Plan",
+        "topup": "Balance top-up"
+      },
+      "entry": {
+        "welcome": "Welcome gift",
+        "refund": "Returned to the card",
+        "adjustment": "Manual change"
+      },
+      "test": "(test)",
+      "log": "What was done here"
+    },
+    "payments": {
+      "title": "Payments",
+      "stripe": "Stripe connection",
+      "stripeText": "Paste one restricted key. Products, prices, the customer page and the webhook are made for you.",
+      "live": "Connected, real payments",
+      "test": "Connected, test mode",
+      "liveText": "Every business can pay.",
+      "testText": "Only admins can pay, with test cards. Businesses see that payments are not open yet.",
+      "since": "Since {date}",
+      "disconnect": "Disconnect",
+      "replace": "Replace the key",
+      "key": "Restricted key",
+      "keyHelp": "In Stripe: Developers, then API keys, then Create restricted key.",
+      "connect": "Connect",
+      "last": "Latest payments",
+      "none": "No payments yet.",
+      "problems": {
+        "full_key": "This is a full key. Use a restricted one, which starts with rk_.",
+        "not_a_key": "This does not look like a Stripe key. It should start with rk_live_ or rk_test_.",
+        "key_wrong": "Stripe does not accept this key.",
+        "missing_permissions": "The key is missing permissions: {detail}",
+        "other_account": "Some businesses pay through another Stripe account. Only a key of that account can be connected.",
+        "in_use": "Some businesses pay through this connection, so it cannot be disconnected.",
+        "failed": "Stripe did not answer as expected. Try again."
+      },
+      "write": "Write permission:",
+      "read": "Read permission:",
+      "deleted": "A deleted business"
+    },
+    "support": {
+      "title": "Questions",
+      "none": "No open questions.",
+      "waiting": "Waiting for us",
+      "answered": "Answered",
+      "answer": "Your answer",
+      "send": "Send the answer",
+      "close": "Close",
+      "empty": "Write an answer first."
+    },
+    "security": {
+      "title": "Security",
+      "sessions": "Open sessions",
+      "sessionsText": "Each one closes after 30 minutes without activity, and after 4 hours at most.",
+      "seen": "Last active: {at}",
+      "thisOne": "This browser",
+      "end": "Close",
+      "log": "Log",
+      "logText": "Everything done in the admin area."
+    },
+    "log": {
+      "empty": "Nothing yet.",
+      "actions": {
+        "code_sent": "A code was sent",
+        "code_wrong": "A wrong code was entered",
+        "opened": "The admin area was opened",
+        "closed": "The admin area was locked",
+        "session_ended": "Another session was closed",
+        "credit": "The balance was changed",
+        "trial": "The trial was extended",
+        "plan": "A plan was given",
+        "suspend": "The business was suspended",
+        "unsuspend": "The suspension was lifted",
+        "ticket_answered": "A question was answered",
+        "ticket_closed": "A question was closed",
+        "stripe_connected": "Stripe was connected",
+        "stripe_disconnected": "Stripe was disconnected"
+      }
     }
   }
 }

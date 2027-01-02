@@ -17,6 +17,10 @@ const tablesWithoutDomainData = new Set([
   // Made with every account. Money shows up in payments.
   "wallets",
   "wallet_entries",
+  // A question to us does not keep a person in an account they leave.
+  "support_tickets",
+  // Ours, and stays without the account.
+  "admin_log",
 ]);
 
 function accountScopedTables(): Set<string> {

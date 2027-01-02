@@ -100,6 +100,10 @@ export async function createBusiness(label: string): Promise<Business> {
   await admin.from('wallets').update({ card_label: marker }).eq('account_id', accountId);
   rows.subscriptions = { column: 'account_id', value: accountId };
   rows.wallets = { column: 'account_id', value: accountId };
+  const ticketId = await add('support_tickets', { ...made, subject: marker });
+  await add('support_messages', { ticket_id: ticketId, author_id: userId, body: marker });
+  await add('admin_log', { actor: marker, action: 'plan', account_id: accountId });
+  await add('admin_sessions', { user_id: userId, email, token_hash: marker });
   await add('wallet_entries', {
     account_id: accountId,
     kind: 'adjustment',
@@ -328,6 +332,7 @@ export async function deleteBusiness(business: Business): Promise<void> {
   await admin.from('rate_limits').delete().eq('key', business.marker);
   await admin.from('platform_settings').delete().eq('key', business.marker);
   await admin.from('payments').delete().eq('id', `pi_${business.marker}`);
+  await admin.from('admin_log').delete().eq('actor', business.marker);
   await admin.from('accounts').delete().eq('id', business.accountId);
   await admin.auth.admin.deleteUser(business.userId);
 }

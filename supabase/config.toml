@@ -9,6 +9,8 @@
 # storage limits, SMTP, rate limits and the rest are configured in the
 # Supabase dashboard and are deliberately left out here rather than
 # duplicated into a second source of truth that would quietly drift.
+# The one exception is the text of the emails below: the files in
+# `supabase/templates` are the source, and are pasted into the dashboard.
 # Run `supabase init` if you ever want the CLI's full annotated
 # reference version of this file.
 project_id = "wacrm"
@@ -22,3 +24,19 @@ shadow_port = 54320
 # one failure mode this whole check exists to prevent. 17 is the CLI's
 # current default, not a reading of the live project.
 major_version = 17
+
+[auth.email.template.confirmation]
+subject = '{{ if eq .Data.locale "en" }}Confirm your email{{ else }}אישור כתובת המייל{{ end }}'
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = '{{ if eq .Data.locale "en" }}Choose a new password{{ else }}בחירת סיסמה חדשה{{ end }}'
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.email_change]
+subject = '{{ if eq .Data.locale "en" }}Confirm your new email{{ else }}אישור המייל החדש{{ end }}'
+content_path = "./supabase/templates/email_change.html"
+
+[auth.email.template.magic_link]
+subject = '{{ if eq .Data.locale "en" }}Your admin code{{ else }}הקוד לאזור הניהול{{ end }}'
+content_path = "./supabase/templates/magic_link.html"

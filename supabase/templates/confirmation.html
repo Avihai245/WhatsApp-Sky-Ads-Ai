@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<body style="margin:0;padding:32px 16px;background:#eef4fb;font-family:Heebo,Arial,sans-serif;color:#0a0f1c">
+{{ if eq .Data.locale "en" }}
+<div dir="ltr" lang="en" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:22px;padding:32px;text-align:left">
+  <p style="margin:0 0 24px;font-weight:700">Sky CRM</p>
+  <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">Confirm your email</h1>
+  <p style="margin:0 0 24px;font-size:16px;line-height:1.6">One click, and your business has its own CRM.</p>
+  <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#0a0f1c;color:#ffffff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px">Confirm the email</a></p>
+  <p style="margin:0;font-size:14px;line-height:1.6;color:#5b6678">If you did not sign up to Sky CRM, you can ignore this email.</p>
+</div>
+{{ else }}
+<div dir="rtl" lang="he" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:22px;padding:32px;text-align:right">
+  <p style="margin:0 0 24px;font-weight:700">Sky CRM</p>
+  <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">אישור כתובת המייל</h1>
+  <p style="margin:0 0 24px;font-size:16px;line-height:1.6">לחיצה אחת, ולעסק שלך יש CRM משלו.</p>
+  <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#0a0f1c;color:#ffffff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px">אישור המייל</a></p>
+  <p style="margin:0;font-size:14px;line-height:1.6;color:#5b6678">אם לא נרשמת ל-Sky CRM, אפשר להתעלם מהמייל הזה.</p>
+</div>
+{{ end }}
+</body>
+</html>

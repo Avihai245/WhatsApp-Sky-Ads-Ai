@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
     cpus: 4,
+    // Behind a CDN the server may see another host name than the browser does.
+    serverActions: {
+      allowedOrigins: process.env.NEXT_PUBLIC_SITE_URL
+        ? [new URL(process.env.NEXT_PUBLIC_SITE_URL).host]
+        : [],
+    },
   },
   // Stop `next dev` from overwriting the repo's hand-written AGENTS.md.
   agentRules: false,

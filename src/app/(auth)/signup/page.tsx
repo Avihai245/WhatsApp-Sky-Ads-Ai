@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +36,7 @@ function SignupPageInner() {
   // redeem step instead of being dropped on /dashboard.
   const inviteToken = searchParams.get("invite");
   const t = useTranslations("SignupPage");
+  const locale = useLocale();
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -83,6 +84,8 @@ function SignupPageInner() {
       options: {
         data: {
           full_name: fullName,
+          // The language of the emails about the login.
+          locale,
         },
         emailRedirectTo,
       },

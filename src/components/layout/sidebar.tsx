@@ -13,6 +13,7 @@ import {
   Crown,
   GitBranch,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   MessageSquare,
   Radio,
@@ -103,6 +104,7 @@ const navItems: NavItem[] = [
 ];
 
 const bottomNavItems = [
+  { href: "/support", labelKey: "support", icon: LifeBuoy },
   { href: "/settings", labelKey: "settings", icon: Settings },
 ];
 
