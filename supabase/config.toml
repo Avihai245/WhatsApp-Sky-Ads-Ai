@@ -11,6 +11,9 @@
 # duplicated into a second source of truth that would quietly drift.
 # The one exception is the text of the emails below: the files in
 # `supabase/templates` are the source, and are pasted into the dashboard.
+#
+# The hosted project follows this branch on GitHub: a push runs the
+# migrations it has not run yet.
 # Run `supabase init` if you ever want the CLI's full annotated
 # reference version of this file.
 project_id = "wacrm"
