@@ -144,7 +144,7 @@ export const en: SiteText = {
   },
   security: {
     metaTitle: 'Security and privacy | Sky CRM',
-    metaDescription: 'How Sky CRM protects conversations and customers: businesses separated in the database, encryption, permissions, storage in Frankfurt and WhatsApp’s official platform.',
+    metaDescription: 'How Sky CRM protects conversations and customers: businesses separated in the database, encryption, storage in Frankfurt and WhatsApp’s official platform.',
     title: 'Conversations with customers are private',
     sub: 'This is how we keep them that way.',
     groups: [
