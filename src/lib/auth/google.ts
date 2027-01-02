@@ -6,7 +6,8 @@
 import { safeNextPath } from './callback';
 
 /** Public by design: Google shows it in the address of its own page. */
-const SKY_CRM_CLIENT_ID = '';
+const SKY_CRM_CLIENT_ID =
+  '394011386888-vghgh0jndlucrsmkg04vn2s369tnsukj.apps.googleusercontent.com';
 
 export const GOOGLE_CLIENT_ID =
   process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || SKY_CRM_CLIENT_ID;
