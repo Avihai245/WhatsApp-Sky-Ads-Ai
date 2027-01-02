@@ -1,14 +1,12 @@
 'use client';
 
 import { DeleteAccountCard } from './delete-account-card';
-import { PasswordForm } from './password-form';
 import { SessionsCard } from './sessions-card';
 import { SettingsPanelHead } from './settings-panel-head';
 import { useTranslations } from 'next-intl';
 
 /**
- * "Login & security" section — groups the former Profile-tab password
- * and active-sessions cards into their own dedicated home.
+ * "Login & security" section: the open sessions, and deleting the account.
  */
 export function SecurityPanel() {
   const t = useTranslations('Settings.security');
@@ -19,7 +17,6 @@ export function SecurityPanel() {
         description={t('description')}
       />
       <div className="space-y-4">
-        <PasswordForm />
         <SessionsCard />
         <DeleteAccountCard />
       </div>

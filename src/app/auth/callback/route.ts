@@ -1,15 +1,7 @@
 // ============================================================
 // GET /auth/callback — where every link Supabase emails on our behalf
-// lands (email confirmation after sign-up, password reset, invite,
-// magic link).
-//
-// Before this route existed, the password-reset email pointed here
-// and 404'd (issue #592) — anyone who forgot their password was locked
-// out. Sign-up relied on Supabase's default redirect (the Site URL),
-// which on a mis-configured or self-hosted instance is
-// `http://localhost:3000` (issue #595), and even when correct dropped
-// the user on `/` with an unexchanged `?code=` that the root redirect
-// discarded — so they had to sign in again after verifying.
+// lands. Today only a changed email address: signing in uses a code
+// (src/components/auth/code-step.tsx), and there are no passwords.
 //
 // Flow:
 //   1. `?error=...`         → Supabase already rejected the link
@@ -18,7 +10,7 @@
 //   2. `?code=...`          → PKCE exchange (default email templates).
 //      `?token_hash=&type=` → verifyOtp (templates using {{ .TokenHash }}).
 //   3. success              → 303 to the validated `next` path
-//                             (/dashboard, /reset-password, /join/<t>).
+//                             (/dashboard, /join/<t>).
 //      failure              → 303 to /login?error=link_invalid.
 //
 // The session cookies are written by `@supabase/ssr` through the

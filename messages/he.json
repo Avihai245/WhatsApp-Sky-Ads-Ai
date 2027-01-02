@@ -6,15 +6,11 @@
     "descWelcome": "כניסה לחשבון",
     "emailLabel": "אימייל",
     "emailPlaceholder": "you@example.com",
-    "passwordLabel": "סיסמה",
-    "forgotPassword": "שכחת סיסמה?",
-    "passwordPlaceholder": "הסיסמה שלך",
-    "signingIn": "מתבצעת כניסה...",
-    "signIn": "כניסה",
     "noAccount": "עוד אין לך חשבון?",
     "createAccount": "פתיחת חשבון",
-    "linkExpired": "תוקף הקישור פג. לאיפוס סיסמה, אפשר לבקש קישור חדש דרך \"שכחת סיסמה?\". אם זה היה אישור אימייל, צריך להירשם שוב.",
-    "linkInvalid": "הקישור לא הצליח להכניס אותך. אם זה היה אישור אימייל, ייתכן שהוא כבר אושר ואפשר פשוט להיכנס כאן. לאיפוס סיסמה, יש לבקש קישור חדש ולפתוח אותו באותו דפדפן."
+    "linkExpired": "תוקף הקישור פג. אפשר להיכנס כאן, ולבקש קישור חדש בהגדרות.",
+    "linkInvalid": "הקישור לא עבד, או שכבר השתמשו בו. אפשר להיכנס כאן.",
+    "googleFailed": "הכניסה עם Google לא הצליחה. אפשר לנסות שוב, או להיכנס עם קוד במייל."
   },
   "Sidebar": {
     "title": "Sky CRM",
@@ -2048,21 +2044,8 @@
       "profileSaved": "הפרופיל נשמר",
       "emailChangeFailed": "שינוי האימייל נכשל: {message}",
       "profileSavedEmailCheck": "הפרופיל נשמר. נשלח אימייל לאישור הכתובת החדשה",
-      "passwordTitle": "סיסמה",
-      "passwordDesc": "לפחות {min} תווים. אחרי השינוי נשארים מחוברים במכשיר הזה.",
-      "currentPassword": "הסיסמה הנוכחית",
-      "newPassword": "סיסמה חדשה",
-      "confirmPassword": "אימות הסיסמה החדשה",
-      "updating": "מתעדכן…",
-      "updatePassword": "עדכון הסיסמה",
-      "cannotChangeNoEmail": "אי אפשר לשנות סיסמה בלי אימייל בחשבון",
-      "passwordTooShort": "הסיסמה צריכה להכיל לפחות {min} תווים",
-      "passwordMismatch": "שתי הסיסמאות לא זהות",
-      "currentPasswordIncorrect": "הסיסמה הנוכחית שגויה",
-      "passwordUpdateFailed": "עדכון הסיסמה נכשל: {message}",
-      "passwordUpdated": "הסיסמה עודכנה",
       "sessionsTitle": "מכשירים מחוברים",
-      "sessionsDesc": "יציאה מכל המכשירים, כולל המכשיר הזה. שימושי אם אבד מחשב או שהסיסמה נחשפה.",
+      "sessionsDesc": "יציאה מכל המכשירים, כולל המכשיר הזה. שימושי אם אבד מחשב או טלפון.",
       "signOutAll": "יציאה מכל המכשירים",
       "signOutConfirmTitle": "לצאת מכל המכשירים?",
       "signOutConfirmDesc": "כל מכשיר שמחובר לחשבון ינותק ויצטרך להיכנס מחדש. גם כאן נחזור למסך הכניסה.",
@@ -2085,18 +2068,20 @@
     },
     "security": {
       "title": "כניסה ואבטחה",
-      "description": "שינוי סיסמה ויציאה מהמכשירים שלך.",
+      "description": "המכשירים המחוברים שלך, ומחיקת החשבון.",
       "delete": {
         "title": "מחיקת החשבון",
         "description": "מוחקת את כל העסק מ-Sky CRM: השיחות, אנשי הקשר, הקבצים וההגדרות. אי אפשר לבטל את זה.",
         "button": "מחיקת החשבון",
         "dialogTitle": "למחוק את {account} לתמיד?",
         "dialogDescription": "כל השיחות, אנשי הקשר והקבצים נמחקים עכשיו, אצלך ואצל כל הצוות, ואף אחד מהצוות לא יוכל להיכנס שוב. מספר ה-WhatsApp מתנתק, המסלול מסתיים ויתרת ההודעות אובדת (אם מגיע לך החזר, כדאי לכתוב לנו קודם). כדי לשמור את אנשי הקשר, כדאי לייצא אותם קודם בעמוד אנשי הקשר.",
-        "password": "הסיסמה שלך, לאישור",
         "cancel": "ביטול",
         "confirm": "מחיקה לתמיד",
         "deleting": "מוחקים…",
-        "failed": "לא הצלחנו למחוק את החשבון. אפשר לנסות שוב."
+        "failed": "לא הצלחנו למחוק את החשבון. אפשר לנסות שוב.",
+        "codeFirst": "כדי לוודא שזה באמת אצלך, נשלח קודם קוד אל <bdi>{email}</bdi>.",
+        "sendCode": "שליחת קוד",
+        "code": "הקוד מהמייל, לאישור"
       }
     },
     "browserNotifications": {
@@ -2344,59 +2329,31 @@
     }
   },
   "SignupPage": {
-    "passwordsMismatch": "הסיסמאות לא זהות",
-    "passwordTooShort": "הסיסמה צריכה להכיל לפחות {min} תווים",
-    "checkEmailTitle": "נשלח אליך אימייל",
-    "checkEmailDesc": "שלחנו קישור אישור אל <strong>{email}</strong>. לחיצה עליו מפעילה את החשבון.",
-    "backToSignIn": "חזרה לכניסה",
     "titleJoin": "פתיחת חשבון והצטרפות",
     "title": "פתיחת חשבון",
-    "descJoin": "מאשרים את האימייל, ואז מקבלים את ההזמנה לצוות.",
+    "descJoin": "נכנסים, ואז מקבלים את ההזמנה לצוות.",
     "desc": "מתחילים עם Sky CRM",
     "fullNameLabel": "שם מלא",
     "fullNamePlaceholder": "ישראל ישראלי",
-    "emailLabel": "אימייל",
-    "emailPlaceholder": "you@example.com",
-    "passwordLabel": "סיסמה",
-    "passwordPlaceholder": "לפחות {min} תווים",
-    "confirmPasswordLabel": "אימות סיסמה",
-    "confirmPasswordPlaceholder": "הסיסמה שוב",
-    "creating": "החשבון נוצר...",
-    "submit": "פתיחת חשבון",
     "haveAccount": "כבר יש לך חשבון?",
-    "signIn": "כניסה",
-    "terms": "ביצירת חשבון מאשרים את <terms>תנאי השימוש</terms> ואת <privacy>מדיניות הפרטיות</privacy>."
+    "signIn": "כניסה"
   },
-  "ForgotPasswordPage": {
-    "checkEmailTitle": "נשלח אליך אימייל",
-    "checkEmailDesc": "שלחנו קישור לאיפוס סיסמה אל <strong>{email}</strong>.",
-    "backToSignIn": "חזרה לכניסה",
-    "title": "איפוס סיסמה",
-    "desc": "נשלח קישור לאיפוס לכתובת האימייל שלך",
-    "emailLabel": "אימייל",
-    "emailPlaceholder": "you@example.com",
-    "sending": "נשלח...",
-    "sendLink": "שליחת קישור"
-  },
-  "ResetPasswordPage": {
-    "title": "בחירת סיסמה חדשה",
-    "desc": "הסיסמה החדשה לחשבון שלך.",
-    "passwordLabel": "סיסמה חדשה",
-    "passwordPlaceholder": "לפחות {min} תווים",
-    "confirmPasswordLabel": "אימות הסיסמה החדשה",
-    "confirmPasswordPlaceholder": "הסיסמה החדשה שוב",
-    "submit": "עדכון הסיסמה",
-    "saving": "מתעדכן...",
-    "passwordsMismatch": "הסיסמאות לא זהות",
-    "passwordTooShort": "הסיסמה צריכה להכיל לפחות {min} תווים",
-    "checking": "הקישור נבדק...",
-    "expiredTitle": "הקישור כבר לא בתוקף",
-    "expiredDesc": "קישור לאיפוס עובד פעם אחת ולזמן קצר. אפשר לבקש קישור חדש ולפתוח אותו באותו דפדפן.",
-    "requestNewLink": "בקשת קישור חדש",
-    "backToSignIn": "חזרה לכניסה",
-    "successTitle": "הסיסמה עודכנה",
-    "successDesc": "הסיסמה הוחלפה ואפשר להמשיך.",
-    "continueToDashboard": "המשך למערכת"
+  "SignInWays": {
+    "google": "המשך עם Google",
+    "or": "או",
+    "sendCode": "שליחת קוד למייל",
+    "sending": "הקוד נשלח...",
+    "codeTitle": "שלחנו לך קוד",
+    "codeSent": "הקוד נשלח אל <strong>{email}</strong>. אם הוא לא מגיע, כדאי לבדוק גם בתיקיית הספאם.",
+    "codeLabel": "הקוד מהמייל",
+    "enter": "כניסה",
+    "checking": "הקוד נבדק...",
+    "changeEmail": "כתובת אחרת",
+    "resend": "שליחת קוד חדש",
+    "resendIn": "קוד חדש בעוד {seconds} שניות",
+    "resent": "שלחנו קוד חדש. הקוד הקודם כבר לא עובד.",
+    "entering": "מתבצעת כניסה...",
+    "terms": "בכניסה או בפתיחת חשבון מאשרים את <terms>תנאי השימוש</terms> ואת <privacy>מדיניות הפרטיות</privacy>."
   },
   "JoinPage": {
     "fail": {
@@ -2929,8 +2886,8 @@
         "failed": "לא הצלחנו לעזוב את החשבון"
       },
       "delete": {
-        "wrongPassword": "הסיסמה שגויה",
-        "failed": "המחיקה לא הושלמה. אפשר לנסות שוב"
+        "failed": "המחיקה לא הושלמה. אפשר לנסות שוב",
+        "confirmAgain": "צריך לאשר שוב עם קוד חדש מהמייל"
       }
     },
     "invitations": {
@@ -3486,16 +3443,12 @@
     "code": "קוד השגיאה:"
   },
   "AuthErrors": {
-    "credentials": "המייל או הסיסמה לא נכונים.",
-    "unconfirmed": "צריך לאשר את כתובת המייל. הקישור נמצא במייל ששלחנו בהרשמה.",
-    "exists": "כבר יש חשבון עם המייל הזה. אפשר להיכנס או לאפס סיסמה.",
-    "weakPassword": "הסיסמה הזו קלה לניחוש. כדאי לבחור סיסמה ארוכה יותר.",
-    "samePassword": "הסיסמה החדשה צריכה להיות שונה מהקודמת.",
     "email": "כתובת המייל לא תקינה.",
     "tooMany": "היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד כמה דקות.",
     "closed": "ההרשמה סגורה כרגע.",
     "offline": "אין חיבור לשרת. כדאי לבדוק את האינטרנט ולנסות שוב.",
-    "other": "זה לא הצליח. אפשר לנסות שוב בעוד כמה דקות."
+    "other": "זה לא הצליח. אפשר לנסות שוב בעוד כמה דקות.",
+    "code": "הקוד שגוי או שפג תוקפו."
   },
   "ActionForm": {
     "failed": "זה לא נשלח. מה שנכתב נשאר כאן, ואפשר לנסות שוב."

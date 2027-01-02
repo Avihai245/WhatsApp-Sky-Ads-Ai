@@ -42,7 +42,7 @@ export const TEAM_NUMBER: Article = {
 
 ### דרך 4: מערכת שמחוברת למספר
 
-המספר מתחבר ל-WhatsApp Business Platform, וכל אדם נכנס עם המייל והסיסמה שלו, מהמחשב או מהטלפון. המערכת יודעת מי ענה, מי אחראי ומה נשאר פתוח.
+המספר מתחבר ל-WhatsApp Business Platform, וכל אדם נכנס עם המייל שלו, מהמחשב או מהטלפון. המערכת יודעת מי ענה, מי אחראי ומה נשאר פתוח.
 
 כאן גם יש הרשאות: מי שעונה ללקוחות לא חייב לראות תשלומים, ומי שעזב מאבד גישה באותו רגע. המחיר הוא מנוי, ותשלום ל-Meta על הודעות שיוצאות מהמערכת.
 
@@ -184,7 +184,7 @@ This is a good option for a small team that only wants to stop answering twice. 
 
 ### Way 4: a system connected to the number
 
-The number connects to the WhatsApp Business Platform, and each person signs in with their own email and password, from a computer or a phone. The system knows who answered, who is responsible and what is still open.
+The number connects to the WhatsApp Business Platform, and each person signs in with their own email, from a computer or a phone. The system knows who answered, who is responsible and what is still open.
 
 It also has permissions: someone who answers customers does not have to see payments, and someone who leaves loses access at that moment. The price is a subscription, and a payment to Meta for messages that go out of the system.
 

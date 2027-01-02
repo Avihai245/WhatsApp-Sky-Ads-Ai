@@ -4,18 +4,18 @@
 {{ if eq .Data.locale "en" }}
 <div dir="ltr" lang="en" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:22px;padding:32px;text-align:left">
   <p style="margin:0 0 24px;font-weight:700">Sky CRM</p>
-  <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">Your code for the admin area</h1>
+  <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">Your code</h1>
   <p style="margin:0 0 24px;font-size:16px;line-height:1.6">Type it on the page that asked for it.</p>
   <p dir="ltr" style="margin:0 0 24px;font-size:32px;font-weight:700;letter-spacing:6px;text-align:center">{{ .Token }}</p>
-  <p style="margin:0;font-size:14px;line-height:1.6;color:#5b6678">If you did not ask for a code, somebody knows your password. Replace it now.</p>
+  <p style="margin:0;font-size:14px;line-height:1.6;color:#5b6678">If you did not ask for a code, ignore this email and give the code to nobody.</p>
 </div>
 {{ else }}
 <div dir="rtl" lang="he" style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:22px;padding:32px;text-align:right">
   <p style="margin:0 0 24px;font-weight:700">Sky CRM</p>
-  <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">הקוד שלך לאזור הניהול</h1>
+  <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">הקוד שלך</h1>
   <p style="margin:0 0 24px;font-size:16px;line-height:1.6">מקלידים אותו בעמוד שביקש אותו.</p>
   <p dir="ltr" style="margin:0 0 24px;font-size:32px;font-weight:700;letter-spacing:6px;text-align:center">{{ .Token }}</p>
-  <p style="margin:0;font-size:14px;line-height:1.6;color:#5b6678">אם לא ביקשת קוד, ייתכן שמישהו יודע את הסיסמה שלך. כדאי להחליף אותה עכשיו.</p>
+  <p style="margin:0;font-size:14px;line-height:1.6;color:#5b6678">אם לא ביקשת קוד, אפשר להתעלם מהמייל הזה. את הקוד לא מוסרים לאף אחד.</p>
 </div>
 {{ end }}
 </body>

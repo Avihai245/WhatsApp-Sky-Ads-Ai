@@ -6,7 +6,7 @@ const texts = en.AuthErrors;
 
 describe('authErrorText', () => {
   it.each([
-    [{ code: 'invalid_credentials', status: 400 }, texts.credentials],
+    [{ code: 'otp_expired', status: 400 }, texts.code],
     [{ code: 'over_email_send_rate_limit', status: 429 }, texts.tooMany],
     [{ status: 429 }, texts.tooMany],
     [{ name: 'AuthRetryableFetchError', status: 0 }, texts.offline],
