@@ -207,6 +207,7 @@ export default function BroadcastDetailPage() {
   function errorText(message: string | null | undefined) {
     if (message === 'sky:interrupted') return t('interrupted');
     if (message === 'sky:no_phone') return t('noPhone');
+    if (message === 'sky:stopped') return t('stopped');
     return message;
   }
 

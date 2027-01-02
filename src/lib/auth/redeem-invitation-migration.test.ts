@@ -19,6 +19,10 @@ const tablesWithoutDomainData = new Set([
   "wallet_entries",
   // A question to us does not keep a person in an account they leave.
   "support_tickets",
+  // Only with a contact, a deal and a connected number, which are checked.
+  "ad_clicks",
+  "conversion_events",
+  "conversion_settings",
   // Ours, and stays without the account.
   "admin_log",
 ]);

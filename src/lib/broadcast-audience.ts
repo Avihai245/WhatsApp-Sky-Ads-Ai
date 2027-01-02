@@ -30,6 +30,8 @@ export interface AudienceConfig {
   csvContacts?: CsvAudienceRow[];
   excludeTagIds?: string[];
   countryCode?: string;
+  /** Marketing: leaves out whoever asked for no more of it. */
+  skipStopped?: boolean;
 }
 
 async function withContext<T>(label: string, run: () => Promise<T>): Promise<T> {
@@ -146,10 +148,25 @@ async function fetchExcludedIds(
   db: SupabaseClient,
   audience: AudienceConfig,
 ): Promise<Set<string>> {
-  if (!audience.excludeTagIds || audience.excludeTagIds.length === 0) {
-    return new Set();
-  }
-  return fetchTaggedContactIds(db, audience.excludeTagIds);
+  const [tagged, stopped] = await Promise.all([
+    audience.excludeTagIds?.length ? fetchTaggedContactIds(db, audience.excludeTagIds) : [],
+    audience.skipStopped ? fetchStoppedContactIds(db) : [],
+  ]);
+  return new Set([...tagged, ...stopped]);
+}
+
+function fetchStoppedContactIds(db: SupabaseClient): Promise<string[]> {
+  return withContext('contacts who stopped marketing', async () => {
+    const rows = await fetchAllPages<{ id: string }>((from, to) =>
+      db
+        .from('contacts')
+        .select('id')
+        .not('marketing_stopped_at', 'is', null)
+        .order('id')
+        .range(from, to),
+    );
+    return rows.map((row) => row.id);
+  });
 }
 
 function hasCustomFieldFilter(

@@ -187,3 +187,59 @@ describe('events after connecting', () => {
     });
   });
 });
+
+describe('no more marketing', () => {
+  const person = '972501112233';
+  const now = Math.floor(Date.now() / 1000);
+  const metadata = { phone_number_id: phone };
+  const write = (body: string, at = now) =>
+    deliver('messages', {
+      metadata,
+      contacts: [{ profile: { name: 'Dana' }, wa_id: person }],
+      messages: [{ id: `wamid.${digits()}`, from: person, timestamp: String(at), type: 'text', text: { body } }],
+    });
+  const prefer = (value: string, at: number) =>
+    deliver('user_preferences', {
+      metadata,
+      user_preferences: [{ wa_id: person, category: 'marketing_messages', value, timestamp: at }],
+    });
+  const marked = async () =>
+    (
+      await admin
+        .from('contacts')
+        .select('marketing_stopped_by')
+        .eq('account_id', a.accountId)
+        .eq('phone', person)
+        .single()
+    ).data!.marketing_stopped_by;
+
+  it('is marked by a stop word, by WhatsApp itself, and by a refused message', async () => {
+    await connect(a);
+    await write('שלום, כמה עולה?');
+    expect(await marked()).toBeNull();
+    await write('הסר');
+    expect(await marked()).toBe('contact');
+
+    await prefer('resume', now - 60); // late, from before the stop
+    expect(await marked()).toBe('contact');
+    await prefer('resume', now + 60);
+    expect(await marked()).toBeNull();
+    await prefer('stop', now + 120);
+    expect(await marked()).toBe('whatsapp');
+
+    await prefer('resume', now + 180);
+    await deliver('messages', {
+      metadata,
+      statuses: [
+        {
+          id: `wamid.${digits()}`,
+          status: 'failed',
+          timestamp: String(now + 240),
+          recipient_id: person,
+          errors: [{ code: 131050, title: 'stopped' }],
+        },
+      ],
+    });
+    expect(await marked()).toBe('whatsapp');
+  });
+});

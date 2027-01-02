@@ -72,7 +72,7 @@ You can connect an API key, a webhook or another system. You are responsible for
 
 ## Message balance {#balance}
 
-- We charge a fee for every message that is delivered, as shown on the [pricing page](/en/pricing). It comes from a balance that you load in advance. The fee is set aside when a message is sent and returns to the balance if the message is not delivered.
+- We charge a fee for every message that is delivered, as shown on the [pricing page](/en/pricing). It comes from a balance that you load in advance. Where a lower price applies above a monthly quantity, the month is counted in UTC and the lower price is applied when the message is delivered. The fee is set aside when a message is sent and returns to the balance if the message is not delivered.
 - When the balance is empty, sending stops until you add to it. Messages from customers still arrive.
 - **Automatic top-up is off until you turn it on.** Once it is on, your card is charged for the amount you chose each time the balance falls below the level you chose. You get a receipt for every charge and can turn it off at any time under “Plan and balance”.
 - The balance does not expire while your account is open. It is not a bank account or electronic money: it pays only for our message fees, and cannot be transferred or exchanged for cash, except where the [Cancellation and Refund Policy](/en/cancellation) or the law gives you a refund.
@@ -216,6 +216,8 @@ It is up to you, and no law requires you to give us information. Without a name 
 
 When a business connects its number, Meta gives us access to its WhatsApp Business account: its numbers, templates and messages. We use this access only to provide the service to that business. We do not use it for our own advertising, do not sell it, and do not combine it with information of another business. The business can withdraw the access at any time in our settings or at Meta.
 
+**Reporting the results of ads.** When a person writes to a business after clicking an ad, Meta attaches an id of that click to the message. Reporting is off until the business turns it on. Once it is on, we give Meta, on behalf of the business, the click id, the id of the business's WhatsApp account, what happened (a deal was opened, moved forward or was won), when, and for a sale also the amount and currency. The report does not include a name, a phone number or the content of messages. Meta uses it to measure and improve ads, under its own terms. The business is responsible for telling people and for getting consent where the law requires it. Anyone who does not want to be reported can contact the business.
+
 ## AI features {#ai}
 
 An AI agent runs only if the business turned it on, with its own key from a provider it chose. Then the text of the conversation, and what the business wrote for the agent, is sent to that provider in order to write an answer. The provider handles it under its agreement with the business. We do not send conversations to any AI provider of our own.
@@ -223,7 +225,7 @@ An AI agent runs only if the business turned it on, with its own key from a prov
 ## Who receives information {#sharing}
 
 - **The business and its team,** for conversations and contacts, according to the permissions it gave.
-- **Meta,** to deliver messages on WhatsApp. It handles them under its own terms and privacy policy.
+- **Meta,** to deliver messages on WhatsApp. It handles them under its own terms and privacy policy. If the business turned on reporting the results of ads, it also receives what is described in [Information from Meta](/en/privacy#meta).
 - **Providers that run the service for us,** by category: servers and storage, database, email delivery and network security. For security reasons we do not publish their names. Write to office@skyadsai.com and we will tell you which of them received your information.
 - **Stripe,** for card payments. It also uses information under its own privacy policy.
 - **Systems the business connects,** such as an AI provider, an API key or a webhook: they receive what the business set up for them.
@@ -231,7 +233,7 @@ An AI agent runs only if the business turned it on, with its own key from a prov
 - **A new owner,** if the business is sold or merged. The information stays under this policy, and we will tell you in advance.
 - **Professional advisers,** such as lawyers and accountants, who are bound to secrecy.
 
-We do not sell personal information and do not share it for advertising.
+We do not sell personal information, and do not share it for our own advertising. The only case in which information is used for advertising is the reporting of results that a business turned on itself, described in [Information from Meta](/en/privacy#meta).
 
 ## Where information is kept {#abroad}
 
@@ -296,7 +298,7 @@ Sometimes the law lets or requires us to refuse, for example when we hold the re
 
 This part is for residents of California, Nevada and other states with a privacy law. Some of these laws do not apply to a company of our size. We offer these rights anyway, and doing so does not mean that a particular law applies to us. In the past 12 months we collected these categories: identifiers (name, email, phone number, IP address); customer records (business name); commercial information (plan and payments); internet activity (sign-ins and use of the service); audio, photos and files inside conversations; and sensitive information that a conversation contains. The sources, purposes, recipients and periods are in the sections above.
 
-- **Sale and sharing:** we do not sell personal information and do not share it for targeted advertising.
+- **Sale and sharing:** we do not sell personal information and do not share it for targeted advertising of our own. A business can turn on reporting the results of ads to Meta, described in [Information from Meta](/en/privacy#meta); we then act on its behalf, and pass requests to stop on to it.
 - **Sensitive information:** we use it only to provide the service, and not to learn things about you.
 - **Your rights:** to know, access, correct, delete and receive a copy, to appeal, and not to be treated worse for using these rights. We answer within 45 days.
 - **Nevada:** you can ask us not to sell certain information by writing to office@skyadsai.com, although we do not sell it.
@@ -352,7 +354,7 @@ The customer is the controller, “business” or database controller, or a proc
 - To apply the security measures in Annex II.
 - To pass on requests from the people the data is about, and not to answer them ourselves unless the customer asks or the law requires.
 - To help the customer, taking into account the nature of the processing and what we know, to answer those requests, protect the data, report incidents, assess risks and consult authorities.
-- Not to use the content of customer data to train AI models, for advertising or for profiling.
+- Not to use the content of customer data to train AI models, for advertising or for profiling. Results of ads are reported to Meta only if the customer turned this on, which is an instruction from the customer; the report does not include the content of messages.
 
 ## What the customer undertakes {#yours}
 

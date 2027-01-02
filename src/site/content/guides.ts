@@ -324,7 +324,9 @@ Write as if to one person. One sentence on who you are, one on what you want, an
 
 ## קודם כל: הסכמה
 
-שולחים רק למי שהסכים לקבל ממך הודעות. מוסיפים תגית, למשל ״אישר דיוור״, למי שהסכים, ושולחים רק אליה. כך גם קל להסיר את מי שביקש להפסיק. יש לנו [מאמר על הסכמה](/blog/whatsapp-consent).
+שולחים רק למי שהסכים לקבל ממך הודעות. מוסיפים תגית, למשל ״אישר דיוור״, למי שהסכים, ושולחים רק אליה.
+
+מי שעונה ״הסר״ או ״STOP״, או מפסיק את הדיוור דרך WhatsApp, מסומן לבד ולא מקבל יותר תבניות שיווקיות. אפשר גם לסמן בעצמך, בכרטיס של איש הקשר. כדאי לכתוב בשורה התחתונה של כל תבנית שיווקית איך מסירים. יש לנו [מאמר על הסכמה](/blog/whatsapp-consent).
 
 ## שליחה
 
@@ -356,7 +358,9 @@ A broadcast is one template sent to many people, each in a private chat.
 
 ## First: consent
 
-Send only to people who agreed to hear from you. Give them a tag, such as “agreed to messages”, and send only to that tag. That also makes it easy to remove anyone who asks to stop. We have [an article about consent](/en/blog/whatsapp-consent).
+Send only to people who agreed to hear from you. Give them a tag, such as “agreed to messages”, and send only to that tag.
+
+Anyone who answers “STOP”, or stops marketing messages in WhatsApp, is marked automatically and gets no more marketing templates. You can also mark someone yourself on their contact card. Say in the footer of every marketing template how to opt out. We have [an article about consent](/en/blog/whatsapp-consent).
 
 ## Sending
 

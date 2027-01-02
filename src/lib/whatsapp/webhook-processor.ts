@@ -16,7 +16,15 @@ import {
 import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe'
 import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
-import { captureReferralSource } from '@/lib/contacts/referral-source'
+import {
+  applyMarketingPreferences,
+  asksToStop,
+  contactOf,
+  MARKETING_STOPPED_CODE,
+  stopMarketing,
+  type MarketingPreference,
+} from '@/lib/contacts/marketing-stop'
+import { captureAdClick, captureReferralSource } from '@/lib/contacts/referral-source'
 import {
   verifyMetaWebhookSignature,
   type WebhookSigner,
@@ -152,6 +160,7 @@ interface WhatsAppWebhookEntry {
          */
         errors?: MetaError[]
       }>
+      user_preferences?: MarketingPreference[]
     }
     field: string
   }>
@@ -314,6 +323,17 @@ async function processWebhook(
         continue
       }
 
+      if (value.user_preferences) {
+        const accountId = await resolveAccountForPhoneNumber(
+          value.metadata?.phone_number_id,
+          signer
+        )
+        if (accountId) {
+          await applyMarketingPreferences(supabaseAdmin(), accountId, value.user_preferences)
+        }
+        continue
+      }
+
       // Handle status updates
       if (value.statuses) {
         const statusAccountId = await resolveAccountForPhoneNumber(
@@ -392,7 +412,8 @@ async function processWebhook(
           // Default ON: the column is NOT NULL DEFAULT TRUE, but a row
           // read before migration 039 lands would have it undefined,
           // and losing attachments is the failure mode worth avoiding.
-          config.mirror_inbound_media !== false
+          config.mirror_inbound_media !== false,
+          config.waba_id
         )
       }
     }
@@ -431,6 +452,19 @@ async function handleStatusUpdate(
   if (!accountId) return
 
   await recordOutcome(accountId, status.id, status.status)
+
+  if (failure?.code === MARKETING_STOPPED_CODE) {
+    const contactId = await contactOf(supabaseAdmin(), accountId, { wa_id: status.recipient_id })
+    if (contactId) {
+      await stopMarketing(
+        supabaseAdmin(),
+        accountId,
+        contactId,
+        'whatsapp',
+        metaTimestampToIso(status.timestamp) ?? new Date().toISOString()
+      )
+    }
+  }
 
   const advancedMessages = await applyMessageStatus(supabaseAdmin(), accountId, {
     wamid: status.id,
@@ -580,7 +614,9 @@ async function processMessage(
   accessToken: string,
   // Per-account opt-out for the inbound-media mirror (migration 039).
   // See parseMessageContent for what it turns off.
-  mirrorMedia: boolean
+  mirrorMedia: boolean,
+  /** The WhatsApp account the message came to. */
+  wabaId: string | null
 ) {
   // Phone number OR business-scoped user ID — Meta sends only the
   // latter for a sender who has adopted a WhatsApp username (#519).
@@ -609,6 +645,15 @@ async function processMessage(
     await captureReferralSource(
       supabaseAdmin(),
       contactRecord.id,
+      message.referral,
+      message.timestamp
+    )
+  }
+
+  if (message.referral) {
+    await captureAdClick(
+      supabaseAdmin(),
+      { accountId, contactId: contactRecord.id, wabaId },
       message.referral,
       message.timestamp
     )
@@ -756,6 +801,10 @@ async function processMessage(
       message.id
     )
     return
+  }
+
+  if (asksToStop(contentText)) {
+    await stopMarketing(supabaseAdmin(), accountId, contactRecord.id, 'contact', receivedAt)
   }
 
   const isFirstInboundMessage = await claimFirstInboundMessage(

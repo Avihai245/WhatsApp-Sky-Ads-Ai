@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import type { AppLocale } from '@/i18n/locales';
-import { MESSAGE_FEES, MESSAGE_KINDS, usd } from '@/lib/billing/plans';
+import { MARKETING_VOLUME, MESSAGE_FEES, MESSAGE_KINDS, usd } from '@/lib/billing/plans';
 import { PriceCalculator } from './client';
 import type { Article } from './content/types';
 import { ARTICLES, GUIDES } from './content';
@@ -82,7 +82,14 @@ export function PricingPage({ locale }: { locale: AppLocale }) {
                   <bdi dir="ltr">{usd(MESSAGE_FEES[kind])}</bdi>
                 </td>
               </tr>
-            ))}
+            )).toSpliced(1, 0,
+              <tr key="volume">
+                <td>{fees.volume(MARKETING_VOLUME.above)}</td>
+                <td>
+                  <bdi dir="ltr">{usd(MARKETING_VOLUME.micros)}</bdi>
+                </td>
+              </tr>,
+            )}
             <tr>
               <td>{fees.inbound}</td>
               <td>{fees.free}</td>

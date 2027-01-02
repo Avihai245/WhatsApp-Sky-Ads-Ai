@@ -36,6 +36,7 @@ interface Claimed {
   recipient_id: string;
   phone: string | null;
   params: unknown;
+  stopped: boolean;
 }
 
 type PauseReason = 'connection' | 'balance' | 'plan';
@@ -82,6 +83,9 @@ export async function deliverBroadcast(
 
   const deliver = async (recipient: Claimed) => {
     if (stop) return release(db, [recipient.recipient_id]);
+    if (recipient.stopped && kind === 'marketing') {
+      return fail(recipient.recipient_id, 'sky:stopped');
+    }
     const phone = sanitizePhoneForMeta(recipient.phone ?? '');
     if (!isValidE164(phone)) return fail(recipient.recipient_id, 'sky:no_phone');
 

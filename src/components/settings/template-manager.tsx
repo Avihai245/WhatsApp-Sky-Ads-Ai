@@ -955,6 +955,9 @@ export function TemplateManager() {
                 }
                 maxLength={TEMPLATE_LIMITS.footerMaxLength}
               />
+              {form.category === 'Marketing' && (
+                <p className="text-xs text-muted-foreground">{t('stopHint')}</p>
+              )}
             </div>
 
             <div className="space-y-2">

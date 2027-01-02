@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore, type ComponentProps, type ReactNode } from 'react';
 import { Menu, Pause, Play, X } from 'lucide-react';
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, type AppLocale } from '@/i18n/locales';
-import { MESSAGE_FEES, MICROS, usd, type MessageKind } from '@/lib/billing/plans';
+import { feesFor, MICROS, usd, type MessageKind } from '@/lib/billing/plans';
 import { metaPrice } from '@/lib/billing/meta-prices';
 import type { SiteText } from './text/types';
 
@@ -96,7 +96,7 @@ const KINDS: MessageKind[] = ['marketing', 'utility', 'reply'];
 export function PriceCalculator({ t }: { t: SiteText['pricing']['calculator'] }) {
   const [counts, setCounts] = useState<Record<string, number>>({ marketing: 500, utility: 200, reply: 800 });
   const [country, setCountry] = useState(t.countries[0][0]);
-  const ours = KINDS.reduce((sum, kind) => sum + counts[kind] * MESSAGE_FEES[kind], 0);
+  const ours = KINDS.reduce((sum, kind) => sum + feesFor(kind, counts[kind]), 0);
   const meta = KINDS.reduce((sum, kind) => sum + counts[kind] * metaPrice(country, kind), 0) * MICROS;
   return (
     <div className="glass calculator">

@@ -799,6 +799,16 @@
       "toastRenameFailed": "Could not rename field.",
       "toastDeleteFailed": "Could not delete field.",
       "toastDeleted": "Deleted \"{name}\"."
+    },
+    "marketing": {
+      "title": "Marketing messages",
+      "allowed": "May be sent",
+      "failed": "The change was not saved. Please try again.",
+      "stopped": {
+        "contact": "Asked to stop in a message, {date}",
+        "whatsapp": "Stopped in WhatsApp, {date}",
+        "team": "Marked by your team, {date}"
+      }
     }
   },
   "Pipelines": {
@@ -1010,7 +1020,8 @@
       "pausedBalance": "The message balance ran out. {count} people are still waiting. Add balance, then continue.",
       "interrupted": "Sending was cut off. The message may or may not have arrived.",
       "noPhone": "No valid phone number",
-      "pausedPlan": "The plan of your business is not active. {count} people are still waiting. Choose a plan in Settings, then continue."
+      "pausedPlan": "The plan of your business is not active. {count} people are still waiting. Choose a plan in Settings, then continue.",
+      "stopped": "Asked not to get marketing messages"
     },
     "new": {
       "title": "New Broadcast",
@@ -1909,7 +1920,8 @@
         "Marketing": "Marketing",
         "Utility": "Utility",
         "Authentication": "Authentication"
-      }
+      },
+      "stopHint": "For example: “Reply STOP to opt out”. Whoever answers that gets no more marketing messages. Many countries require a way to opt out in every advertising message."
     },
     "roles": {
       "admin": "Admin",
@@ -1998,7 +2010,8 @@
       "inbox": "Inbox",
       "members": "Team members",
       "api": "API keys",
-      "billing": "Plan and balance"
+      "billing": "Plan and balance",
+      "conversions": "Results to Meta"
     },
     "groups": {
       "account": "Account",
@@ -2267,6 +2280,64 @@
       "textPlaceholder": "The message text to insert",
       "cancel": "Cancel",
       "save": "Save"
+    },
+    "conversions": {
+      "title": "Results to Meta",
+      "description": "For contacts who wrote after clicking an ad on Facebook or Instagram: tell Meta which of them became a lead and which bought, so that your ads reach more people like them.",
+      "state": "Report results to Meta",
+      "on": "On. Meta gets the results of contacts who came from your ads.",
+      "off": "Off. Nothing is sent to Meta.",
+      "changed": "You connected a different WhatsApp account. Turn it on again to go on.",
+      "connectFirst": "Connect a WhatsApp number first.",
+      "adminOnly": "Only the owner and managers can change this.",
+      "whenTitle": "What is sent, and when",
+      "when": {
+        "lead": "A deal was opened: a lead",
+        "qualified": "The deal moved past the first stage: a good lead",
+        "purchase": "The deal was won and has a sum: a purchase, with the sum"
+      },
+      "delay": "Each one waits half an hour, so a mistake can be undone first.",
+      "agreeTitle": "Turn on reports to Meta?",
+      "agreeText": "Meta gets the id of the click on the ad, what came of it, and the sum of a sale. Names, phone numbers and messages are not sent. What was sent cannot be taken back.",
+      "agree": "I confirm that our privacy notice says that results of ads are shared with Meta, and that the business is not in health, law, finance, services for children or another sensitive field.",
+      "turnOn": "Turn on",
+      "cancel": "Cancel",
+      "saved": "Saved",
+      "historyTitle": "Last reports",
+      "empty": "Nothing yet. The first report appears after a deal is opened for a contact who came from an ad.",
+      "table": {
+        "contact": "Deal",
+        "event": "Result",
+        "status": "Status",
+        "date": "Date"
+      },
+      "events": {
+        "lead": "Lead",
+        "qualified": "Good lead",
+        "purchase": "Purchase"
+      },
+      "statuses": {
+        "waiting": "Waiting",
+        "sending": "Sending",
+        "sent": "Sent",
+        "failed": "Not accepted",
+        "unknown": "No answer"
+      },
+      "reasons": {
+        "permission": "Meta did not give permission. Connect the number again.",
+        "expired": "The connection to WhatsApp ended. Connect the number again.",
+        "busy": "Meta is busy. We will try again.",
+        "late": "Older than 7 days, so Meta does not take it.",
+        "unreachable": "No answer came from Meta, so it was not sent again.",
+        "other": "Meta did not accept this report."
+      },
+      "errors": {
+        "agree": "Please confirm first",
+        "notConnected": "Connect a WhatsApp number first",
+        "permission": "Meta did not give permission to report results. Connect the number again under WhatsApp, and try again.",
+        "expired": "The connection to WhatsApp ended. Connect the number again under WhatsApp.",
+        "failed": "Meta did not answer as expected. Try again in a few minutes."
+      }
     }
   },
   "SignupPage": {
@@ -2622,7 +2693,8 @@
       "notConfigured": "WhatsApp not configured for this account",
       "dbInsertFailed": "sent to Meta but DB insert failed: {message}",
       "conversationLookupFailed": "conversation lookup failed: {message}",
-      "conversationNotFound": "conversation not found for this account"
+      "conversationNotFound": "conversation not found for this account",
+      "marketingStopped": "This contact asked not to get marketing messages, so a marketing template is not sent to them. If they asked to get them again, you can change it on their card."
     },
     "engine": {
       "needsContact": "{step} needs a contact",
@@ -3092,7 +3164,8 @@
       "kind": "Message",
       "each": "Each",
       "month": "This month",
-      "meta": "Meta charges you its own price for messages separately, to the card you gave Meta. We show both before every broadcast."
+      "meta": "Meta charges you its own price for messages separately, to the card you gave Meta. We show both before every broadcast.",
+      "volume": "Above {count} marketing messages in a calendar month, each one costs {fee}."
     },
     "kinds": {
       "marketing": "Marketing template",
@@ -3360,5 +3433,12 @@
         "stripe_disconnected": "Stripe was disconnected"
       }
     }
+  },
+  "ErrorScreen": {
+    "title": "Something went wrong",
+    "text": "The page did not load as it should. Try again, and if it keeps happening, write to us from the support page.",
+    "retry": "Try again",
+    "home": "Go to home page",
+    "code": "Error code:"
   }
 }

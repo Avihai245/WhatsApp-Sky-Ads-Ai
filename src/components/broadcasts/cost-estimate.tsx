@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useBilling } from '@/hooks/use-billing';
 import { metaPrice } from '@/lib/billing/meta-prices';
-import { MESSAGE_FEES, MICROS, templateKind, usd } from '@/lib/billing/plans';
+import { feesFor, MICROS, templateKind, usd } from '@/lib/billing/plans';
 
 /** What a broadcast costs if everybody gets it: our fee and Meta's price. */
 export function CostEstimate({
@@ -17,7 +17,7 @@ export function CostEstimate({
   const t = useTranslations('Billing.cost');
   const { billing } = useBilling();
   const kind = templateKind(category);
-  const ours = phones.length * MESSAGE_FEES[kind];
+  const ours = feesFor(kind, phones.length);
   const meta = phones.reduce((sum, phone) => sum + metaPrice(phone, kind), 0) * MICROS;
   const short = billing ? ours - billing.availableMicros : 0;
   const rows: [string, number][] = [

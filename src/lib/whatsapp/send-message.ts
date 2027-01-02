@@ -43,6 +43,7 @@ import {
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity';
 import { applyPendingMessageStatuses } from '@/lib/whatsapp/message-status-sync';
 import { assertCanSend, CannotSendError, recordSent } from '@/lib/billing/messages';
+import { getT } from '@/lib/i18n/translate';
 import { templateKind } from '@/lib/billing/plans';
 import type { MessageTemplate } from '@/types';
 import {
@@ -352,6 +353,9 @@ export async function sendMessageToConversation(
     }
     templateRow = resolved.row;
     sendLanguage = resolved.language;
+    if (contact?.marketing_stopped_at && templateKind(templateRow?.category) === 'marketing') {
+      throw new SendMessageError('marketing_stopped', getT('LibErrors')('send.marketingStopped'), 409);
+    }
   }
 
   const attempt = async (phone: string): Promise<string> => {

@@ -20,6 +20,7 @@ export interface EngineContact {
   id: string;
   phone: string | null;
   wa_user_id: string | null;
+  marketing_stopped_at: string | null;
 }
 
 export interface EngineRecipient {
@@ -38,7 +39,7 @@ export async function resolveEngineRecipient(
   // so nobody can send to another tenant's contact.
   const { data: contact, error: contactErr } = await db
     .from('contacts')
-    .select('id, phone, wa_user_id')
+    .select('id, phone, wa_user_id, marketing_stopped_at')
     .eq('id', args.contactId)
     .eq('account_id', args.accountId)
     .maybeSingle();
@@ -71,6 +72,9 @@ export async function sendWithPhoneVariants(
   attempt: (phone: string) => Promise<string>
 ): Promise<string> {
   await assertCanSend(accountId);
+  if (kind === 'marketing' && contact.marketing_stopped_at) {
+    throw new Error(t('send.marketingStopped'));
+  }
   const sanitized = sendTarget.target;
 
   // Sandbox and trunk-0 numbers need variant retries; a BSUID has one form.

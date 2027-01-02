@@ -6,6 +6,7 @@ export const NOT_CUSTOMER_DATA: string[] = ['message_fees', 'plans'];
 export const SERVER_ONLY: string[] = [
   'admin_log',
   'admin_sessions',
+  'ad_clicks',
   'automation_pending_executions',
   'pending_message_statuses',
   'platform_settings',

@@ -50,7 +50,7 @@ export interface SiteText {
     api: string;
     choose: string;
     trial: string;
-    fees: { title: string; text: string; message: string; ours: string; kinds: Record<MessageKind, string>; inbound: string; free: string; meta: string };
+    fees: { title: string; text: string; message: string; ours: string; kinds: Record<MessageKind, string>; volume: (n: number) => string; inbound: string; free: string; meta: string };
     calculator: {
       title: string;
       text: string;

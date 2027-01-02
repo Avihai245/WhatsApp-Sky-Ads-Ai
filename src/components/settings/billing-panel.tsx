@@ -24,6 +24,7 @@ import { useBilling } from '@/hooks/use-billing';
 import { FORMAT_LOCALES, type AppLocale } from '@/i18n/locales';
 import {
   centsToMicros,
+  MARKETING_VOLUME,
   MESSAGE_FEES,
   MESSAGE_KINDS,
   overLimit,
@@ -532,7 +533,13 @@ function Balance({
               })}
             </tbody>
           </table>
-          <p className="mt-3 text-xs text-muted-foreground">{t('fees.meta')}</p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            {t('fees.volume', {
+              count: MARKETING_VOLUME.above.toLocaleString(),
+              fee: usd(MARKETING_VOLUME.micros),
+            })}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">{t('fees.meta')}</p>
         </div>
       </CardContent>
     </Card>

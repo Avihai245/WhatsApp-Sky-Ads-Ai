@@ -40,6 +40,15 @@ export const MESSAGE_FEES: Record<MessageKind, number> = {
   reply: 6_000,
 };
 
+/** Above this many marketing messages in a calendar month, each one costs less. */
+export const MARKETING_VOLUME = { above: 5_000, micros: 15_000 } as const;
+
+/** Our fee for delivering this many messages in one month. */
+export const feesFor = (kind: MessageKind, count: number): number => {
+  const cheaper = kind === 'marketing' ? Math.max(0, count - MARKETING_VOLUME.above) : 0;
+  return (count - cheaper) * MESSAGE_FEES[kind] + cheaper * MARKETING_VOLUME.micros;
+};
+
 export const WELCOME_MICROS = 1_000_000;
 /** What can be added to the balance at once. */
 export const TOPUP_CENTS = [1_000, 2_500, 5_000, 10_000] as const;

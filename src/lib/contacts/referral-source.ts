@@ -73,6 +73,39 @@ export function parseReferral(raw: unknown): ContactReferralSource | null {
   return Object.keys(referral).length > 0 ? referral : null
 }
 
+/**
+ * Keeps the last ad a contact wrote through, to tell Meta what came of it.
+ * Events come in any order, so an older click never replaces a newer one.
+ */
+export async function captureAdClick(
+  db: SupabaseClient,
+  click: { accountId: string; contactId: string; wabaId: string | null | undefined },
+  raw: unknown,
+  metaTimestamp: unknown
+): Promise<void> {
+  const clid = (raw as { ctwa_clid?: unknown } | null)?.ctwa_clid
+  // Whole or not at all: half an id says nothing to Meta.
+  if (!click.wabaId || typeof clid !== 'string' || !/^[\w-]{10,600}$/.test(clid)) return
+  const clickedAt = referralReceivedAt(metaTimestamp)
+  const newer = await db
+    .from('ad_clicks')
+    .select('contact_id')
+    .eq('contact_id', click.contactId)
+    .gt('clicked_at', clickedAt)
+    .maybeSingle()
+  if (newer.data) return
+  const { error } = newer.error
+    ? newer
+    : await db.from('ad_clicks').upsert({
+        contact_id: click.contactId,
+        account_id: click.accountId,
+        clid,
+        waba_id: click.wabaId,
+        clicked_at: clickedAt,
+      })
+  if (error) console.error('[webhook] ad click was not kept:', error.message)
+}
+
 export function referralReceivedAt(metaTimestamp: unknown, now = new Date()): string {
   const seconds = Number(metaTimestamp)
   const received = new Date(seconds * 1000)

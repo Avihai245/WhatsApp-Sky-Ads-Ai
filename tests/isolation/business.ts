@@ -162,6 +162,19 @@ export async function createBusiness(label: string): Promise<Business> {
     contact_id: contact,
     title: marker,
   });
+  await add(
+    'ad_clicks',
+    { contact_id: contact, account_id: accountId, clid: marker, waba_id: marker, clicked_at: new Date().toISOString() },
+    'contact_id',
+  );
+  await add('conversion_settings', { account_id: accountId, waba_id: marker }, 'account_id');
+  await add('conversion_events', {
+    account_id: accountId,
+    deal_id: rows.deals.value,
+    event: 'lead',
+    clid: marker,
+    waba_id: marker,
+  });
   await add('message_templates', {
     ...owned,
     name: marker.replaceAll('-', '_'),

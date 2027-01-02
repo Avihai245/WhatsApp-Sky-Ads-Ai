@@ -151,6 +151,28 @@ describe('delivery', () => {
     });
   });
 
+  it.each([
+    ['Marketing', 2],
+    ['Utility', 3],
+  ])('%s: who asked to stop while it was running', async (category, reached) => {
+    await admin.from('message_templates').delete().eq('account_id', b.accountId).eq('name', 'hello');
+    const template = await admin.from('message_templates').insert({
+      account_id: b.accountId, user_id: b.userId, name: 'hello', language: 'en_US', category, body_text: 'x',
+    });
+    if (template.error) throw template.error;
+    const id = await makeBroadcast(3);
+    const { data } = await admin.from('broadcast_recipients').select('contact_id').eq('broadcast_id', id).limit(1);
+    await admin
+      .from('contacts')
+      .update({ marketing_stopped_at: new Date().toISOString(), marketing_stopped_by: 'contact' })
+      .eq('id', data![0].contact_id);
+    await deliverBroadcast(admin, id);
+    expect(sentTo).toHaveLength(reached);
+    const { rows } = await state(id);
+    expect(rows.filter((r) => r.error_message === 'sky:stopped')).toHaveLength(3 - reached);
+    await admin.from('message_templates').delete().eq('account_id', b.accountId).eq('name', 'hello');
+  });
+
   it('goes on past a person Meta refuses, and sends to them again on request', async () => {
     const id = await makeBroadcast(5);
     let refused = '';

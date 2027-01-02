@@ -11,7 +11,7 @@ import {
   recordOutcome,
   recordSent,
 } from '@/lib/billing/messages';
-import { MESSAGE_FEES, PLANS, type Billing } from '@/lib/billing/plans';
+import { MARKETING_VOLUME, MESSAGE_FEES, PLANS, type Billing } from '@/lib/billing/plans';
 import { APP, type ConnectedStripe } from '@/lib/billing/stripe';
 import { handleStripeEvent } from '@/lib/billing/stripe-sync';
 import { admin, createBusiness, deleteBusiness, type Business } from './business';
@@ -69,6 +69,8 @@ describe('published prices', () => {
       ),
     ).toEqual(PLANS);
     expect(Object.fromEntries(fees.data!.map((f) => [f.kind, f.micros]))).toEqual(MESSAGE_FEES);
+    const marketing = fees.data!.find((f) => f.kind === 'marketing');
+    expect({ above: marketing.volume_above, micros: marketing.volume_micros }).toEqual(MARKETING_VOLUME);
   });
 });
 
@@ -133,6 +135,22 @@ describe('charging for a message', () => {
       ),
     );
     expect(await wallet()).toEqual({ balance_micros: 980_000, held_micros: 0 });
+  });
+
+  it('takes less for marketing messages above 5,000 in a month, and starts over the next month', async () => {
+    const month = `${new Date().toISOString().slice(0, 7)}-01`;
+    const deliver = async (count: number, of = month) => {
+      await setWallet({ balance_micros: 1_000_000, marketing_month: of, marketing_count: count });
+      const id = `wamid.${randomUUID()}`;
+      await recordSent(business.accountId, id, 'marketing');
+      await recordOutcome(business.accountId, id, 'delivered');
+      const { data } = await admin.from('message_charges').select('fee_micros').eq('wamid', id).single();
+      expect(await wallet()).toEqual({ balance_micros: 1_000_000 - data!.fee_micros, held_micros: 0 });
+      return data!.fee_micros;
+    };
+    expect(await deliver(4_999)).toBe(20_000);
+    expect(await deliver(5_000)).toBe(15_000);
+    expect(await deliver(9_000, '2026-01-01')).toBe(20_000);
   });
 
   it('charges when the delivery report comes before our own record', async () => {
