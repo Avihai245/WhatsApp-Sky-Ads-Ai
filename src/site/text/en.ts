@@ -121,7 +121,7 @@ export const en: SiteText = {
       kinds: { marketing: 'Marketing template', utility: 'Utility template', authentication: 'Authentication template', reply: 'Reply in an open conversation' },
       volume: (n) => `Marketing template, above ${n.toLocaleString('en-US')} a month`,
       inbound: 'Message from a customer', free: 'Free',
-      meta: 'Meta charges its own price separately, directly to your business, by the kind of message and the recipient\'s country. Since October 2026 it also charges for replies in an open conversation.',
+      meta: 'Meta charges its own price separately, directly to your business, by the kind of message and the recipient\'s country. Since October 2026 it also charges for replies in an open conversation, after 1,000 free ones each month.',
     },
     calculator: {
       title: 'What will it cost me?',
@@ -130,7 +130,7 @@ export const en: SiteText = {
       countries: [['1', 'United States'], ['44', 'United Kingdom'], ['972', 'Israel'], ['49', 'Germany'], ['33', 'France'], ['34', 'Spain'], ['971', 'United Arab Emirates'], ['55', 'Brazil'], ['91', 'India']],
       kinds: { marketing: 'Marketing messages', utility: 'Utility messages', reply: 'Replies' },
       ours: 'Sky CRM\'s fee', meta: 'Meta\'s price', total: 'Messages per month',
-      note: 'By Meta\'s price list of 1 January 2027, before tax and discounts, and without the subscription. An estimate: Meta sets its own price and updates it.',
+      note: 'By Meta\'s price list of 1 January 2027, before tax and discounts, and without the subscription. The first 1,000 replies a month are free at Meta. An estimate: Meta sets its own price and updates it.',
     },
     faq: {
       title: 'Questions about price',
@@ -159,8 +159,8 @@ export const en: SiteText = {
     report: 'Found a security problem? Write to office@skyadsai.com and we will get back to you soon.',
   },
   guides: { metaTitle: 'Guides: how to work with Sky CRM', metaDescription: 'Short guides: connecting a WhatsApp number, inviting your team, templates, a first broadcast, automations, the AI agent and billing.', title: 'Guides', sub: 'Step by step, in the order most businesses start.' },
-  blog: { metaTitle: 'Blog: WhatsApp for business | Sky CRM', metaDescription: 'What WhatsApp costs a business, when you need a template, what consent means and how to answer fast. Articles with sources.', title: 'WhatsApp for business, made simple', sub: 'Short articles with official sources.' },
-  article: { updated: 'Updated ', contents: 'On this page', next: 'Read next', sources: 'Sources', all: 'All articles', allGuides: 'All guides' },
+  blog: { metaTitle: 'Blog: WhatsApp for business | Sky CRM', metaDescription: 'What WhatsApp costs a business, when you need a template, what consent means and how to answer fast. Articles with sources.', title: 'WhatsApp for business, made simple', sub: 'Guides and answers, with official sources.' },
+  article: { by: 'By Sky Ads Ai', updated: 'Updated ', contents: 'On this page', next: 'Read next', sources: 'Sources', all: 'All articles', allGuides: 'All guides' },
   legal: { group: 'Legal', short: 'In short', original: null, others: 'Other documents' },
   footer: {
     about: 'WhatsApp conversations, customers and sales for business. By Sky Ads Ai.', product: 'Product', learn: 'Learn', account: 'Account', signUp: 'Create an account', contact: 'Contact',

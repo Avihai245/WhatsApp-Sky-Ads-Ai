@@ -9,6 +9,7 @@ import { End } from './home';
 import { headings, Markdown } from './markdown';
 import { PlanCards, Questions } from './parts';
 import { LEGAL_DOCS, sitePath, type LegalDoc } from './paths';
+import { Shot } from './shots';
 import { SITE_TEXT } from './text';
 
 const day = (locale: AppLocale, date: string) =>
@@ -23,6 +24,14 @@ function Title({ title, sub }: { title: string; sub: string }) {
   );
 }
 
+/** The article that goes deeper into a feature. */
+const READ_MORE: Record<string, string> = {
+  inbox: 'one-number-many-agents',
+  contacts: 'whatsapp-crm-guide',
+  broadcasts: 'whatsapp-broadcast-without-blocking',
+  ai: 'whatsapp-bot-for-business',
+};
+
 export function FeaturesPage({ locale }: { locale: AppLocale }) {
   const { features } = SITE_TEXT[locale];
   return (
@@ -34,6 +43,13 @@ export function FeaturesPage({ locale }: { locale: AppLocale }) {
             <div>
               <h2>{group.title}</h2>
               <p>{group.text}</p>
+              {READ_MORE[group.id] && (
+                <p className="feature-more">
+                  <a href={sitePath(locale, `blog/${READ_MORE[group.id]}`)}>
+                    {ARTICLES.find(({ slug }) => slug === READ_MORE[group.id])!.text[locale].title}
+                  </a>
+                </p>
+              )}
             </div>
             <ul>
               {group.items.map((item) => (
@@ -169,6 +185,8 @@ export function ArticlePage({ locale, list, article }: { locale: AppLocale; list
         updated={article.updated}
         body={body}
         sources={article.sources}
+        cover={article.cover}
+        by={list === 'blog'}
       />
       <nav className="site-wrap next" aria-label={t.article.next}>
         <h2>{t.article.next}</h2>
@@ -222,6 +240,8 @@ function Document({
   updated,
   body,
   sources,
+  cover,
+  by = false,
 }: {
   locale: AppLocale;
   title: string;
@@ -230,8 +250,10 @@ function Document({
   updated: string;
   body: string;
   sources?: [string, string][];
+  cover?: Article['cover'];
+  by?: boolean;
 }) {
-  const { article } = SITE_TEXT[locale];
+  const { article, home } = SITE_TEXT[locale];
   const parts = headings(body);
   return (
     <div className="site-wrap document">
@@ -239,6 +261,7 @@ function Document({
         <h1>{title}</h1>
         <p className="document-lead">{lead}</p>
         <p className="site-small">
+          {by && `${article.by} · `}
           {article.updated}
           <time dateTime={updated}>{day(locale, updated)}</time>
           {note && ` · ${note}`}
@@ -257,6 +280,16 @@ function Document({
         </nav>
       )}
       <article className="article">
+        {cover && (
+          <Shot
+            name={cover}
+            locale={locale}
+            alt={home[cover].alt}
+            sizes="(min-width: 1024px) 760px, calc(100vw - 40px)"
+            className="shot article-cover"
+            first
+          />
+        )}
         <Markdown source={body} />
         {sources && (
           <>

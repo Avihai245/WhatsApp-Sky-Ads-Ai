@@ -95,6 +95,9 @@ const COUNTRIES: Record<string, Price> = {
 };
 const OTHER: Price = [0.0604, 0.0077];
 
+/** Replies Meta does not charge for, per number and calendar month. */
+export const META_FREE_REPLIES = 1_000;
+
 /** In dollars. The longest calling code that fits decides. */
 export function metaPrice(phone: string, kind: MessageKind): number {
   const digits = normalizePhone(phone);

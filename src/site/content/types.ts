@@ -10,6 +10,8 @@ export interface ArticleText {
 export interface Article {
   slug: string;
   updated: string;
+  /** A picture of the product above the text. */
+  cover?: 'inbox' | 'broadcast';
   text: Record<AppLocale, ArticleText>;
   sources?: [title: string, url: string][];
 }

@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore, type ComponentProps, type ReactNode } f
 import { Menu, Pause, Play, X } from 'lucide-react';
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, type AppLocale } from '@/i18n/locales';
 import { feesFor, MICROS, usd, type MessageKind } from '@/lib/billing/plans';
-import { metaPrice } from '@/lib/billing/meta-prices';
+import { META_FREE_REPLIES, metaPrice } from '@/lib/billing/meta-prices';
 import type { SiteText } from './text/types';
 
 /** A link into the app or to the other language, which then opens in this one. */
@@ -97,7 +97,8 @@ export function PriceCalculator({ t }: { t: SiteText['pricing']['calculator'] })
   const [counts, setCounts] = useState<Record<string, number>>({ marketing: 500, utility: 200, reply: 800 });
   const [country, setCountry] = useState(t.countries[0][0]);
   const ours = KINDS.reduce((sum, kind) => sum + feesFor(kind, counts[kind]), 0);
-  const meta = KINDS.reduce((sum, kind) => sum + counts[kind] * metaPrice(country, kind), 0) * MICROS;
+  const charged: Record<string, number> = { ...counts, reply: Math.max(0, counts.reply - META_FREE_REPLIES) };
+  const meta = KINDS.reduce((sum, kind) => sum + charged[kind] * metaPrice(country, kind), 0) * MICROS;
   return (
     <div className="glass calculator">
       <div className="grid content-start gap-4">
