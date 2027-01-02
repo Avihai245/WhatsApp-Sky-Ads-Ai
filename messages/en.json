@@ -3604,6 +3604,39 @@
       "delete": "The picture was not deleted. Try again.",
       "download": "The picture was not downloaded. Try again.",
       "notFound": "The picture was not found."
+    },
+    "template": {
+      "open": "WhatsApp template",
+      "title": "WhatsApp template with this picture",
+      "text": "Write the message and send it to Meta for approval.",
+      "message": "The text of the message",
+      "placeholder": "For example: this week only, 20% off the whole new collection. See you soon!",
+      "previewText": "Your text shows here",
+      "greet": "Open with the customer's name",
+      "sampleName": "Dana",
+      "button": "Button (optional)",
+      "buttonPlaceholder": "Our website",
+      "url": "Where the button leads",
+      "language": "Language of the message",
+      "languages": {
+        "he": "Hebrew",
+        "en_US": "English",
+        "ar": "Arabic",
+        "ru": "Russian"
+      },
+      "name": "Template name",
+      "send": "Send for approval",
+      "note": "It is sent as a marketing template. The picture stays in it even if you delete it from the studio.",
+      "preview": "How it will look",
+      "sent": "The template was sent to Meta. Once approved, you can choose it in a new broadcast.",
+      "toTemplates": "To templates",
+      "back": "Back to the studio",
+      "errors": {
+        "empty": "Write the text of the message first.",
+        "fields": "Fields can't go inside the text here. The customer's name has a switch, and other fields are in the template editor in settings.",
+        "button": "A button needs both a text and a link.",
+        "failed": "The template was not sent. You can try again."
+      }
     }
   }
 }

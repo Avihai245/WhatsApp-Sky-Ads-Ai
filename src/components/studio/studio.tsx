@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Coins, ImageIcon, ImagePlus, Loader2, Sparkles, TriangleAlert, X } from 'lucide-react';
+import { Coins, ImageIcon, ImagePlus, Loader2, MessageSquareText, Sparkles, TriangleAlert, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -23,6 +23,7 @@ import {
 import { cn } from '@/lib/utils';
 import { BuyCredits } from './buy-credits';
 import { ImageDialog } from './image-dialog';
+import { TemplateDialog } from './template-dialog';
 
 const IDEAS = ['product', 'sale', 'holiday', 'place'] as const;
 const ASPECT: Record<Shape, string> = {
@@ -60,7 +61,7 @@ interface Source {
 
 export function Studio() {
   const t = useTranslations('Studio');
-  const { canSendMessages } = useAuth();
+  const { canSendMessages, canManageMembers } = useAuth();
   const { billing, refresh } = useBilling();
   const [open, setOpen] = useState<boolean | null>(null);
   const [failed, setFailed] = useState(false);
@@ -74,6 +75,7 @@ export function Studio() {
   const [sending, setSending] = useState(false);
   const [buying, setBuying] = useState(false);
   const [shown, setShown] = useState<string | null>(null);
+  const [templating, setTemplating] = useState<StudioImage | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const form = useRef<HTMLFormElement>(null);
 
@@ -399,17 +401,30 @@ export function Studio() {
               {images.map((image) => (
                 <li key={image.id} className="mb-3 break-inside-avoid sm:mb-4">
                   {image.status === 'ready' ? (
-                    <button
-                      type="button"
-                      onClick={() => setShown(image.id)}
-                      className={cn(
-                        'block w-full overflow-hidden rounded-[18px] bg-muted shadow-[var(--lift)] transition-transform outline-none hover:scale-[1.01] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none',
-                        ASPECT[image.shape],
-                      )}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={image.media_url!} alt={image.prompt} loading="lazy" className="size-full object-cover" />
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setShown(image.id)}
+                        className={cn(
+                          'block w-full overflow-hidden rounded-[18px] bg-muted shadow-[var(--lift)] transition-transform outline-none hover:scale-[1.01] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none',
+                          ASPECT[image.shape],
+                        )}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={image.media_url!} alt={image.prompt} loading="lazy" className="size-full object-cover" />
+                      </button>
+                      {canManageMembers ? (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="mt-1 w-full"
+                          onClick={() => setTemplating(image)}
+                        >
+                          <MessageSquareText aria-hidden />
+                          {t('template.open')}
+                        </Button>
+                      ) : null}
+                    </>
                   ) : image.status === 'working' ? (
                     <div
                       className={cn(
@@ -470,9 +485,14 @@ export function Studio() {
           canChange={canSendMessages}
           onClose={() => setShown(null)}
           onChange={() => change(current)}
+          onTemplate={() => {
+            setShown(null);
+            setTemplating(current);
+          }}
           onDelete={() => remove(current)}
         />
       ) : null}
+      {templating ? <TemplateDialog image={templating} onClose={() => setTemplating(null)} /> : null}
     </div>
   );
 }
