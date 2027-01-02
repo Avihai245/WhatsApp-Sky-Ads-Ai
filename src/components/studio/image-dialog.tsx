@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Download, Loader2, Pencil, Trash2 } from 'lucide-react';
+import { Download, Loader2, MessageSquareText, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -15,12 +15,14 @@ export function ImageDialog({
   canChange,
   onClose,
   onChange,
+  onTemplate,
   onDelete,
 }: {
   image: StudioImage;
   canChange: boolean;
   onClose: () => void;
   onChange: () => void;
+  onTemplate: () => void;
   onDelete: () => Promise<void>;
 }) {
   const t = useTranslations('Studio');
@@ -51,7 +53,13 @@ export function ImageDialog({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image.media_url!} alt={image.prompt} className="mx-auto max-h-[60dvh] rounded-2xl" />
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => void download()} disabled={busy !== null}>
+          {canManageMembers ? (
+            <Button onClick={onTemplate}>
+              <MessageSquareText aria-hidden />
+              {t('template.open')}
+            </Button>
+          ) : null}
+          <Button variant={canManageMembers ? 'outline' : 'default'} onClick={() => void download()} disabled={busy !== null}>
             {busy === 'download' ? <Loader2 className="animate-spin" aria-hidden /> : <Download aria-hidden />}
             {t('download')}
           </Button>
