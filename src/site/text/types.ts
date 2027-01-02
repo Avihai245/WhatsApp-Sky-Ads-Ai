@@ -67,7 +67,7 @@ export interface SiteText {
   security: { metaTitle: string; metaDescription: string; title: string; sub: string; groups: { title: string; items: string[] }[]; report: string };
   guides: { metaTitle: string; metaDescription: string; title: string; sub: string };
   blog: { metaTitle: string; metaDescription: string; title: string; sub: string };
-  article: { updated: string; contents: string; next: string; sources: string; all: string; allGuides: string };
+  article: { by: string; updated: string; contents: string; next: string; sources: string; all: string; allGuides: string };
   legal: { group: string; short: string; original: string | null; others: string };
   footer: { about: string; product: string; learn: string; account: string; signUp: string; contact: string; note: string; language: string };
   notFound: { title: string; text: string; home: string };

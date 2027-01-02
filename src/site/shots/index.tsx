@@ -26,12 +26,15 @@ export function Shot({
   alt,
   sizes,
   className,
+  first = false,
 }: {
   name: keyof typeof SHOTS;
   locale: AppLocale;
   alt: string;
   sizes: string;
   className: string;
+  /** Seen without scrolling. */
+  first?: boolean;
 }) {
   const [full, small] = SHOTS[name][locale];
   return (
@@ -43,7 +46,8 @@ export function Shot({
       width={full.width}
       height={full.height}
       alt={alt}
-      loading="lazy"
+      loading={first ? 'eager' : 'lazy'}
+      fetchPriority={first ? 'high' : undefined}
       decoding="async"
       className={className}
     />

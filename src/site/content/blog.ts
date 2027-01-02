@@ -1,96 +1,18 @@
+import { BOT } from './articles/bot';
+import { SAFE_BROADCAST } from './articles/broadcast';
+import { CRM_GUIDE } from './articles/crm';
+import { PRICES } from './articles/prices';
+import { TEAM_NUMBER } from './articles/team';
 import type { Article } from './types';
 
 const updated = '2027-01-02';
 
 export const ARTICLES: Article[] = [
-  {
-    slug: 'whatsapp-prices-explained',
-    updated,
-    text: {
-      he: {
-        title: 'כמה עולה לשלוח הודעות WhatsApp מעסק, ומה השתנה באוקטובר 2026',
-        description: 'על מה Meta גובה, למה גם תשובות בשיחה פתוחה כבר לא בחינם, ואיך מורידים את החשבון.',
-        body: `
-Meta גובה מעסקים על הודעות שנשלחות דרך השירות העסקי שלה, ה-WhatsApp Business Platform. זה השירות שכל מערכת ניהול שיחות עובדת דרכו. הודעות שכותבים באפליקציה בטלפון נשארות בחינם.
-
-## על מה משלמים
-
-משלמים על כל הודעה **שנמסרה**. המחיר נקבע לפי שני דברים: סוג ההודעה והמדינה של מי שמקבל אותה.
-
-| סוג | מתי משתמשים | מחיר יחסי |
-|---|---|---|
-| שיווק | מבצעים וחדשות | הגבוה ביותר |
-| שירות | עדכון על הזמנה או תור | נמוך |
-| אימות | קוד כניסה | נמוך |
-| תשובה חופשית | שיחה עם לקוח שכתב לך | כמו שירות |
-
-הודעות שלקוחות שולחים אליך לא עולות כלום.
-
-## מה השתנה באוקטובר 2026
-
-עד אז, כשלקוח כתב לעסק אפשר היה לענות לו במשך 24 שעות בלי לשלם ל-Meta. מ-1 באוקטובר 2026 גם התשובות האלה מחויבות, במחיר של הודעת שירות באותה מדינה. גם תבניות שירות שנשלחות בתוך החלון מחויבות עכשיו.
-
-נשאר חריג אחד חשוב: כשהלקוח הגיע מלחיצה על מודעה שפותחת שיחת WhatsApp, נפתח חלון חינם שיכול להימשך עד 7 ימים.
-
-## איך מורידים את החשבון
-
-- **עונים בהודעה אחת מלאה.** ארבע הודעות קצרות עולות פי ארבעה מאחת.
-- **שולחים למי שמתאים.** דיוור ל-300 אנשים שקנו מוצר דומה עדיף על דיוור ל-3,000.
-- **לא מערבבים שיווק בעדכון.** עדכון משלוח עם קופון הופך לתבנית שיווק, והמחיר עולה.
-- **מנקים מספרים שלא עובדים.** לא משלמים על הודעה שלא נמסרה, אבל היא פוגעת באיכות המספר.
-
-## מה גובה המערכת שלך
-
-מעבר ל-Meta, כל ספק גובה בדרך שלו: מנוי, תשלום לכל משתמש, תוספת על כל הודעה, או הכל יחד. לפני שבוחרים, מחשבים חודש אמיתי: כמה הודעות שיווק, כמה עדכונים וכמה תשובות. אצלנו יש [מחשבון](/pricing) שמראה את העמלה שלנו ואת המחיר של Meta בנפרד.
-
-> Meta מעדכנת את המחירים כמה פעמים בשנה. המחיר הקובע הוא המחירון שלה ביום השליחה.
-`,
-      },
-      en: {
-        title: 'What business WhatsApp messages cost, and what changed in October 2026',
-        description: 'What Meta charges for, why replies in an open chat are no longer free, and how to lower the bill.',
-        body: `
-Meta charges businesses for messages sent through its business service, the WhatsApp Business Platform. Every conversation management system works through it. Messages you write in the phone app stay free.
-
-## What you pay for
-
-You pay for each message that is **delivered**. Two things set the price: the type of message and the country of the person who receives it.
-
-| Type | When it is used | Relative price |
-|---|---|---|
-| Marketing | Offers and news | The highest |
-| Utility | An update about an order or appointment | Low |
-| Authentication | A sign-in code | Low |
-| Free-form reply | A chat with a customer who wrote to you | Same as utility |
-
-Messages that customers send you cost nothing.
-
-## What changed in October 2026
-
-Until then, when a customer wrote to a business you could answer for 24 hours without paying Meta. Since 1 October 2026 those answers are charged too, at the utility price for that country. Utility templates sent inside the window are now charged as well.
-
-One important exception remains: when a customer arrives by tapping an ad that opens a WhatsApp chat, a free window opens that can last up to 7 days.
-
-## How to lower the bill
-
-- **Answer in one full message.** Four short messages cost four times as much as one.
-- **Send to people it suits.** A broadcast to 300 people who bought something similar beats one to 3,000.
-- **Do not mix marketing into updates.** A delivery update with a coupon becomes a marketing template, and the price goes up.
-- **Clean out numbers that do not work.** You do not pay for a message that was not delivered, but it hurts your number’s quality.
-
-## What your system charges
-
-On top of Meta, every provider charges in its own way: a subscription, a price per user, an addition to each message, or all of them. Before you choose, work out a real month: how many marketing messages, how many updates and how many replies. Our [calculator](/en/pricing) shows our fee and Meta’s price separately.
-
-> Meta updates its prices several times a year. The price that counts is its price list on the day you send.
-`,
-      },
-    },
-    sources: [
-      ['Meta: Pricing', 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing'],
-      ['Meta: Pricing for non-template messages', 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages'],
-    ],
-  },
+  CRM_GUIDE,
+  PRICES,
+  SAFE_BROADCAST,
+  TEAM_NUMBER,
+  BOT,
   {
     slug: 'whatsapp-consent',
     updated,
