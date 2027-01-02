@@ -9,6 +9,7 @@ const PAGES = [
   ['/admin', 'overview'],
   ['/admin/customers', 'customers'],
   ['/admin/payments', 'payments'],
+  ['/admin/studio', 'studio'],
   ['/admin/support', 'support'],
   ['/admin/security', 'security'],
 ] as const;

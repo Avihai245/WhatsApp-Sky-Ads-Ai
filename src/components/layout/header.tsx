@@ -31,6 +31,7 @@ const pageTitles: Record<string, string> = {
   "/agents": "aiAgents",
   "/settings": "settings",
   "/support": "support",
+  "/studio": "studio",
 };
 
 function getPageTitleKey(pathname: string): string {

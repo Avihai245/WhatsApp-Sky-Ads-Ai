@@ -44,6 +44,14 @@ the future domain first, and correct it if the domain is not connected yet.
 3. Under **Authentication → URL configuration**, set the site URL to the app's
    address and add `<address>/**` to the redirect URLs.
 
+## 3. The image studio
+
+In **/admin/studio**, paste an OpenAI API key. It is stored encrypted in the
+database, so nothing is set in Amplify and no deploy is needed. Until then the
+studio says it is not open. Prices are in `src/lib/studio/prices.ts` and in the
+tables `credit_packs` and `image_prices`; the same page shows what the pictures
+really cost.
+
 ## Checking that it works
 
 ```sql

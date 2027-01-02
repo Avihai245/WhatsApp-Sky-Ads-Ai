@@ -23,6 +23,11 @@ export async function downloadMediaMessage(message: Message): Promise<void> {
   const url = message.media_url;
   if (!url) throw new Error(t("media.noAttachment"));
 
+  await saveMedia(url, (blob) => mediaFilename(message, blob.type));
+}
+
+/** Saves a file of ours under a name made from its content. */
+export async function saveMedia(url: string, nameOf: (blob: Blob) => string): Promise<void> {
   let blob: Blob;
   try {
     blob = await loadMediaBlob(url);
@@ -43,7 +48,7 @@ export async function downloadMediaMessage(message: Message): Promise<void> {
   try {
     clickAnchor({
       href: objectUrl,
-      download: mediaFilename(message, blob.type),
+      download: nameOf(blob),
     });
   } finally {
     // Revoking in the same tick can cancel the download in Safari; a beat

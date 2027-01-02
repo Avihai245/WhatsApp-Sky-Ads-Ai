@@ -86,6 +86,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
                 ? [[t('periodEnd'), date(billing.periodEnd)] as [string, string]]
                 : []),
               [t('balance'), money(a.balance_micros)],
+              [t('credits'), format.number(billing.credits)],
               [t('messages'), format.number(a.messages)],
               [t('contacts'), format.number(a.contacts)],
               [t('phone'), a.phone ? <bdi dir="ltr">{a.phone}</bdi> : t('noPhone')],
@@ -111,6 +112,23 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
               </div>
               <SubmitButton variant="outline" className="self-start">
                 {t('credit')}
+              </SubmitButton>
+            </ActionForm>
+            <ActionForm action={changeAccount}>
+              {hidden('credits')}
+              <input type="hidden" name="ref" value={randomUUID()} />
+              <div className="grid gap-3 sm:grid-cols-[8rem_1fr]">
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="credits">{t('creditsAmount')}</Label>
+                  <Input id="credits" name="amount" type="number" step="1" min="-10000" max="10000" required dir="ltr" />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="credits-note">{t('note')}</Label>
+                  <Input id="credits-note" name="note" required minLength={3} maxLength={300} />
+                </div>
+              </div>
+              <SubmitButton variant="outline" className="self-start">
+                {t('changeCredits')}
               </SubmitButton>
             </ActionForm>
             {!a.paying && (

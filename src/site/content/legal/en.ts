@@ -75,8 +75,9 @@ You can connect an API key, a webhook or another system. You are responsible for
 - We charge a fee for every message that is delivered, as shown on the [pricing page](/en/pricing). It comes from a balance that you load in advance. Where a lower price applies above a monthly quantity, the month is counted in UTC and the lower price is applied when the message is delivered. The fee is set aside when a message is sent and returns to the balance if the message is not delivered.
 - When the balance is empty, sending stops until you add to it. Messages from customers still arrive.
 - **Automatic top-up is off until you turn it on.** Once it is on, your card is charged for the amount you chose each time the balance falls below the level you chose. You get a receipt for every charge and can turn it off at any time under “Plan and balance”.
-- The balance does not expire while your account is open. It is not a bank account or electronic money: it pays only for our message fees, and cannot be transferred or exchanged for cash, except where the [Cancellation and Refund Policy](/en/cancellation) or the law gives you a refund.
-- A balance that we gave as a gift is never refunded.
+- The balance does not expire while your account is open. It is not a bank account or electronic money: it pays only for our message fees and for image credits, and cannot be transferred or exchanged for cash, except where the [Cancellation and Refund Policy](/en/cancellation) or the law gives you a refund.
+- **Image credits** are bought from the balance, at the price shown before you buy. The number of credits for each picture is shown before you create it, and they return if the picture is not made. A picture that was made but is not to your taste is not refunded. Credits do not expire while your account is open and cannot be transferred. For refunds, credits you bought and did not use are part of the unused balance.
+- A balance or credits that we gave as a gift are never refunded.
 
 ## Trial and beta features {#free}
 
@@ -222,11 +223,13 @@ When a business connects its number, Meta gives us access to its WhatsApp Busine
 
 An AI agent runs only if the business turned it on, with its own key from a provider it chose. Then the text of the conversation, and what the business wrote for the agent, is sent to that provider in order to write an answer. The provider handles it under its agreement with the business. We do not send conversations to any AI provider of our own.
 
+**The image studio** works differently. When a team member creates a picture, we send OpenAI, a company in the United States, the description they wrote, the picture they chose to start from, and a scrambled id of the user that serves to prevent misuse. We do not add conversations or contacts. The picture that was made is kept with us until it is deleted. Do not include personal information that you are not allowed to send.
+
 ## Who receives information {#sharing}
 
 - **The business and its team,** for conversations and contacts, according to the permissions it gave.
 - **Meta,** to deliver messages on WhatsApp. It handles them under its own terms and privacy policy. If the business turned on reporting the results of ads, it also receives what is described in [Information from Meta](/en/privacy#meta).
-- **Providers that run the service for us,** by category: servers and storage, database, email delivery and network security. For security reasons we do not publish their names. Write to office@skyadsai.com and we will tell you which of them received your information.
+- **Providers that run the service for us,** by category: servers and storage, database, email delivery, network security and creating pictures with AI. For security reasons we do not publish their names. Write to office@skyadsai.com and we will tell you which of them received your information.
 - **Stripe,** for card payments. It also uses information under its own privacy policy.
 - **Systems the business connects,** such as an AI provider, an API key or a webhook: they receive what the business set up for them.
 - **Authorities and courts,** if a law or a valid order requires it, or if it is needed to protect rights, safety or property. We check that a request is lawful, disclose only what is required, and tell the business concerned unless the law forbids it.
@@ -365,7 +368,7 @@ The customer is the controller, “business” or database controller, or a proc
 
 ## Subprocessors {#subprocessors}
 
-The customer gives general permission to use providers in these categories: servers and storage, database, email delivery and network security. For security reasons the list of their names, tasks and countries is not published. The list in force when the customer accepts these terms is part of this agreement. The account’s owner, or a business considering the service, can get it before accepting and at any time by writing to office@skyadsai.com. We send it within 5 business days. The list is our confidential information. The customer may show it to its advisers and auditors, to a business it processes the data for, and to any person or authority the law entitles to see it. We will email the account’s owner at least 14 days before a new or replacement provider handles customer data, and say who it is, what it does and in which country. If security or availability needs a faster replacement, we give as much notice as we can before the change, and the customer can still object. A customer who objects on reasonable data protection grounds within that time can end the agreement and receive a refund for the unused period. We bind these providers in writing to the same data protection duties as in this agreement and are responsible to the customer for what they do with customer data.
+The customer gives general permission to use providers in these categories: servers and storage, database, email delivery, network security and creating pictures with AI. For security reasons the list of their names, tasks and countries is not published. The list in force when the customer accepts these terms is part of this agreement. The account’s owner, or a business considering the service, can get it before accepting and at any time by writing to office@skyadsai.com. We send it within 5 business days. The list is our confidential information. The customer may show it to its advisers and auditors, to a business it processes the data for, and to any person or authority the law entitles to see it. We will email the account’s owner at least 14 days before a new or replacement provider handles customer data, and say who it is, what it does and in which country. If security or availability needs a faster replacement, we give as much notice as we can before the change, and the customer can still object. A customer who objects on reasonable data protection grounds within that time can end the agreement and receive a refund for the unused period. We bind these providers in writing to the same data protection duties as in this agreement and are responsible to the customer for what they do with customer data.
 
 ## International transfers {#transfers}
 

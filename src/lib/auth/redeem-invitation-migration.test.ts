@@ -17,6 +17,8 @@ const tablesWithoutDomainData = new Set([
   // Made with every account. Money shows up in payments.
   "wallets",
   "wallet_entries",
+  // Also made with every account. Their use shows up in studio_images.
+  "credit_entries",
   // A question to us does not keep a person in an account they leave.
   "support_tickets",
   // Only with a contact, a deal and a connected number, which are checked.

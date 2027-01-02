@@ -1,3 +1,5 @@
+import { centsToMicros, usd } from '@/lib/billing/plans';
+import { CREDIT_PACKS, IMAGE_CREDITS, SOURCE_CREDITS, WELCOME_CREDITS } from '@/lib/studio/prices';
 import type { SiteText } from './types';
 
 export const en: SiteText = {
@@ -97,6 +99,7 @@ export const en: SiteText = {
       { id: 'automations', title: 'Automations', text: 'When something happens on WhatsApp, the system acts by itself.', items: ['Start on a first message, a keyword, a button, a tag or a fixed time', 'Steps: send, tag, assign, open a deal, wait and check conditions', 'Ready templates to start from', 'A log of what happened each time'] },
       { id: 'flows', title: 'Flows', text: 'A conversation with buttons that leads the customer to an answer or to the right person. On Pro and Business.', items: ['Build the steps visually', 'Welcome menus, common questions and sorting', 'Collect details onto the customer card', 'Hand over to a person at any step'] },
       { id: 'ai', title: 'AI agent', text: 'Answers from what your business knows, and stops when a person is needed. On Pro and Business.', items: ['A knowledge base you write yourself', 'Drafts for your staff, or automatic answers', 'Hands over with a summary of the conversation', 'A test page before it talks to customers', 'Works with your own key at OpenAI, Anthropic or a compatible provider'] },
+      { id: 'studio', title: 'Image studio', text: 'Describe it in words, and get a picture for a broadcast, a status or an ad. On every plan, paid with credits.', items: ['Square, tall or wide', 'Change a picture you have, such as the background of a product', 'Three quality levels, with the price shown before you create', 'A picture that was not made costs nothing', 'All the pictures of the business in one place'] },
       { id: 'team', title: 'Team and permissions', text: 'Everyone sees and does only what they should.', items: ['Four roles: owner, admin, agent and viewer', 'Invite with a link', 'See who is online', 'Each person chooses Hebrew or English, light or dark'] },
       { id: 'api', title: 'API and webhooks', text: 'Connect other systems. On Business.', items: ['Send and read messages and contacts', 'Keys with permissions, which you can revoke', 'Signed webhooks for messages and delivery'] },
     ],
@@ -137,6 +140,7 @@ export const en: SiteText = {
       items: [
         ['How does the balance work?', 'You add $10, $25, $50 or $100. Each delivered message takes its fee off. You can turn on automatic top-up for when it runs low, and turn it off any time.'],
         ['What happens when it runs out?', 'Sending stops until you add to it. A broadcast in progress pauses and continues from the same place. Messages from customers keep arriving.'],
+        ['What do pictures in the studio cost?', `A picture takes ${IMAGE_CREDITS.fast}, ${IMAGE_CREDITS.standard} or ${IMAGE_CREDITS.best} credits, by quality, and ${SOURCE_CREDITS} more when it starts from a picture you have. ${CREDIT_PACKS[0].credits} credits cost ${usd(centsToMicros(CREDIT_PACKS[0].cents))}, and larger packs cost less. They are paid from the balance, and a new business gets ${WELCOME_CREDITS} credits as a gift.`],
         ['Can I change plans?', 'Yes, any time. Moving up, you pay only the difference for the rest of the month. Moving down, what you did not use comes off the next charge.'],
         ['Who counts as a team member?', 'Everyone who can sign in, including the owner.'],
         ['Is there a setup fee or a commitment?', 'No.'],

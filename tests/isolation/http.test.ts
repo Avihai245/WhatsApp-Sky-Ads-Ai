@@ -98,6 +98,7 @@ const cases: Case[] = [
     body: () => ({ title: 'taken', kind: 'text', content_text: 'taken' }),
   }),
   id('quick-replies/[id]', 'quick_replies', 'DELETE', { control: false }),
+  id('studio/[id]', 'studio_images', 'DELETE', { control: false }),
   id('contacts/[id]/tags', 'contacts', 'POST', {
     body: (owner) => ({ tag_id: owner.rows.tags.value }),
   }),

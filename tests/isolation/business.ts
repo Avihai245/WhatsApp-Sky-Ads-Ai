@@ -110,6 +110,17 @@ export async function createBusiness(label: string): Promise<Business> {
     amount_micros: 0,
     ref: marker,
   });
+  await add('credit_entries', { account_id: accountId, kind: 'adjustment', amount: 0, ref: marker, note: marker });
+  await add('studio_images', {
+    ...made,
+    id: randomUUID(),
+    prompt: marker,
+    shape: 'square',
+    quality: 'fast',
+    credits: 1,
+    status: 'failed',
+    problem: 'failed',
+  });
   await add(
     'message_charges',
     { account_id: accountId, wamid: `wamid.charge.${marker}`, kind: 'reply' },

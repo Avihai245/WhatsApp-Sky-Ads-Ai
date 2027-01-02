@@ -77,6 +77,8 @@ export interface Billing {
   pastDueSince: string | null;
   availableMicros: number;
   heldMicros: number;
+  /** For the image studio. */
+  credits: number;
   autoRefill: boolean;
   refillBelowMicros: number;
   refillCents: number;
