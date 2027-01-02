@@ -1,5 +1,4 @@
 import { NextResponse, after } from 'next/server'
-import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
@@ -10,86 +9,20 @@ import { supabaseAdmin } from '@/lib/flows/admin-client'
 
 export const maxDuration = 60
 
-// GET - Webhook verification
-export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url)
-    const mode = searchParams.get('hub.mode')
-    const challenge = searchParams.get('hub.challenge')
-    const verifyToken = searchParams.get('hub.verify_token')
-
-    if (mode !== 'subscribe' || !challenge || !verifyToken) {
-      return NextResponse.json(
-        { error: 'Missing verification parameters' },
-        { status: 400 }
-      )
-    }
-
-    // Fetch all whatsapp configs to check verify tokens
-    const { data: configs, error: configError } = await supabaseAdmin()
-      .from('whatsapp_config')
-      .select('id, verify_token')
-
-    if (configError || !configs) {
-      console.error('Error fetching configs for verification:', configError)
-      return NextResponse.json(
-        { error: 'Verification failed' },
-        { status: 403 }
-      )
-    }
-
-    // Check if any config's verify_token matches. Also collect the
-    // matching row so we can opportunistically upgrade its token to
-    // GCM if it was still in the legacy CBC format.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let matchedConfig: any = null
-    for (const config of configs) {
-      if (!config.verify_token) continue
-      try {
-        if (verifyTokenMatches(decrypt(config.verify_token), verifyToken)) {
-          matchedConfig = config
-          break
-        }
-      } catch {
-        // Malformed / wrong-key token row — skip it and keep checking.
-      }
-    }
-
-    if (matchedConfig) {
-      // Fire-and-forget GCM upgrade. Safe to run on every subscribe
-      // since it's a no-op once the column is already GCM.
-      if (isLegacyFormat(matchedConfig.verify_token)) {
-        void supabaseAdmin()
-          .from('whatsapp_config')
-          .update({ verify_token: encrypt(verifyToken) })
-          .eq('id', matchedConfig.id)
-          .then(({ error }: { error: unknown }) => {
-            if (error) {
-              console.warn(
-                '[webhook] verify_token GCM upgrade failed:',
-                (error as { message?: string })?.message ?? error,
-              )
-            }
-          })
-      }
-      // Return challenge as plain text
-      return new Response(challenge, {
-        status: 200,
-        headers: { 'Content-Type': 'text/plain' },
-      })
-    }
-
-    return NextResponse.json(
-      { error: 'Verification token mismatch' },
-      { status: 403 }
-    )
-  } catch (error) {
-    console.error('Error in webhook GET verification:', error)
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    )
+/** Meta checks the address once, when it is entered in the app's settings. */
+export function GET(request: Request) {
+  const params = new URL(request.url).searchParams
+  const expected = process.env.META_WEBHOOK_VERIFY_TOKEN
+  const challenge = params.get('hub.challenge')
+  if (
+    !expected ||
+    !challenge ||
+    params.get('hub.mode') !== 'subscribe' ||
+    !verifyTokenMatches(expected, params.get('hub.verify_token') ?? '')
+  ) {
+    return NextResponse.json({ error: 'Verification failed' }, { status: 403 })
   }
+  return new Response(challenge, { headers: { 'Content-Type': 'text/plain' } })
 }
 
 // POST - Receive messages

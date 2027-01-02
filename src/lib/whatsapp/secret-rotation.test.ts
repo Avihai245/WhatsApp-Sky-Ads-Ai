@@ -101,9 +101,9 @@ const whatsappTable = ENCRYPTED_COLUMNS[0]
 
 function whatsappRows(): Row[] {
   return [
-    { id: 'a', account_id: 'acc-1', access_token: 'old-a', verify_token: null },
-    { id: 'b', account_id: 'acc-2', access_token: 'new:b', verify_token: 'old-vb' },
-    { id: 'c', account_id: 'acc-3', access_token: 'broken-c', verify_token: 'new:vc' },
+    { id: 'a', account_id: 'acc-1', access_token: 'old-a', two_step_pin: null },
+    { id: 'b', account_id: 'acc-2', access_token: 'new:b', two_step_pin: 'old-vb' },
+    { id: 'c', account_id: 'acc-3', access_token: 'broken-c', two_step_pin: 'new:vc' },
   ]
 }
 
@@ -136,19 +136,19 @@ describe('parseRotationArgs', () => {
 describe('planning', () => {
   it('covers every encrypted column the app writes', () => {
     expect(ENCRYPTED_COLUMNS.map(({ table, columns }) => `${table}:${columns.join(',')}`)).toEqual([
-      'whatsapp_config:access_token,verify_token',
+      'whatsapp_config:access_token,two_step_pin',
       'ai_configs:api_key,embeddings_api_key',
       'webhook_endpoints:secret',
     ])
   })
 
   it('selects the id, the account and the encrypted columns only', () => {
-    expect(selectColumns(whatsappTable)).toBe('id, account_id, access_token, verify_token')
+    expect(selectColumns(whatsappTable)).toBe('id, account_id, access_token, two_step_pin')
   })
 
   it('ignores null and empty columns when reading a row', () => {
     const row = toEncryptedRow(
-      { id: 'a', account_id: 'acc', access_token: 'x', verify_token: null },
+      { id: 'a', account_id: 'acc', access_token: 'x', two_step_pin: null },
       whatsappTable.columns,
     )
     expect(row && [...row.values.keys()]).toEqual(['access_token'])
@@ -158,12 +158,12 @@ describe('planning', () => {
 
   it('splits a row into current and stale columns', () => {
     const row = toEncryptedRow(
-      { id: 'a', account_id: 'acc', access_token: 'new:x', verify_token: 'old' },
+      { id: 'a', account_id: 'acc', access_token: 'new:x', two_step_pin: 'old' },
       whatsappTable.columns,
     )
     expect(row && planRowRotation(row, isStale)).toEqual({
       current: ['access_token'],
-      stale: ['verify_token'],
+      stale: ['two_step_pin'],
     })
   })
 
@@ -194,7 +194,7 @@ describe('rotateTable', () => {
 
     expect(result.counts).toEqual({ scanned: 5, current: 2, rotated: 2, failed: 1, conflicts: 0 })
     expect(result.failures).toEqual([{ table: 'whatsapp_config', id: 'c', column: 'access_token' }])
-    expect(tables.whatsapp_config.map((row) => [row.access_token, row.verify_token])).toEqual([
+    expect(tables.whatsapp_config.map((row) => [row.access_token, row.two_step_pin])).toEqual([
       ['new:old-a', null],
       ['new:b', 'new:old-vb'],
       ['broken-c', 'new:vc'],
@@ -220,7 +220,7 @@ describe('rotateTable', () => {
   })
 
   it('counts a conflict when the value changed between read and write', async () => {
-    const tables = { whatsapp_config: [{ id: 'a', account_id: 'acc-1', access_token: 'old-a', verify_token: null }] }
+    const tables = { whatsapp_config: [{ id: 'a', account_id: 'acc-1', access_token: 'old-a', two_step_pin: null }] }
     const fake = createFakeDb(tables)
     const racing: RotationDeps = {
       ...deps(fake.db),

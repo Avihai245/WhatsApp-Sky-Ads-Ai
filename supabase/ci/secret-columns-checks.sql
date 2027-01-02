@@ -6,7 +6,7 @@ BEGIN
   FOR secret IN
     SELECT * FROM (VALUES
       ('whatsapp_config', 'access_token'),
-      ('whatsapp_config', 'verify_token'),
+      ('whatsapp_config', 'two_step_pin'),
       ('whatsapp_config', 'app_secret_binding'),
       ('ai_configs', 'api_key'),
       ('ai_configs', 'embeddings_api_key'),
@@ -53,7 +53,7 @@ SELECT set_config(
   true
 );
 
-INSERT INTO public.whatsapp_config (account_id, user_id, phone_number_id, waba_id, access_token, verify_token, status)
+INSERT INTO public.whatsapp_config (account_id, user_id, phone_number_id, waba_id, access_token, two_step_pin, status)
 VALUES (
   current_setting('ci.account')::UUID,
   'c0000000-0000-4000-8000-000000000031',

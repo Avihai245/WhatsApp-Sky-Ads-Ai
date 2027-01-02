@@ -55,10 +55,8 @@ interface MetaErrorResponse {
  *
  * `message` stays what it always was (Meta's `error.message`, or the
  * caller's fallback when the body wasn't JSON) so every existing
- * `err.message` consumer keeps working. The extra fields are what
- * `meta-error-explain.ts` needs to say *why* a call failed and which
- * setting to check — and what a user has to quote to Meta support
- * (`fbtrace_id`). Issue #505.
+ * `err.message` consumer keeps working. `connect-error.ts` turns the
+ * code into words a person can act on.
  */
 export class MetaApiError extends Error {
   readonly code: number | null
@@ -304,6 +302,20 @@ export async function registerPhoneNumber(
   throw error
 }
 
+/** Turns the code from Meta's connection window into the business's own token. */
+export async function exchangeSignupCode(code: string): Promise<string> {
+  const params = new URLSearchParams({
+    client_id: process.env.META_APP_ID ?? '',
+    client_secret: (process.env.META_APP_SECRET ?? '').split(',')[0].trim(),
+    code,
+  })
+  const response = await fetch(`${META_API_BASE}/oauth/access_token?${params}`)
+  if (!response.ok) await throwMetaError(response, `Meta API error: ${response.status}`)
+  const { access_token } = (await response.json()) as { access_token?: string }
+  if (!access_token) throw new MetaApiError('Meta returned no token', { httpStatus: 502 })
+  return access_token
+}
+
 export interface SubscribeWabaToAppArgs {
   wabaId: string
   accessToken: string
@@ -325,6 +337,15 @@ export async function subscribeWabaToApp(
   if (!response.ok) {
     await throwMetaError(response, `Meta API error: ${response.status}`)
   }
+}
+
+/** Stops the events of a business that disconnects. */
+export async function unsubscribeWabaFromApp(args: SubscribeWabaToAppArgs): Promise<void> {
+  const response = await fetch(`${META_API_BASE}/${args.wabaId}/subscribed_apps`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${args.accessToken}` },
+  })
+  if (!response.ok) await throwMetaError(response, `Meta API error: ${response.status}`)
 }
 
 export interface ListWabaPhoneNumbersArgs {
@@ -370,39 +391,6 @@ export async function listWabaPhoneNumbers(
     url = data.paging?.next
   }
   return out
-}
-
-export interface GetSubscribedAppsArgs {
-  wabaId: string
-  accessToken: string
-}
-
-export interface SubscribedApp {
-  whatsapp_business_api_data?: {
-    id?: string
-    name?: string
-    link?: string
-  }
-}
-
-/**
- * Diagnostic — fetch the list of apps currently subscribed to this
- * WABA. The UI uses this to confirm OUR app is in the list when
- * the user clicks Verify Registration.
- */
-export async function getSubscribedApps(
-  args: GetSubscribedAppsArgs
-): Promise<SubscribedApp[]> {
-  const { wabaId, accessToken } = args
-  const url = `${META_API_BASE}/${wabaId}/subscribed_apps`
-  const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = (await response.json()) as { data?: SubscribedApp[] }
-  return data.data ?? []
 }
 
 // ============================================================

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  getSubscribedApps,
   registerPhoneNumber,
   subscribeWabaToApp,
 } from './meta-api';
@@ -127,56 +126,5 @@ describe('subscribeWabaToApp', () => {
     await expect(
       subscribeWabaToApp({ wabaId: 'WABA_1', accessToken: 'tok' }),
     ).rejects.toThrow(/Insufficient permissions/);
-  });
-});
-
-describe('getSubscribedApps', () => {
-  let fetchMock: ReturnType<typeof vi.fn>;
-  beforeEach(() => {
-    fetchMock = vi.fn();
-    vi.stubGlobal('fetch', fetchMock);
-  });
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  it('returns the list of subscribed apps', async () => {
-    fetchMock.mockResolvedValueOnce(
-      okResponse({
-        data: [
-          {
-            whatsapp_business_api_data: {
-              id: 'APP1',
-              name: 'wacrm',
-              link: 'https://example.com/app',
-            },
-          },
-        ],
-      }),
-    );
-    const apps = await getSubscribedApps({
-      wabaId: 'WABA_1',
-      accessToken: 'tok',
-    });
-    expect(apps).toHaveLength(1);
-    expect(apps[0].whatsapp_business_api_data?.name).toBe('wacrm');
-  });
-
-  it('returns empty array when Meta returns no data field', async () => {
-    fetchMock.mockResolvedValueOnce(okResponse({}));
-    const apps = await getSubscribedApps({
-      wabaId: 'WABA_1',
-      accessToken: 'tok',
-    });
-    expect(apps).toEqual([]);
-  });
-
-  it('throws on non-OK', async () => {
-    fetchMock.mockResolvedValueOnce(
-      errorResponse(401, { error: { message: 'Invalid OAuth token' } }),
-    );
-    await expect(
-      getSubscribedApps({ wabaId: 'WABA_1', accessToken: 'tok' }),
-    ).rejects.toThrow(/Invalid OAuth token/);
   });
 });

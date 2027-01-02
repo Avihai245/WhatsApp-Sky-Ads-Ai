@@ -19,7 +19,7 @@ Frankfurt (`eu-central-1`).
    | `SUPABASE_SERVICE_ROLE_KEY` | The same page, the secret key |
    | `ENCRYPTION_KEY` | `openssl rand -hex 32`. Keep a copy: without it, saved WhatsApp tokens cannot be read |
    | `JOBS_SECRET` | `openssl rand -hex 32` |
-   | `META_APP_ID`, `META_APP_SECRET` | Meta for Developers → App settings → Basic |
+   | `META_APP_ID`, `META_APP_SECRET`, `META_SIGNUP_CONFIG_ID`, `META_WEBHOOK_VERIFY_TOKEN` | See `docs/meta.md` |
 
 4. Deploy. A missing required variable stops the build and names it. After
    changing a variable, run **Redeploy this version**: variables are read

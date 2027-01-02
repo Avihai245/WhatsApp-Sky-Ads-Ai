@@ -304,15 +304,10 @@ export interface WhatsAppConfig {
   waba_id?: string;
   status: 'connected' | 'disconnected';
   connected_at?: string;
-  /**
-   * Set when POST /{phone_number_id}/register last succeeded. NULL
-   * means the number was saved but never actually subscribed for
-   * webhooks on Meta's side — inbound events will be silently lost.
-   */
   registered_at?: string;
   /** Set when POST /{waba_id}/subscribed_apps last succeeded. */
   subscribed_apps_at?: string;
-  /** Last error from /register; cleared on success. */
+  /** Why the number does not work, as a code (connect-error.ts). */
   last_registration_error?: string;
   /**
    * When true (the default), the inbound webhook copies received media

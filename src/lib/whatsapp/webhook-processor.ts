@@ -136,6 +136,8 @@ interface WhatsAppWebhookEntry {
         parent_user_id?: string
       }>
       messages?: WhatsAppMessage[]
+      /** Sent from the WhatsApp Business app on the owner's phone. */
+      message_echoes?: Array<WhatsAppMessage & { to: string }>
       statuses?: Array<{
         id: string
         status: string
@@ -152,6 +154,85 @@ interface WhatsAppWebhookEntry {
     }
     field: string
   }>
+}
+
+/** A business removed our app inside Meta: nothing can be sent for it any more. */
+async function handleAccountUpdate(
+  wabaId: string,
+  value: { event?: string },
+  signer: WebhookSigner
+) {
+  if (value.event !== 'PARTNER_REMOVED' && value.event !== 'PARTNER_APP_UNINSTALLED') return
+  const { data: configs } = await supabaseAdmin()
+    .from('whatsapp_config')
+    .select('*')
+    .eq('waba_id', wabaId)
+  for (const config of configs ?? []) {
+    if (!(await isSignedByAccountApp(supabaseAdmin(), config, signer))) continue
+    await supabaseAdmin()
+      .from('whatsapp_config')
+      .update({ status: 'disconnected', last_registration_error: 'removed' })
+      .eq('id', config.id)
+  }
+}
+
+/**
+ * Messages the owner wrote in the WhatsApp Business app, for numbers used in
+ * both places, so that the conversation here is complete.
+ */
+async function handlePhoneAppMessages(
+  echoes: Array<WhatsAppMessage & { to: string }>,
+  phoneNumberId: string | undefined,
+  signer: WebhookSigner
+) {
+  const { data: configs } = await supabaseAdmin()
+    .from('whatsapp_config')
+    .select('*')
+    .eq('phone_number_id', phoneNumberId)
+  const config = configs?.[0]
+  if (!config || !(await isSignedByAccountApp(supabaseAdmin(), config, signer))) return
+  const accessToken = decrypt(config.access_token)
+
+  for (const echo of echoes) {
+    if (!['text', 'image', 'video', 'document', 'audio', 'sticker', 'location'].includes(echo.type)) continue
+    const found = await findOrCreateContact(
+      config.account_id,
+      config.user_id,
+      resolveInboundIdentity({ ...echo, from: echo.to }, undefined)
+    )
+    if (!found) continue
+    const thread = await findOrCreateConversation(config.account_id, config.user_id, found.contact.id)
+    if (!thread) continue
+    const { contentText, mediaUrl, mediaType } = await parseMessageContent(
+      echo,
+      accessToken,
+      config.mirror_inbound_media ? { accountId: config.account_id } : null
+    )
+    const sentAt = new Date(parseInt(echo.timestamp) * 1000).toISOString()
+    const { data: inserted, error } = await supabaseAdmin()
+      .from('messages')
+      .upsert(
+        {
+          conversation_id: thread.conversation.id,
+          sender_type: 'agent',
+          content_type: echo.type === 'sticker' ? 'image' : echo.type,
+          content_text: contentText,
+          media_url: mediaUrl,
+          media_type: mediaType,
+          message_id: echo.id,
+          status: 'sent',
+          created_at: sentAt,
+        },
+        { onConflict: 'conversation_id,message_id', ignoreDuplicates: true }
+      )
+      .select('id')
+    if (error) throw error
+    if (!inserted?.length) continue
+    await supabaseAdmin()
+      .from('conversations')
+      .update({ last_message_text: contentText || `[${echo.type}]`, last_message_at: sentAt })
+      .eq('id', thread.conversation.id)
+  }
 }
 
 async function resolveAccountForPhoneNumber(
@@ -220,7 +301,17 @@ async function processWebhook(
         continue
       }
 
+      if (change.field === 'account_update') {
+        await handleAccountUpdate(entry.id, change.value as { event?: string }, signer)
+        continue
+      }
+
       const value = change.value
+
+      if (value.message_echoes) {
+        await handlePhoneAppMessages(value.message_echoes, value.metadata?.phone_number_id, signer)
+        continue
+      }
 
       // Handle status updates
       if (value.statuses) {

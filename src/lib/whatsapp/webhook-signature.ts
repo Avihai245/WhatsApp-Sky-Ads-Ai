@@ -23,7 +23,7 @@ import crypto from 'node:crypto'
  *   receives webhooks from WABAs living under different Meta Apps needs
  *   to accept any of them. A request is valid when its signature
  *   matches ANY configured secret; each candidate is compared in
- *   constant time. See docs/multi-waba.md.
+ *   constant time.
  */
 
 /**
